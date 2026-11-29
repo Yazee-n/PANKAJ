@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pankaj Hotel | Management</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="brand">
+            <h1>PANKAJ HOTEL</h1>
+            <p>INTERNAL MANAGEMENT SYSTEM</p>
+        </div>
+
+        <div class="header-info">
+            <span id="currentDate"></span>
+        </div>
+    </header>
+
+
+    <!-- MAIN NAVIGATION -->
+    <nav class="navigation">
+
+        <button class="nav-btn active" data-page="orders">
+            Orders
+        </button>
+
+        <button class="nav-btn" data-page="menu">
+            Menu Management
+        </button>
+
+        <button class="nav-btn" data-page="tables">
+            Tables
+        </button>
+
+        <button class="nav-btn" data-page="sales">
+            Sales
+        </button>
+
+    </nav>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-container">
+
+
+        <!-- WAITER / ORDERS PAGE -->
+        <section id="orders" class="page active">
+
+            <div class="page-heading">
+                <h2>Take Orders</h2>
+                <p>Select a table and add food items.</p>
+            </div>
+
+            <div class="order-layout">
+
+                <div class="order-menu">
+
+                    <h3>Select Table</h3>
+
+                    <div id="tableSelection" class="table-grid">
+                        <!-- Tables generated using JavaScript -->
+                    </div>
+
+                    <h3>Food Menu</h3>
+
+                    <div id="menuCategories" class="category-list">
+                        <!-- Categories generated using JavaScript -->
+                    </div>
+
+                    <div id="foodMenu" class="food-grid">
+                        <!-- Food items generated using JavaScript -->
+                    </div>
+
+                </div>
+
+
+                <!-- CURRENT BILL -->
+                <aside class="bill-panel">
+
+                    <h3 id="selectedTableTitle">
+                        Select a Table
+                    </h3>
+
+                    <p class="bill-subtitle">
+                        Current Order
+                    </p>
+
+                    <div id="orderItems">
+                        No items added yet.
+                    </div>
+
+                    <div class="bill-summary">
+
+                        <div class="bill-row">
+                            <span>Subtotal</span>
+                            <span id="subtotal">₹0.00</span>
+                        </div>
+
+                        <div class="bill-row total">
+                            <span>Total</span>
+                            <span id="grandTotal">₹0.00</span>
+                        </div>
+
+                    </div>
+
+                    <button id="saveOrderBtn" class="primary-btn">
+                        Save Order
+                    </button>
+
+                    <button id="completeBillBtn" class="secondary-btn">
+                        Complete & Mark Paid
+                    </button>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ADMIN / MENU MANAGEMENT -->
+        <section id="menu" class="page">
+
+            <div class="page-heading">
+                <h2>Menu Management</h2>
+                <p>Add, edit and manage hotel food items.</p>
+            </div>
+
+            <div class="admin-panel">
+
+                <h3>Add New Food Item</h3>
+
+                <form id="addFoodForm">
+
+                    <div class="form-group">
+                        <label for="foodName">Food Name</label>
+                        <input
+                            type="text"
+                            id="foodName"
+                            placeholder="Enter food name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="foodPrice">Price (₹)</label>
+                        <input
+                            type="number"
+                            id="foodPrice"
+                            placeholder="Enter price"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="foodCategory">Category</label>
+                        <input
+                            type="text"
+                            id="foodCategory"
+                            placeholder="e.g. Biriyani"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" class="primary-btn">
+                        Add Food Item
+                    </button>
+
+                </form>
+
+                <h3>Existing Menu</h3>
+
+                <div id="adminFoodList">
+                    <!-- Admin menu list generated using JavaScript -->
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- TABLE MANAGEMENT -->
+        <section id="tables" class="page">
+
+            <div class="page-heading">
+                <h2>Table Management</h2>
+                <p>Monitor table availability and orders.</p>
+            </div>
+
+            <div class="table-stats">
+
+                <div class="stat-card">
+                    <h3 id="totalTables">8</h3>
+                    <p>Total Tables</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="availableTables">8</h3>
+                    <p>Available</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="occupiedTables">0</h3>
+                    <p>Occupied</p>
+                </div>
+
+            </div>
+
+            <div id="tableManagementGrid" class="table-grid">
+                <!-- Table status generated using JavaScript -->
+            </div>
+
+        </section>
+
+
+
+        <!-- SALES PAGE -->
+        <section id="sales" class="page">
+
+            <div class="page-heading">
+                <h2>Sales Overview</h2>
+                <p>Today's billing information.</p>
+            </div>
+
+            <div class="sales-grid">
+
+                <div class="stat-card">
+                    <h3 id="todaySales">₹0</h3>
+                    <p>Today's Revenue</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="completedOrders">0</h3>
+                    <p>Completed Bills</p>
+                </div>
+
+            </div>
+
+            <h3>Recent Transactions</h3>
+
+            <div id="salesHistory">
+                No transactions yet.
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>PANKAJ HOTEL &copy; 2026</p>
+        <p>Internal Management System</p>
+    </footer>
+
+
+    <!-- External JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
