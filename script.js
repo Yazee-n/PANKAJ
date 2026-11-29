@@ -2,13 +2,14 @@
 /* ==========================================
    PANKAJ HOTEL
    ORDER & BILLING MANAGEMENT SYSTEM
+   MENU SOURCE: menu.txt
 ========================================== */
 
 // SETTINGS
 
 const TOTAL_TABLES = 8;
-
 const STORAGE_KEY = "pankajHotelData";
+
 
 // APPLICATION DATA
 
@@ -29,14 +30,11 @@ function loadData() {
         );
 
         if (savedData) {
-            menuItems = Array.isArray(savedData.menuItems)
-                ? savedData.menuItems : [];
-
             orders = savedData.orders || {};
-
             sales = Array.isArray(savedData.sales)
                 ? savedData.sales : [];
         }
+
     } catch (error) {
         console.error("Could not load saved data:", error);
     }
@@ -56,14 +54,95 @@ function saveData() {
         localStorage.setItem(
             STORAGE_KEY,
             JSON.stringify({
-                menuItems,
                 orders,
                 sales
             })
         );
+
     } catch (error) {
         alert("Unable to save data. Check browser storage.");
         console.error(error);
+    }
+}
+
+
+// LOAD MENU FROM TEXT FILE
+
+async function loadMenuFromText() {
+
+    try {
+        const response = await fetch(
+            "./menu.txt?v=" + Date.now()
+        );
+
+        if (!response.ok) {
+            throw new Error("Could not load menu.txt");
+        }
+
+        const text = await response.text();
+
+        const items = [];
+        let category = "Other";
+
+        text.split(/\r?\n/).forEach(line => {
+
+            line = line.trim();
+
+            if (!line) return;
+
+            // Read category
+            if (
+                line.startsWith("[") &&
+                line.endsWith("]")
+            ) {
+                category = line.slice(1, -1).trim();
+                return;
+            }
+
+            // Read item and price
+            const parts = line.split("|");
+
+            if (parts.length !== 2) return;
+
+            const name = parts[0].trim();
+            const price = Number(parts[1].trim());
+
+            if (
+                name &&
+                Number.isFinite(price) &&
+                price > 0
+            ) {
+                items.push({
+                    name,
+                    price,
+                    category
+                });
+            }
+        });
+
+        if (items.length === 0) {
+            throw new Error("No valid menu items found.");
+        }
+
+        menuItems = items;
+
+        console.log(
+            "Menu loaded successfully:",
+            menuItems.length,
+            "items"
+        );
+
+    } catch (error) {
+
+        menuItems = [];
+
+        console.error("Menu loading failed:", error);
+
+        alert(
+            "Menu loading failed!\n\n" +
+            "Please check whether menu.txt is uploaded " +
+            "to the GitHub repository root."
+        );
     }
 }
 
@@ -91,40 +170,47 @@ function formatMoney(amount) {
 // DATE
 
 function updateDate() {
-    const dateElement = document.getElementById("currentDate");
 
-    dateElement.textContent = new Date().toLocaleDateString(
-        "en-IN",
-        {
+    const dateElement =
+        document.getElementById("currentDate");
+
+    if (!dateElement) return;
+
+    dateElement.textContent =
+        new Date().toLocaleDateString("en-IN", {
             day: "numeric",
             month: "short",
             year: "numeric"
-        }
-    );
+        });
 }
 
 
 // NAVIGATION
 
 function setupNavigation() {
+
     const buttons = document.querySelectorAll(".nav-btn");
 
     buttons.forEach(button => {
+
         button.addEventListener("click", () => {
 
             const pageName = button.dataset.page;
 
-            document.querySelectorAll(".nav-btn").forEach(btn => {
-                btn.classList.remove("active");
-            });
+            document.querySelectorAll(".nav-btn")
+                .forEach(btn => btn.classList.remove("active"));
 
-            document.querySelectorAll(".page").forEach(page => {
-                page.classList.remove("active");
-            });
+            document.querySelectorAll(".page")
+                .forEach(page => page.classList.remove("active"));
 
             button.classList.add("active");
 
-            document.getElementById(pageName).classList.add("active");
+            const targetPage =
+                document.getElementById(pageName);
+
+            if (targetPage) {
+                targetPage.classList.add("active");
+            }
 
             if (pageName === "orders") {
                 renderOrders();
@@ -149,7 +235,9 @@ function setupNavigation() {
 // TABLE SELECTION
 
 function renderTableSelection() {
-    const container = document.getElementById("tableSelection");
+
+    const container =
+        document.getElementById("tableSelection");
 
     container.innerHTML = "";
 
@@ -166,7 +254,9 @@ function renderTableSelection() {
 
         card.innerHTML = `
             <p>Table ${i}</p>
-            <span>${isOccupied ? "Occupied" : "Available"}</span>
+            <span>
+                ${isOccupied ? "Occupied" : "Available"}
+            </span>
         `;
 
         card.addEventListener("click", () => {
@@ -183,7 +273,8 @@ function renderTableSelection() {
 
 function renderCategories() {
 
-    const container = document.getElementById("menuCategories");
+    const container =
+        document.getElementById("menuCategories");
 
     const categories = [
         "All",
@@ -216,22 +307,50 @@ function renderCategories() {
 }
 
 
-// DISPLAY FOOD MENU
+// DISPLAY FOOD MENU + SEARCH
 
 function renderMenu() {
 
     renderCategories();
 
-    const container = document.getElementById("foodMenu");
+    const container =
+        document.getElementById("foodMenu");
+
+    const searchInput =
+        document.getElementById("menuSearch");
+
+    const searchText = searchInput
+        ? searchInput.value.trim().toLowerCase()
+        : "";
 
     container.innerHTML = "";
 
-    const filteredItems = activeCategory === "All"
-        ? menuItems
-        : menuItems.filter(item => item.category === activeCategory);
+    let filteredItems;
+
+    // When searching, search across ALL categories
+    if (searchText) {
+
+        filteredItems = menuItems.filter(item =>
+            item.name.toLowerCase().includes(searchText) ||
+            item.category.toLowerCase().includes(searchText)
+        );
+
+    } else {
+
+        // Normal category filtering
+        filteredItems = activeCategory === "All"
+            ? menuItems
+            : menuItems.filter(
+                item => item.category === activeCategory
+            );
+    }
 
     if (filteredItems.length === 0) {
-        container.innerHTML = "<p>No food items available.</p>";
+
+        container.innerHTML = searchText
+            ? "<p>No matching food items found.</p>"
+            : "<p>No food items available.</p>";
+
         return;
     }
 
@@ -280,8 +399,11 @@ function addItem(index) {
     );
 
     if (existingItem) {
+
         existingItem.qty++;
+
     } else {
+
         cart.push({
             name: item.name,
             price: item.price,
@@ -321,7 +443,8 @@ function changeQty(index, amount) {
 function calculateTotal(tableNumber) {
 
     return orders[tableNumber].reduce(
-        (total, item) => total + item.price * item.qty,
+        (total, item) =>
+            total + item.price * item.qty,
         0
     );
 }
@@ -331,28 +454,33 @@ function calculateTotal(tableNumber) {
 
 function renderBill() {
 
-    const title = document.getElementById("selectedTableTitle");
+    const title =
+        document.getElementById("selectedTableTitle");
 
-    const container = document.getElementById("orderItems");
+    const container =
+        document.getElementById("orderItems");
 
-    const subtotalElement = document.getElementById("subtotal");
+    const subtotalElement =
+        document.getElementById("subtotal");
 
-    const totalElement = document.getElementById("grandTotal");
+    const totalElement =
+        document.getElementById("grandTotal");
 
     if (!selectedTable) {
 
         title.textContent = "Select a Table";
 
-        container.textContent = "Please select a table.";
+        container.textContent =
+            "Please select a table.";
 
         subtotalElement.textContent = formatMoney(0);
-
         totalElement.textContent = formatMoney(0);
 
         return;
     }
 
-    title.textContent = `Table ${selectedTable} - Current Bill`;
+    title.textContent =
+        `Table ${selectedTable} - Current Bill`;
 
     const cart = orders[selectedTable];
 
@@ -379,13 +507,17 @@ function renderBill() {
 
             <div class="quantity-controls">
 
-                <button data-quantity="${index}" data-amount="-1">
+                <button
+                    data-quantity="${index}"
+                    data-amount="-1">
                     −
                 </button>
 
                 <span>${item.qty}</span>
 
-                <button data-quantity="${index}" data-amount="1">
+                <button
+                    data-quantity="${index}"
+                    data-amount="1">
                     +
                 </button>
 
@@ -398,7 +530,6 @@ function renderBill() {
     const total = calculateTotal(selectedTable);
 
     subtotalElement.textContent = formatMoney(total);
-
     totalElement.textContent = formatMoney(total);
 }
 
@@ -408,9 +539,7 @@ function renderBill() {
 function renderOrders() {
 
     renderTableSelection();
-
     renderMenu();
-
     renderBill();
 }
 
@@ -431,7 +560,9 @@ function saveOrder() {
 
     saveData();
 
-    alert(`Table ${selectedTable} order saved successfully!`);
+    alert(
+        `Table ${selectedTable} order saved successfully!`
+    );
 
     renderOrders();
 }
@@ -485,53 +616,26 @@ function checkout() {
 }
 
 
-// ADMIN - ADD FOOD
+// ADMIN MENU DISPLAY
+// Menu is controlled by menu.txt on GitHub.
+// Add/edit/delete menu items in menu.txt.
 
 function setupAdminForm() {
 
-    const form = document.getElementById("addFoodForm");
+    const form =
+        document.getElementById("addFoodForm");
+
+    if (!form) return;
 
     form.addEventListener("submit", event => {
 
         event.preventDefault();
 
-        const name = document.getElementById("foodName").value.trim();
-
-        const price = Number(
-            document.getElementById("foodPrice").value
+        alert(
+            "Menu is managed through menu.txt.\n\n" +
+            "Edit menu.txt in your GitHub repository " +
+            "to add, change or remove food items."
         );
-
-        const category = document.getElementById("foodCategory").value.trim();
-
-        if (!name || !category || !Number.isFinite(price) || price <= 0) {
-            alert("Please enter valid food details.");
-            return;
-        }
-
-        const duplicate = menuItems.some(
-            item => item.name.toLowerCase() === name.toLowerCase()
-        );
-
-        if (duplicate) {
-            alert("This food item already exists.");
-            return;
-        }
-
-        menuItems.push({
-            name,
-            price,
-            category
-        });
-
-        saveData();
-
-        form.reset();
-
-        activeCategory = "All";
-
-        renderAdminMenu();
-
-        alert(`${name} added successfully!`);
     });
 }
 
@@ -540,18 +644,22 @@ function setupAdminForm() {
 
 function renderAdminMenu() {
 
-    const container = document.getElementById("adminFoodList");
+    const container =
+        document.getElementById("adminFoodList");
+
+    if (!container) return;
 
     container.innerHTML = "";
 
     if (menuItems.length === 0) {
 
-        container.innerHTML = "<p>No menu items added yet.</p>";
+        container.innerHTML =
+            "<p>No menu items loaded from menu.txt.</p>";
 
         return;
     }
 
-    menuItems.forEach((item, index) => {
+    menuItems.forEach(item => {
 
         const div = document.createElement("div");
 
@@ -566,18 +674,6 @@ function renderAdminMenu() {
                     ${formatMoney(item.price)}
                 </p>
             </div>
-
-            <div class="admin-actions">
-
-                <button data-edit-item="${index}">
-                    Edit
-                </button>
-
-                <button class="delete-btn" data-delete-item="${index}">
-                    Delete
-                </button>
-
-            </div>
         `;
 
         container.appendChild(div);
@@ -585,99 +681,12 @@ function renderAdminMenu() {
 }
 
 
-// ADMIN - EDIT FOOD
-
-function editFood(index) {
-
-    const item = menuItems[index];
-
-    if (!item) return;
-
-    const newName = prompt("Enter food name:", item.name);
-
-    if (newName === null) return;
-
-    const name = newName.trim();
-
-    if (!name) {
-        alert("Food name cannot be empty.");
-        return;
-    }
-
-    const newPrice = prompt("Enter food price:", item.price);
-
-    if (newPrice === null) return;
-
-    const price = Number(newPrice);
-
-    if (!Number.isFinite(price) || price <= 0) {
-        alert("Enter a valid price.");
-        return;
-    }
-
-    const newCategory = prompt("Enter category:", item.category);
-
-    if (newCategory === null) return;
-
-    const category = newCategory.trim();
-
-    if (!category) {
-        alert("Category cannot be empty.");
-        return;
-    }
-
-    menuItems[index] = {
-        name,
-        price,
-        category
-    };
-
-    // Update prices in existing unpaid orders
-    for (let i = 1; i <= TOTAL_TABLES; i++) {
-        orders[i].forEach(orderItem => {
-            if (orderItem.name === item.name) {
-                orderItem.name = name;
-                orderItem.price = price;
-                orderItem.category = category;
-            }
-        });
-    }
-
-    saveData();
-
-    renderAdminMenu();
-    renderOrders();
-}
-
-
-// ADMIN - DELETE FOOD
-
-function deleteFood(index) {
-
-    const item = menuItems[index];
-
-    if (!item) return;
-
-    const confirmed = confirm(
-        `Delete ${item.name} from the menu?`
-    );
-
-    if (!confirmed) return;
-
-    menuItems.splice(index, 1);
-
-    saveData();
-
-    renderAdminMenu();
-    renderOrders();
-}
-
-
 // TABLE MANAGEMENT
 
 function renderTableManagement() {
 
-    const container = document.getElementById("tableManagementGrid");
+    const container =
+        document.getElementById("tableManagementGrid");
 
     container.innerHTML = "";
 
@@ -692,7 +701,8 @@ function renderTableManagement() {
         const card = document.createElement("button");
 
         card.className =
-            "table-card" + (isOccupied ? " occupied" : "");
+            "table-card" +
+            (isOccupied ? " occupied" : "");
 
         card.innerHTML = `
             <p>Table ${i}</p>
@@ -710,15 +720,19 @@ function renderTableManagement() {
 
             selectedTable = i;
 
-            document.querySelector('[data-page="orders"]').click();
+            document.querySelector(
+                '[data-page="orders"]'
+            ).click();
         });
 
         container.appendChild(card);
     }
 
-    document.getElementById("totalTables").textContent = TOTAL_TABLES;
+    document.getElementById("totalTables").textContent =
+        TOTAL_TABLES;
 
-    document.getElementById("occupiedTables").textContent = occupied;
+    document.getElementById("occupiedTables").textContent =
+        occupied;
 
     document.getElementById("availableTables").textContent =
         TOTAL_TABLES - occupied;
@@ -732,7 +746,8 @@ function renderSales() {
     const today = new Date().toDateString();
 
     const todayTransactions = sales.filter(
-        sale => new Date(sale.date).toDateString() === today
+        sale =>
+            new Date(sale.date).toDateString() === today
     );
 
     const revenue = todayTransactions.reduce(
@@ -746,7 +761,8 @@ function renderSales() {
     document.getElementById("completedOrders").textContent =
         todayTransactions.length;
 
-    const container = document.getElementById("salesHistory");
+    const container =
+        document.getElementById("salesHistory");
 
     container.innerHTML = "";
 
@@ -761,7 +777,8 @@ function renderSales() {
 
         div.className = "admin-food-item";
 
-        const date = new Date(sale.date).toLocaleString("en-IN");
+        const date =
+            new Date(sale.date).toLocaleString("en-IN");
 
         div.innerHTML = `
             <div>
@@ -769,9 +786,11 @@ function renderSales() {
 
                 <p>${date}</p>
 
-                <p>${sale.items.map(item =>
-                    `${escapeHTML(item.name)} × ${item.qty}`
-                ).join(", ")}</p>
+                <p>
+                    ${sale.items.map(item =>
+                        `${escapeHTML(item.name)} × ${item.qty}`
+                    ).join(", ")}
+                </p>
             </div>
 
             <strong>${formatMoney(sale.total)}</strong>
@@ -787,67 +806,74 @@ function renderSales() {
 function setupEventListeners() {
 
     // Add food to order
-    document.getElementById("foodMenu").addEventListener("click", event => {
 
-        const button = event.target.closest("[data-add-item]");
+    document.getElementById("foodMenu")
+        .addEventListener("click", event => {
 
-        if (button) {
-            addItem(Number(button.dataset.addItem));
-        }
-    });
+            const button =
+                event.target.closest("[data-add-item]");
+
+            if (button) {
+                addItem(Number(button.dataset.addItem));
+            }
+        });
 
 
     // Change item quantity
-    document.getElementById("orderItems").addEventListener("click", event => {
 
-        const button = event.target.closest("[data-quantity]");
+    document.getElementById("orderItems")
+        .addEventListener("click", event => {
 
-        if (button) {
-            changeQty(
-                Number(button.dataset.quantity),
-                Number(button.dataset.amount)
-            );
-        }
-    });
+            const button =
+                event.target.closest("[data-quantity]");
+
+            if (button) {
+
+                changeQty(
+                    Number(button.dataset.quantity),
+                    Number(button.dataset.amount)
+                );
+            }
+        });
 
 
-    // Admin edit and delete
-    document.getElementById("adminFoodList").addEventListener("click", event => {
+    // MENU SEARCH
 
-        const editButton = event.target.closest("[data-edit-item]");
+    const searchInput =
+        document.getElementById("menuSearch");
 
-        const deleteButton = event.target.closest("[data-delete-item]");
+    if (searchInput) {
 
-        if (editButton) {
-            editFood(Number(editButton.dataset.editItem));
-        }
-
-        if (deleteButton) {
-            deleteFood(Number(deleteButton.dataset.deleteItem));
-        }
-    });
+        searchInput.addEventListener("input", () => {
+            renderMenu();
+        });
+    }
 
 
     // Save order
-    document.getElementById("saveOrderBtn").addEventListener(
-        "click",
-        saveOrder
-    );
+
+    document.getElementById("saveOrderBtn")
+        .addEventListener("click", saveOrder);
+
 
     // Complete bill
-    document.getElementById("completeBillBtn").addEventListener(
-        "click",
-        checkout
-    );
+
+    document.getElementById("completeBillBtn")
+        .addEventListener("click", checkout);
 }
 
 
 // APPLICATION START
 
-function initApp() {
+async function initApp() {
 
+    // Load saved orders and sales
     loadData();
 
+    // Load menu from menu.txt
+    await loadMenuFromText();
+
+    // Start application
     updateDate();
 
     setupNavigation();
@@ -864,7 +890,12 @@ function initApp() {
 
     renderSales();
 
-    console.log("Pankaj Hotel system initialized successfully.");
+    console.log(
+        "Pankaj Hotel system initialized successfully."
+    );
 }
+
+
+// RUN APPLICATION
 
 initApp();
