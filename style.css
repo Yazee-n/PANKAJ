@@ -685,3 +685,25 @@ body {
     }
 
 }
+
+.menu-search {
+    width: 100%;
+    margin: 12px 0 18px;
+}
+
+.menu-search input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #fff;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.menu-search input:focus {
+    border-color: #C62828;
+    box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.1);
+}
