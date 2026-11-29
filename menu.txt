@@ -88,3 +88,9 @@ Black Tea | 13
 Tea | 15
 Bru Coffee | 30
 Lemon Tea | 15
+[Cool Drinks]
+Cool drinks | 20
+Cool drinks | 40
+Cool drinks | 50
+Cool drinks | 125
+Cool drinks | 35
