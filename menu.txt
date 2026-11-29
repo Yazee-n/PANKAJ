@@ -1,0 +1,90 @@
+[Biriyani]
+Chicken Biriyani Full | 180
+Chicken Biriyani Half | 120
+Beef Biriyani Full | 220
+Beef Biriyani Half | 200
+
+[Breakfast]
+Appam | 15
+Porotta | 15
+Kallappam | 15
+Poori | 80
+
+[Curry]
+Beef Curry Full | 180
+Beef Curry Half | 120
+Chicken Curry Full | 180
+Chicken Curry Half | 120
+
+
+[Egg Roast]
+Duck Egg Roast | 50
+Hen Egg Roast | 40
+
+[Juices]
+Fresh Lime | 30
+Pineapple Juice | 80
+Watermelon Juice | 60
+Grapes Juice | 100
+
+[Alfaham]
+Normal Alfaham | 160
+Peri Peri Alfaham | 170
+Honey Alfaham | 180
+Ginger Alfaham | 180
+Pepper Alfaham | 180
+Kanthari Alfaham | 180
+
+[Alfaham Mandi]
+Normal Alfaham Mandi | 210
+Peri Peri Alfaham Mandi | 220
+Honey Alfaham Mandi | 240
+Ginger Alfaham Mandi | 240
+Kanthari Alfaham Mandi | 240
+Pepper Alfaham Mandi | 240
+
+[Fried Rice]
+Chicken Fried Rice | 180
+Veg Fried Rice | 150
+Egg Fried Rice | 170
+Mixed Fried Rice | 200
+
+[Chinese Starters]
+Chicken 65 | 250
+Chilly Chicken | 250
+Chilly Gobi | 140
+
+[Meals & Fish]
+Meals | 80
+Kozhuva Fry | 130
+Fish Fry | 120
+Fish Curry | 110
+
+[Beef]
+Beef Fry Full | 180
+Beef Fry Half | 120
+
+[Chicken]
+Chicken Fry Full | 180
+Chicken Fry Half | 120
+
+[Dosa]
+Masala Dosa | 80
+Ghee Roast | 70
+Plain Roast | 60
+
+[Kappa Biriyani]
+Kappa Biriyani Full | 130
+Kappa Biriyani Half | 100
+
+[Egg]
+Omelette | 40
+Omelette Half | 20
+Bulls Eye | 40
+Bulls Eye Half | 20
+
+[Tea & Coffee]
+Black Tea | 13
+Tea | 15
+Bru Coffee | 30
+Lemon Tea | 15
