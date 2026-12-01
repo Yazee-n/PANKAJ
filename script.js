@@ -39,6 +39,7 @@ function loadData() {
         console.error("Could not load saved data:", error);
     }
 
+    // Initialize all 15 tables
     for (let i = 1; i <= TOTAL_TABLES; i++) {
         if (!Array.isArray(orders[i])) {
             orders[i] = [];
@@ -232,12 +233,14 @@ function setupNavigation() {
 }
 
 
-// TABLE SELECTION
+// TABLE SELECTION - 15 TABLE CARDS
 
 function renderTableSelection() {
 
     const container =
         document.getElementById("tableSelection");
+
+    if (!container) return;
 
     container.innerHTML = "";
 
@@ -246,6 +249,8 @@ function renderTableSelection() {
         const isOccupied = orders[i].length > 0;
 
         const card = document.createElement("button");
+
+        card.type = "button";
 
         card.className =
             "table-card" +
@@ -275,6 +280,8 @@ function renderCategories() {
 
     const container =
         document.getElementById("menuCategories");
+
+    if (!container) return;
 
     const categories = [
         "All",
@@ -319,6 +326,8 @@ function renderMenu() {
     const searchInput =
         document.getElementById("menuSearch");
 
+    if (!container) return;
+
     const searchText = searchInput
         ? searchInput.value.trim().toLowerCase()
         : "";
@@ -327,7 +336,7 @@ function renderMenu() {
 
     let filteredItems;
 
-    // When searching, search across ALL categories
+    // Search across all categories
     if (searchText) {
 
         filteredItems = menuItems.filter(item =>
@@ -337,7 +346,6 @@ function renderMenu() {
 
     } else {
 
-        // Normal category filtering
         filteredItems = activeCategory === "All"
             ? menuItems
             : menuItems.filter(
@@ -616,9 +624,7 @@ function checkout() {
 }
 
 
-// ADMIN MENU DISPLAY
-// Menu is controlled by menu.txt on GitHub.
-// Add/edit/delete menu items in menu.txt.
+// ADMIN MENU FORM
 
 function setupAdminForm() {
 
@@ -681,12 +687,14 @@ function renderAdminMenu() {
 }
 
 
-// TABLE MANAGEMENT
+// TABLE MANAGEMENT - 15 TABLE CARDS
 
 function renderTableManagement() {
 
     const container =
         document.getElementById("tableManagementGrid");
+
+    if (!container) return;
 
     container.innerHTML = "";
 
@@ -699,6 +707,8 @@ function renderTableManagement() {
         if (isOccupied) occupied++;
 
         const card = document.createElement("button");
+
+        card.type = "button";
 
         card.className =
             "table-card" +
@@ -891,7 +901,7 @@ async function initApp() {
     renderSales();
 
     console.log(
-        "Pankaj Hotel system initialized successfully."
+        "Pankaj Hotel system initialized successfully with 15 tables."
     );
 }
 
