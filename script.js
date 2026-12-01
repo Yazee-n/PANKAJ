@@ -1,154 +1,111 @@
 
 /* ==========================================
-   PANKAJ HOTEL
-   ORDER & BILLING MANAGEMENT SYSTEM
-   MENU SOURCE: menu.txt
+   PANKAJ HOTEL - ORDER MANAGEMENT
 ========================================== */
 
-// SETTINGS
+const STORAGE_KEYS = {
+    orders: "pankajHotel_orders",
+    sales: "pankajHotel_sales"
+};
 
-const TOTAL_TABLES = 15;
-const STORAGE_KEY = "pankajHotelData";
+const TABLE_NAMES = [
+    "Rectangle 1",
+    "Rectangle 2",
+    "Rectangle 3",
+    "Round 1",
+    "Round 2",
+    "Round 3",
+    "Round 4",
+    "Round 5",
+    "Square 1"
+];
 
 
-// APPLICATION DATA
+// ==========================================
+// DATA
+// ==========================================
+
+let orders = loadData(STORAGE_KEYS.orders, {});
+let sales = loadData(STORAGE_KEYS.sales, []);
 
 let menuItems = [];
-let orders = {};
-let sales = [];
-
 let selectedTable = null;
 let activeCategory = "All";
+let searchText = "";
 
 
-// LOAD SAVED DATA
+// ==========================================
+// ELEMENTS
+// ==========================================
 
-function loadData() {
+const floorView = document.getElementById("floorView");
+const orderingSection = document.getElementById("orderingSection");
+
+const selectedTableTitle = document.getElementById("selectedTableTitle");
+const backToFloorBtn = document.getElementById("backToFloorBtn");
+
+const menuCategories = document.getElementById("menuCategories");
+const foodMenu = document.getElementById("foodMenu");
+const menuSearch = document.getElementById("menuSearch");
+
+const cartCount = document.getElementById("cartCount");
+const cartBarTotal = document.getElementById("cartBarTotal");
+
+const billPanel = document.getElementById("billPanel");
+const billBackdrop = document.getElementById("billBackdrop");
+const viewOrderBtn = document.getElementById("viewOrderBtn");
+const closeBillBtn = document.getElementById("closeBillBtn");
+
+const billTableName = document.getElementById("billTableName");
+const orderItems = document.getElementById("orderItems");
+
+const subtotal = document.getElementById("subtotal");
+const grandTotal = document.getElementById("grandTotal");
+
+const saveOrderBtn = document.getElementById("saveOrderBtn");
+const completeBillBtn = document.getElementById("completeBillBtn");
+
+const todaySales = document.getElementById("todaySales");
+const completedOrders = document.getElementById("completedOrders");
+const salesHistory = document.getElementById("salesHistory");
+
+const clearSalesBtn = document.getElementById("clearSalesBtn");
+const confirmBackdrop = document.getElementById("confirmBackdrop");
+const cancelClearSalesBtn = document.getElementById("cancelClearSalesBtn");
+const confirmClearSalesBtn = document.getElementById("confirmClearSalesBtn");
+
+
+// ==========================================
+// STORAGE FUNCTIONS
+// ==========================================
+
+function loadData(key, fallback) {
     try {
-        const savedData = JSON.parse(
-            localStorage.getItem(STORAGE_KEY)
-        );
-
-        if (savedData) {
-            orders = savedData.orders || {};
-            sales = Array.isArray(savedData.sales)
-                ? savedData.sales : [];
-        }
-
+        const saved = localStorage.getItem(key);
+        return saved ? JSON.parse(saved) : fallback;
     } catch (error) {
-        console.error("Could not load saved data:", error);
-    }
-
-    // Initialize all 15 tables
-    for (let i = 1; i <= TOTAL_TABLES; i++) {
-        if (!Array.isArray(orders[i])) {
-            orders[i] = [];
-        }
+        console.error("Storage loading error:", error);
+        return fallback;
     }
 }
 
 
-// SAVE DATA
-
-function saveData() {
-    try {
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify({
-                orders,
-                sales
-            })
-        );
-
-    } catch (error) {
-        alert("Unable to save data. Check browser storage.");
-        console.error(error);
-    }
+function saveOrders() {
+    localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
 }
 
 
-// LOAD MENU FROM TEXT FILE
-
-async function loadMenuFromText() {
-
-    try {
-        const response = await fetch(
-            "./menu.txt?v=" + Date.now()
-        );
-
-        if (!response.ok) {
-            throw new Error("Could not load menu.txt");
-        }
-
-        const text = await response.text();
-
-        const items = [];
-        let category = "Other";
-
-        text.split(/\r?\n/).forEach(line => {
-
-            line = line.trim();
-
-            if (!line) return;
-
-            // Read category
-            if (
-                line.startsWith("[") &&
-                line.endsWith("]")
-            ) {
-                category = line.slice(1, -1).trim();
-                return;
-            }
-
-            // Read item and price
-            const parts = line.split("|");
-
-            if (parts.length !== 2) return;
-
-            const name = parts[0].trim();
-            const price = Number(parts[1].trim());
-
-            if (
-                name &&
-                Number.isFinite(price) &&
-                price > 0
-            ) {
-                items.push({
-                    name,
-                    price,
-                    category
-                });
-            }
-        });
-
-        if (items.length === 0) {
-            throw new Error("No valid menu items found.");
-        }
-
-        menuItems = items;
-
-        console.log(
-            "Menu loaded successfully:",
-            menuItems.length,
-            "items"
-        );
-
-    } catch (error) {
-
-        menuItems = [];
-
-        console.error("Menu loading failed:", error);
-
-        alert(
-            "Menu loading failed!\n\n" +
-            "Please check whether menu.txt is uploaded " +
-            "to the GitHub repository root."
-        );
-    }
+function saveSales() {
+    localStorage.setItem(STORAGE_KEYS.sales, JSON.stringify(sales));
 }
 
 
-// SECURITY HELPER
+function formatPrice(amount) {
+    return "₹" + Number(amount || 0).toLocaleString("en-IN", {
+        maximumFractionDigits: 2
+    });
+}
+
 
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, char => ({
@@ -161,751 +118,738 @@ function escapeHTML(value) {
 }
 
 
-// MONEY FORMAT
-
-function formatMoney(amount) {
-    return "₹" + Number(amount).toFixed(2);
-}
-
-
+// ==========================================
 // DATE
+// ==========================================
 
 function updateDate() {
-
-    const dateElement =
-        document.getElementById("currentDate");
+    const dateElement = document.getElementById("currentDate");
 
     if (!dateElement) return;
 
-    dateElement.textContent =
-        new Date().toLocaleDateString("en-IN", {
-            day: "numeric",
-            month: "short",
-            year: "numeric"
-        });
-}
-
-
-// NAVIGATION
-
-function setupNavigation() {
-
-    const buttons = document.querySelectorAll(".nav-btn");
-
-    buttons.forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            const pageName = button.dataset.page;
-
-            document.querySelectorAll(".nav-btn")
-                .forEach(btn => btn.classList.remove("active"));
-
-            document.querySelectorAll(".page")
-                .forEach(page => page.classList.remove("active"));
-
-            button.classList.add("active");
-
-            const targetPage =
-                document.getElementById(pageName);
-
-            if (targetPage) {
-                targetPage.classList.add("active");
-            }
-
-            if (pageName === "orders") {
-                renderOrders();
-            }
-
-            if (pageName === "menu") {
-                renderAdminMenu();
-            }
-
-            if (pageName === "tables") {
-                renderTableManagement();
-            }
-
-            if (pageName === "sales") {
-                renderSales();
-            }
-        });
+    dateElement.textContent = new Date().toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
     });
 }
 
 
-// TABLE SELECTION - 15 TABLE CARDS
+// ==========================================
+// MENU.TXT LOADING
+// ==========================================
 
-function renderTableSelection() {
+async function loadMenu() {
+    try {
+        const response = await fetch("./menu.txt?v=" + Date.now());
 
-    const container =
-        document.getElementById("tableSelection");
+        if (!response.ok) {
+            throw new Error("menu.txt not found");
+        }
 
-    if (!container) return;
+        const text = await response.text();
 
-    container.innerHTML = "";
+        menuItems = parseMenu(text);
 
-    for (let i = 1; i <= TOTAL_TABLES; i++) {
+        if (menuItems.length === 0) {
+            foodMenu.innerHTML = `
+                <div class="menu-empty">
+                    No menu items found in menu.txt
+                </div>
+            `;
+            return;
+        }
 
-        const isOccupied = orders[i].length > 0;
+        renderCategories();
+        renderMenu();
 
-        const card = document.createElement("button");
+    } catch (error) {
+        console.error("Menu loading error:", error);
 
-        card.type = "button";
-
-        card.className =
-            "table-card" +
-            (selectedTable === i ? " active" : "") +
-            (isOccupied ? " occupied" : "");
-
-        card.innerHTML = `
-            <p>Table ${i}</p>
-            <span>
-                ${isOccupied ? "Occupied" : "Available"}
-            </span>
+        foodMenu.innerHTML = `
+            <div class="menu-empty">
+                Unable to load menu.txt.
+                Check that it is in the same folder as index.html.
+            </div>
         `;
-
-        card.addEventListener("click", () => {
-            selectedTable = i;
-            renderOrders();
-        });
-
-        container.appendChild(card);
     }
 }
 
 
-// FOOD CATEGORIES
+// ==========================================
+// MENU.TXT PARSER
+// Expected format:
+//
+// [Biriyani]
+// Chicken Biriyani Full | 180
+// Chicken Biriyani Half | 120
+//
+// [Juices]
+// Fresh Lime | 30
+// ==========================================
+
+function parseMenu(text) {
+    const items = [];
+    let currentCategory = "Other";
+
+    const lines = text.split(/\r?\n/);
+
+    lines.forEach(line => {
+        line = line.trim();
+
+        if (!line || line.startsWith("#")) return;
+
+        // Category
+        const categoryMatch = line.match(/^\[(.+)\]$/);
+
+        if (categoryMatch) {
+            currentCategory = categoryMatch[1].trim();
+            return;
+        }
+
+        // Item and price
+        const parts = line.split("|");
+
+        if (parts.length < 2) return;
+
+        const name = parts[0].trim();
+
+        const price = Number(
+            parts.slice(1).join("|")
+                .replace(/[₹,\s]/g, "")
+        );
+
+        if (!name || !Number.isFinite(price) || price < 0) {
+            return;
+        }
+
+        items.push({
+            id: "menu-" + items.length,
+            name,
+            price,
+            category: currentCategory
+        });
+    });
+
+    return items;
+}
+
+
+// ==========================================
+// MENU CATEGORIES
+// ==========================================
 
 function renderCategories() {
-
-    const container =
-        document.getElementById("menuCategories");
-
-    if (!container) return;
-
     const categories = [
         "All",
         ...new Set(menuItems.map(item => item.category))
     ];
 
-    if (!categories.includes(activeCategory)) {
-        activeCategory = "All";
-    }
-
-    container.innerHTML = "";
-
-    categories.forEach(category => {
-
-        const button = document.createElement("button");
-
-        button.className =
-            "category-btn" +
-            (activeCategory === category ? " active" : "");
-
-        button.textContent = category;
-
-        button.addEventListener("click", () => {
-            activeCategory = category;
-            renderMenu();
-        });
-
-        container.appendChild(button);
-    });
+    menuCategories.innerHTML = categories.map(category => `
+        <button
+            type="button"
+            class="category-btn ${category === activeCategory ? "active" : ""}"
+            data-category="${escapeHTML(category)}">
+            ${escapeHTML(category)}
+        </button>
+    `).join("");
 }
 
 
-// DISPLAY FOOD MENU + SEARCH
+menuCategories.addEventListener("click", event => {
+    const button = event.target.closest("[data-category]");
 
-function renderMenu() {
+    if (!button) return;
+
+    activeCategory = button.dataset.category;
 
     renderCategories();
+    renderMenu();
+});
 
-    const container =
-        document.getElementById("foodMenu");
 
-    const searchInput =
-        document.getElementById("menuSearch");
+// ==========================================
+// MENU DISPLAY
+// ==========================================
 
-    if (!container) return;
+function renderMenu() {
+    const filteredItems = menuItems.filter(item => {
+        const matchesCategory =
+            activeCategory === "All" ||
+            item.category === activeCategory;
 
-    const searchText = searchInput
-        ? searchInput.value.trim().toLowerCase()
-        : "";
+        const matchesSearch =
+            item.name.toLowerCase().includes(searchText.toLowerCase());
 
-    container.innerHTML = "";
-
-    let filteredItems;
-
-    // Search across all categories
-    if (searchText) {
-
-        filteredItems = menuItems.filter(item =>
-            item.name.toLowerCase().includes(searchText) ||
-            item.category.toLowerCase().includes(searchText)
-        );
-
-    } else {
-
-        filteredItems = activeCategory === "All"
-            ? menuItems
-            : menuItems.filter(
-                item => item.category === activeCategory
-            );
-    }
+        return matchesCategory && matchesSearch;
+    });
 
     if (filteredItems.length === 0) {
-
-        container.innerHTML = searchText
-            ? "<p>No matching food items found.</p>"
-            : "<p>No food items available.</p>";
-
+        foodMenu.innerHTML = `
+            <div class="menu-empty">
+                No matching items found.
+            </div>
+        `;
         return;
     }
 
-    filteredItems.forEach(item => {
+    foodMenu.innerHTML = filteredItems.map(item => `
+        <article class="food-card">
 
-        const index = menuItems.indexOf(item);
+            <div>
+                <h3>${escapeHTML(item.name)}</h3>
+                <div class="food-price">${formatPrice(item.price)}</div>
+            </div>
 
-        const card = document.createElement("div");
-
-        card.className = "food-card";
-
-        card.innerHTML = `
-            <h4>${escapeHTML(item.name)}</h4>
-
-            <p class="price">
-                ${formatMoney(item.price)}
-            </p>
-
-            <button data-add-item="${index}">
-                + Add to Order
+            <button
+                type="button"
+                class="add-item-btn"
+                data-add-item="${escapeHTML(item.id)}">
+                + Add
             </button>
-        `;
 
-        container.appendChild(card);
-    });
+        </article>
+    `).join("");
 }
 
 
-// ADD FOOD TO ORDER
+menuSearch.addEventListener("input", event => {
+    searchText = event.target.value.trim();
+    renderMenu();
+});
 
-function addItem(index) {
 
-    if (!selectedTable) {
-        alert("Please select a table first.");
-        return;
-    }
+foodMenu.addEventListener("click", event => {
+    const button = event.target.closest("[data-add-item]");
 
-    const item = menuItems[index];
+    if (!button || !selectedTable) return;
+
+    const item = menuItems.find(
+        menuItem => menuItem.id === button.dataset.addItem
+    );
 
     if (!item) return;
 
-    const cart = orders[selectedTable];
+    addItemToOrder(item);
+});
 
-    const existingItem = cart.find(
-        product => product.name === item.name
+
+// ==========================================
+// TABLE SELECTION
+// ==========================================
+
+document.addEventListener("click", event => {
+    const tableButton = event.target.closest(".floor-table");
+
+    if (!tableButton) return;
+
+    const tableName = tableButton.dataset.table;
+
+    if (!TABLE_NAMES.includes(tableName)) return;
+
+    openTable(tableName);
+});
+
+
+function openTable(tableName) {
+    selectedTable = tableName;
+
+    if (!orders[selectedTable]) {
+        orders[selectedTable] = [];
+    }
+
+    floorView.hidden = true;
+    orderingSection.hidden = false;
+
+    selectedTableTitle.textContent = selectedTable;
+
+    activeCategory = "All";
+    searchText = "";
+    menuSearch.value = "";
+
+    renderCategories();
+    renderMenu();
+
+    updateBill();
+    updateTableStatus();
+}
+
+
+// ==========================================
+// BACK TO FLOOR
+// ==========================================
+
+backToFloorBtn.addEventListener("click", () => {
+    closeBill();
+
+    selectedTable = null;
+
+    orderingSection.hidden = true;
+    floorView.hidden = false;
+
+    updateTableStatus();
+});
+
+
+// ==========================================
+// ORDER FUNCTIONS
+// ==========================================
+
+function getCurrentOrder() {
+    if (!selectedTable) return [];
+
+    return orders[selectedTable] || [];
+}
+
+
+function addItemToOrder(item) {
+    const currentOrder = getCurrentOrder();
+
+    const existingItem = currentOrder.find(
+        orderItem => orderItem.id === item.id
     );
 
     if (existingItem) {
-
-        existingItem.qty++;
-
+        existingItem.quantity += 1;
     } else {
-
-        cart.push({
+        currentOrder.push({
+            id: item.id,
             name: item.name,
             price: item.price,
-            category: item.category,
-            qty: 1
+            quantity: 1
         });
     }
 
-    saveData();
-    renderOrders();
+    orders[selectedTable] = currentOrder;
+
+    saveOrders();
+    updateBill();
+    updateTableStatus();
 }
 
 
-// CHANGE QUANTITY
+// ==========================================
+// QUANTITY CONTROLS
+// ==========================================
 
-function changeQty(index, amount) {
-
+function changeQuantity(itemId, change) {
     if (!selectedTable) return;
 
-    const cart = orders[selectedTable];
+    const currentOrder = getCurrentOrder();
 
-    if (!cart[index]) return;
+    const item = currentOrder.find(
+        orderItem => orderItem.id === itemId
+    );
 
-    cart[index].qty += amount;
+    if (!item) return;
 
-    if (cart[index].qty <= 0) {
-        cart.splice(index, 1);
+    item.quantity += change;
+
+    if (item.quantity <= 0) {
+        orders[selectedTable] = currentOrder.filter(
+            orderItem => orderItem.id !== itemId
+        );
     }
 
-    saveData();
-    renderOrders();
+    saveOrders();
+    updateBill();
+    updateTableStatus();
 }
 
 
-// CALCULATE TOTAL
+orderItems.addEventListener("click", event => {
+    const button = event.target.closest("[data-quantity-action]");
 
-function calculateTotal(tableNumber) {
+    if (!button) return;
 
-    return orders[tableNumber].reduce(
-        (total, item) =>
-            total + item.price * item.qty,
+    const itemId = button.dataset.itemId;
+    const action = button.dataset.quantityAction;
+
+    changeQuantity(itemId, action === "plus" ? 1 : -1);
+});
+
+
+// ==========================================
+// TOTAL CALCULATION
+// ==========================================
+
+function calculateTotal() {
+    return getCurrentOrder().reduce((total, item) => {
+        return total + item.price * item.quantity;
+    }, 0);
+}
+
+
+// ==========================================
+// UPDATE BILL
+// ==========================================
+
+function updateBill() {
+    const currentOrder = getCurrentOrder();
+
+    const total = calculateTotal();
+
+    const totalItems = currentOrder.reduce(
+        (sum, item) => sum + item.quantity,
         0
     );
-}
 
+    cartCount.textContent =
+        totalItems + (totalItems === 1 ? " item" : " items");
 
-// DISPLAY CURRENT BILL
+    cartBarTotal.textContent = formatPrice(total);
 
-function renderBill() {
+    billTableName.textContent = selectedTable || "Table";
 
-    const title =
-        document.getElementById("selectedTableTitle");
+    subtotal.textContent = formatPrice(total);
+    grandTotal.textContent = formatPrice(total);
 
-    const container =
-        document.getElementById("orderItems");
-
-    const subtotalElement =
-        document.getElementById("subtotal");
-
-    const totalElement =
-        document.getElementById("grandTotal");
-
-    if (!selectedTable) {
-
-        title.textContent = "Select a Table";
-
-        container.textContent =
-            "Please select a table.";
-
-        subtotalElement.textContent = formatMoney(0);
-        totalElement.textContent = formatMoney(0);
-
+    if (currentOrder.length === 0) {
+        orderItems.innerHTML = `
+            <div class="empty-state">
+                <p>No items added yet</p>
+            </div>
+        `;
         return;
     }
 
-    title.textContent =
-        `Table ${selectedTable} - Current Bill`;
+    orderItems.innerHTML = currentOrder.map(item => `
+        <div class="bill-item">
 
-    const cart = orders[selectedTable];
-
-    container.innerHTML = "";
-
-    if (cart.length === 0) {
-        container.textContent = "No items added yet.";
-    }
-
-    cart.forEach((item, index) => {
-
-        const div = document.createElement("div");
-
-        div.className = "order-item";
-
-        div.innerHTML = `
-            <div>
-                <h4>${escapeHTML(item.name)}</h4>
-
-                <p>
-                    ${formatMoney(item.price)} × ${item.qty}
-                </p>
+            <div class="bill-item-info">
+                <strong>${escapeHTML(item.name)}</strong>
+                <small>
+                    ${formatPrice(item.price)} × ${item.quantity}
+                </small>
             </div>
 
             <div class="quantity-controls">
 
                 <button
-                    data-quantity="${index}"
-                    data-amount="-1">
+                    type="button"
+                    data-quantity-action="minus"
+                    data-item-id="${escapeHTML(item.id)}">
                     −
                 </button>
 
-                <span>${item.qty}</span>
+                <span>${item.quantity}</span>
 
                 <button
-                    data-quantity="${index}"
-                    data-amount="1">
+                    type="button"
+                    data-quantity-action="plus"
+                    data-item-id="${escapeHTML(item.id)}">
                     +
                 </button>
 
             </div>
-        `;
 
-        container.appendChild(div);
+            <div class="bill-item-price">
+                ${formatPrice(item.price * item.quantity)}
+            </div>
+
+        </div>
+    `).join("");
+}
+
+
+// ==========================================
+// BILL DRAWER
+// ==========================================
+
+function openBill() {
+    if (!selectedTable) return;
+
+    billPanel.hidden = false;
+    billBackdrop.hidden = false;
+
+    updateBill();
+
+    requestAnimationFrame(() => {
+        billPanel.classList.add("open");
+        billBackdrop.classList.add("show");
     });
-
-    const total = calculateTotal(selectedTable);
-
-    subtotalElement.textContent = formatMoney(total);
-    totalElement.textContent = formatMoney(total);
 }
 
 
-// RENDER ORDERS PAGE
+function closeBill() {
+    billPanel.classList.remove("open");
+    billBackdrop.classList.remove("show");
 
-function renderOrders() {
-
-    renderTableSelection();
-    renderMenu();
-    renderBill();
+    setTimeout(() => {
+        if (!billPanel.classList.contains("open")) {
+            billPanel.hidden = true;
+            billBackdrop.hidden = true;
+        }
+    }, 300);
 }
 
 
+viewOrderBtn.addEventListener("click", openBill);
+
+closeBillBtn.addEventListener("click", closeBill);
+
+billBackdrop.addEventListener("click", closeBill);
+
+
+// ==========================================
 // SAVE ORDER
+// ==========================================
 
-function saveOrder() {
+saveOrderBtn.addEventListener("click", () => {
+    if (!selectedTable) return;
 
-    if (!selectedTable) {
-        alert("Select a table first.");
+    if (getCurrentOrder().length === 0) {
+        alert("Please add items before saving.");
         return;
     }
 
-    if (orders[selectedTable].length === 0) {
-        alert("Add food items before saving.");
-        return;
-    }
+    saveOrders();
 
-    saveData();
-
-    alert(
-        `Table ${selectedTable} order saved successfully!`
-    );
-
-    renderOrders();
-}
+    alert("Order saved for " + selectedTable + ".");
+    closeBill();
+});
 
 
+// ==========================================
 // COMPLETE BILL
+// ==========================================
 
-function checkout() {
+completeBillBtn.addEventListener("click", () => {
+    if (!selectedTable) return;
 
-    if (!selectedTable) {
-        alert("Please select a table.");
+    const currentOrder = getCurrentOrder();
+
+    if (currentOrder.length === 0) {
+        alert("Please add items before completing the bill.");
         return;
     }
 
-    const cart = orders[selectedTable];
-
-    if (cart.length === 0) {
-        alert("No items in this bill!");
-        return;
-    }
-
-    const total = calculateTotal(selectedTable);
+    const total = calculateTotal();
 
     const confirmed = confirm(
-        `PANKAJ HOTEL\n\n` +
-        `Table: ${selectedTable}\n` +
-        `Total Bill: ${formatMoney(total)}\n\n` +
-        `Confirm payment and close this bill?`
+        "Complete bill for " + selectedTable +
+        "?\nTotal: " + formatPrice(total)
     );
 
     if (!confirmed) return;
 
-    sales.push({
+    const completedSale = {
         id: Date.now(),
         table: selectedTable,
-        items: JSON.parse(JSON.stringify(cart)),
-        total: total,
+        items: currentOrder.map(item => ({ ...item })),
+        total,
         date: new Date().toISOString()
-    });
+    };
 
-    orders[selectedTable] = [];
+    sales.unshift(completedSale);
 
-    saveData();
+    // Release table
+    delete orders[selectedTable];
 
-    alert(
-        `Payment completed!\n\n` +
-        `Table ${selectedTable} is now available.`
-    );
+    saveOrders();
+    saveSales();
 
-    renderOrders();
-}
+    closeBill();
+
+    selectedTable = null;
+
+    orderingSection.hidden = true;
+    floorView.hidden = false;
+
+    updateTableStatus();
+    renderSales();
+
+    alert("Bill completed successfully!");
+});
 
 
-// ADMIN MENU FORM
+// ==========================================
+// TABLE STATUS
+// ==========================================
 
-function setupAdminForm() {
+function updateTableStatus() {
+    const occupiedCount = TABLE_NAMES.filter(tableName => {
+        return orders[tableName] && orders[tableName].length > 0;
+    }).length;
 
-    const form =
-        document.getElementById("addFoodForm");
+    const availableCount = TABLE_NAMES.length - occupiedCount;
 
-    if (!form) return;
+    document.querySelectorAll(".floor-table").forEach(button => {
+        const tableName = button.dataset.table;
 
-    form.addEventListener("submit", event => {
+        const occupied =
+            orders[tableName] && orders[tableName].length > 0;
 
-        event.preventDefault();
+        button.classList.toggle("occupied", Boolean(occupied));
 
-        alert(
-            "Menu is managed through menu.txt.\n\n" +
-            "Edit menu.txt in your GitHub repository " +
-            "to add, change or remove food items."
+        button.classList.toggle(
+            "selected",
+            tableName === selectedTable
         );
     });
-}
-
-
-// ADMIN - DISPLAY MENU
-
-function renderAdminMenu() {
-
-    const container =
-        document.getElementById("adminFoodList");
-
-    if (!container) return;
-
-    container.innerHTML = "";
-
-    if (menuItems.length === 0) {
-
-        container.innerHTML =
-            "<p>No menu items loaded from menu.txt.</p>";
-
-        return;
-    }
-
-    menuItems.forEach(item => {
-
-        const div = document.createElement("div");
-
-        div.className = "admin-food-item";
-
-        div.innerHTML = `
-            <div>
-                <h4>${escapeHTML(item.name)}</h4>
-
-                <p>
-                    ${escapeHTML(item.category)} ·
-                    ${formatMoney(item.price)}
-                </p>
-            </div>
-        `;
-
-        container.appendChild(div);
-    });
-}
-
-
-// TABLE MANAGEMENT - 15 TABLE CARDS
-
-function renderTableManagement() {
-
-    const container =
-        document.getElementById("tableManagementGrid");
-
-    if (!container) return;
-
-    container.innerHTML = "";
-
-    let occupied = 0;
-
-    for (let i = 1; i <= TOTAL_TABLES; i++) {
-
-        const isOccupied = orders[i].length > 0;
-
-        if (isOccupied) occupied++;
-
-        const card = document.createElement("button");
-
-        card.type = "button";
-
-        card.className =
-            "table-card" +
-            (isOccupied ? " occupied" : "");
-
-        card.innerHTML = `
-            <p>Table ${i}</p>
-
-            <span>
-                ${isOccupied ? "Occupied" : "Available"}
-            </span>
-
-            ${isOccupied
-                ? `<span>${formatMoney(calculateTotal(i))}</span>`
-                : ""}
-        `;
-
-        card.addEventListener("click", () => {
-
-            selectedTable = i;
-
-            document.querySelector(
-                '[data-page="orders"]'
-            ).click();
-        });
-
-        container.appendChild(card);
-    }
 
     document.getElementById("totalTables").textContent =
-        TOTAL_TABLES;
+        TABLE_NAMES.length;
 
     document.getElementById("occupiedTables").textContent =
-        occupied;
+        occupiedCount;
 
     document.getElementById("availableTables").textContent =
-        TOTAL_TABLES - occupied;
+        availableCount;
 }
 
 
-// SALES MANAGEMENT
+// ==========================================
+// BOTTOM NAVIGATION
+// ==========================================
+
+document.querySelectorAll(".nav-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        const pageName = button.dataset.page;
+
+        // Close bill and clear active table view when changing pages
+        closeBill();
+
+        document.querySelectorAll(".page").forEach(page => {
+            page.classList.remove("active");
+        });
+
+        document.getElementById(pageName).classList.add("active");
+
+        document.querySelectorAll(".nav-btn").forEach(navButton => {
+            navButton.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        if (pageName === "orders") {
+            if (selectedTable) {
+                floorView.hidden = true;
+                orderingSection.hidden = false;
+            } else {
+                floorView.hidden = false;
+                orderingSection.hidden = true;
+            }
+        } else {
+            selectedTable = null;
+            floorView.hidden = false;
+            orderingSection.hidden = true;
+        }
+
+        updateTableStatus();
+
+        if (pageName === "sales") {
+            renderSales();
+        }
+    });
+});
+
+
+// ==========================================
+// SALES DISPLAY
+// ==========================================
 
 function renderSales() {
-
-    const today = new Date().toDateString();
-
-    const todayTransactions = sales.filter(
-        sale =>
-            new Date(sale.date).toDateString() === today
-    );
-
-    const revenue = todayTransactions.reduce(
-        (sum, sale) => sum + sale.total,
+    const totalSales = sales.reduce(
+        (sum, sale) => sum + Number(sale.total || 0),
         0
     );
 
-    document.getElementById("todaySales").textContent =
-        formatMoney(revenue);
-
-    document.getElementById("completedOrders").textContent =
-        todayTransactions.length;
-
-    const container =
-        document.getElementById("salesHistory");
-
-    container.innerHTML = "";
+    todaySales.textContent = formatPrice(totalSales);
+    completedOrders.textContent = sales.length;
 
     if (sales.length === 0) {
-        container.textContent = "No transactions yet.";
+        salesHistory.innerHTML = `
+            <div class="empty-state">
+                <span>₹</span>
+                <p>No sales recorded yet</p>
+            </div>
+        `;
         return;
     }
 
-    [...sales].reverse().forEach(sale => {
+    salesHistory.innerHTML = sales.map(sale => {
+        const date = new Date(sale.date);
 
-        const div = document.createElement("div");
+        const formattedDate = date.toLocaleString("en-IN", {
+            day: "numeric",
+            month: "short",
+            hour: "2-digit",
+            minute: "2-digit"
+        });
 
-        div.className = "admin-food-item";
+        return `
+            <div class="sales-history-item">
 
-        const date =
-            new Date(sale.date).toLocaleString("en-IN");
+                <div>
+                    <strong>${escapeHTML(sale.table)}</strong>
+                    <small>${formattedDate}</small>
+                </div>
 
-        div.innerHTML = `
-            <div>
-                <h4>Table ${sale.table}</h4>
+                <span class="sale-amount">
+                    ${formatPrice(sale.total)}
+                </span>
 
-                <p>${date}</p>
-
-                <p>
-                    ${sale.items.map(item =>
-                        `${escapeHTML(item.name)} × ${item.qty}`
-                    ).join(", ")}
-                </p>
             </div>
-
-            <strong>${formatMoney(sale.total)}</strong>
         `;
-
-        container.appendChild(div);
-    });
+    }).join("");
 }
 
 
-// EVENT LISTENERS
+// ==========================================
+// CLEAR SALES CONFIRMATION
+// ==========================================
 
-function setupEventListeners() {
-
-    // Add food to order
-
-    document.getElementById("foodMenu")
-        .addEventListener("click", event => {
-
-            const button =
-                event.target.closest("[data-add-item]");
-
-            if (button) {
-                addItem(Number(button.dataset.addItem));
-            }
-        });
+clearSalesBtn.addEventListener("click", () => {
+    confirmBackdrop.hidden = false;
+    confirmBackdrop.classList.add("show");
+});
 
 
-    // Change item quantity
-
-    document.getElementById("orderItems")
-        .addEventListener("click", event => {
-
-            const button =
-                event.target.closest("[data-quantity]");
-
-            if (button) {
-
-                changeQty(
-                    Number(button.dataset.quantity),
-                    Number(button.dataset.amount)
-                );
-            }
-        });
+cancelClearSalesBtn.addEventListener("click", () => {
+    confirmBackdrop.classList.remove("show");
+    confirmBackdrop.hidden = true;
+});
 
 
-    // MENU SEARCH
+confirmClearSalesBtn.addEventListener("click", () => {
+    sales = [];
 
-    const searchInput =
-        document.getElementById("menuSearch");
-
-    if (searchInput) {
-
-        searchInput.addEventListener("input", () => {
-            renderMenu();
-        });
-    }
-
-
-    // Save order
-
-    document.getElementById("saveOrderBtn")
-        .addEventListener("click", saveOrder);
-
-
-    // Complete bill
-
-    document.getElementById("completeBillBtn")
-        .addEventListener("click", checkout);
-}
-
-
-// APPLICATION START
-
-async function initApp() {
-
-    // Load saved orders and sales
-    loadData();
-
-    // Load menu from menu.txt
-    await loadMenuFromText();
-
-    // Start application
-    updateDate();
-
-    setupNavigation();
-
-    setupAdminForm();
-
-    setupEventListeners();
-
-    renderOrders();
-
-    renderAdminMenu();
-
-    renderTableManagement();
-
+    saveSales();
     renderSales();
 
-    console.log(
-        "Pankaj Hotel system initialized successfully with 15 tables."
-    );
+    confirmBackdrop.classList.remove("show");
+    confirmBackdrop.hidden = true;
+});
+
+
+confirmBackdrop.addEventListener("click", event => {
+    if (event.target === confirmBackdrop) {
+        confirmBackdrop.classList.remove("show");
+        confirmBackdrop.hidden = true;
+    }
+});
+
+
+// ==========================================
+// INITIALIZE
+// ==========================================
+
+function initializeApp() {
+    // Keep overlays hidden until opened
+    billPanel.hidden = true;
+    billBackdrop.hidden = true;
+    confirmBackdrop.hidden = true;
+
+    // Start with floor layout only
+    floorView.hidden = false;
+    orderingSection.hidden = true;
+
+    updateDate();
+    updateTableStatus();
+    renderSales();
+
+    loadMenu();
 }
 
-
-// RUN APPLICATION
-
-initApp();
+initializeApp();
