@@ -1,8 +1,8 @@
 
 /* ==========================================
    PANKAJ HOTEL - RESTAURANT POS
-   Granite Floor | Wooden Tables
-   Mobile First Design
+   Realistic Floor | Wooden Tables
+   Exact Floor Layout | Mobile First
 ========================================== */
 
 :root {
@@ -66,11 +66,9 @@ button {
 .app-header {
     min-height: 76px;
     padding: 12px max(18px, calc((100% - 1200px) / 2));
-
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     background: white;
     border-bottom: 1px solid var(--border);
 }
@@ -86,11 +84,9 @@ button {
     height: 43px;
     display: grid;
     place-items: center;
-
     background: var(--red);
     color: white;
     border-radius: 12px;
-
     font-size: 23px;
     font-weight: 800;
 }
@@ -127,8 +123,14 @@ button {
 }
 
 @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(5px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .section-heading {
@@ -158,13 +160,10 @@ button {
     display: flex;
     align-items: center;
     gap: 7px;
-
     padding: 8px 12px;
     border-radius: 30px;
-
     background: #eaf7ef;
     color: var(--green);
-
     font-size: 11px;
     font-weight: 800;
 }
@@ -216,7 +215,8 @@ button {
 
 
 /* ==========================================
-   RESTAURANT FLOOR - GRANITE
+   FLOOR PLAN - HOMEPAGE
+   No separate card layout
 ========================================== */
 
 .floor-plan {
@@ -224,55 +224,76 @@ button {
     isolation: isolate;
     overflow: hidden;
 
-    padding: 28px 25px 40px;
-    min-height: 500px;
+    width: 100%;
+    min-height: 850px;
+    padding: 20px 35px 35px;
 
-    border: 8px solid #55575a;
-    border-radius: 14px;
+    border: none;
+    border-radius: 0;
 
-    background-color: #858585;
-
+    /* Layered granite-like surface */
+    background-color: #858582;
     background-image:
-        radial-gradient(ellipse at 12% 20%, rgba(255,255,255,.20) 0 1px, transparent 2px),
-        radial-gradient(ellipse at 70% 30%, rgba(20,20,20,.18) 0 1px, transparent 2px),
-        radial-gradient(ellipse at 35% 75%, rgba(255,255,255,.16) 0 1px, transparent 2px),
-        radial-gradient(ellipse at 90% 85%, rgba(0,0,0,.16) 0 1px, transparent 2px),
+        radial-gradient(ellipse at 12% 18%,
+            rgba(255,255,255,.24) 0 1px,
+            transparent 2px),
+        radial-gradient(ellipse at 76% 28%,
+            rgba(30,30,30,.18) 0 1px,
+            transparent 2px),
+        radial-gradient(ellipse at 42% 68%,
+            rgba(255,255,255,.18) 0 1px,
+            transparent 2px),
+        radial-gradient(ellipse at 90% 84%,
+            rgba(20,20,20,.16) 0 1px,
+            transparent 2px),
         repeating-linear-gradient(
             115deg,
             rgba(255,255,255,.035) 0px,
-            rgba(255,255,255,.035) 2px,
+            rgba(255,255,255,.035) 1px,
             transparent 2px,
-            transparent 8px
+            transparent 9px
         ),
-        linear-gradient(135deg, #999, #777 50%, #898989);
+        repeating-linear-gradient(
+            35deg,
+            rgba(0,0,0,.025) 0px,
+            transparent 2px,
+            rgba(255,255,255,.035) 4px,
+            transparent 12px
+        ),
+        linear-gradient(135deg, #999995, #777773 50%, #92928d);
 
-    box-shadow:
-        inset 0 0 25px rgba(0,0,0,.2),
-        0 5px 15px rgba(0,0,0,.1);
+    box-shadow: none;
 }
 
 
 /* ==========================================
-   WASH COUNTERS
+   WASH AREA - TOP CENTRE
 ========================================== */
 
 .wash-area {
-    width: min(100%, 350px);
-    min-height: 95px;
+    position: relative;
+    z-index: 2;
+
+    width: 200px;
+    min-height: 105px;
 
     display: flex;
     justify-content: center;
     align-items: stretch;
-    gap: 10px;
+    gap: 8px;
 
     margin: 0 auto 45px;
     padding: 8px;
 
-    background: #505050;
-    border: 2px solid #393939;
-    border-radius: 8px;
+    background:
+        linear-gradient(145deg, #dfe1e2, #9da1a3 45%, #d7d9da);
 
-    box-shadow: 0 5px 10px rgba(0,0,0,.28);
+    border: 2px solid #777b7d;
+    border-radius: 5px;
+
+    box-shadow:
+        inset 0 2px 5px rgba(255,255,255,.75),
+        0 4px 9px rgba(0,0,0,.22);
 }
 
 .wash-counter {
@@ -286,16 +307,16 @@ button {
     gap: 4px;
 
     background:
-        linear-gradient(145deg, #eeeeee, #a9adb0);
+        linear-gradient(145deg, #f2f3f3, #b7bbbd 55%, #e1e3e3);
 
-    border: 2px solid #85898b;
-    border-radius: 6px;
+    border: 1px solid #8c9091;
+    border-radius: 4px;
 
     color: #343434;
 
     box-shadow:
         inset 0 2px 5px rgba(255,255,255,.8),
-        0 2px 4px rgba(0,0,0,.2);
+        0 2px 4px rgba(0,0,0,.18);
 }
 
 .wash-icon {
@@ -314,43 +335,67 @@ button {
 
 
 /* ==========================================
-   TABLE LAYOUT
+   EXACT TABLE POSITIONS
+
+   Left  : 3 Rectangle Tables
+   Right : 5 Round Tables
+   Bottom: 1 Square Table
 ========================================== */
 
 .floor-tables {
-    width: min(100%, 780px);
-    margin: auto;
+    position: relative;
+
+    width: min(100%, 730px);
+    margin: 0 auto;
 
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px 55px;
-    align-items: center;
+
+    grid-template-columns: 1.2fr .8fr;
+    grid-template-rows: auto auto;
+
+    column-gap: 90px;
+    row-gap: 45px;
+
+    align-items: start;
 }
+
+/* LEFT COLUMN - 3 RECTANGLE TABLES */
 
 .rectangle-column {
+    grid-column: 1;
+    grid-row: 1;
+
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 75px;
 }
 
+/* RIGHT COLUMN - 5 ROUND TABLES */
+
 .round-column {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 35px 22px;
-    justify-items: center;
+    grid-column: 2;
+    grid-row: 1;
+
+    display: flex;
+    flex-direction: column;
     align-items: center;
+    gap: 25px;
 }
+
+/* BOTTOM CENTRE - SQUARE TABLE */
 
 .square-row {
     grid-column: 1 / -1;
+    grid-row: 2;
+
     display: flex;
     justify-content: center;
-    margin-top: 8px;
+    margin-top: 20px;
 }
 
 
 /* ==========================================
-   WOODEN TABLE STYLE
+   TABLE SURFACE - WOOD TEXTURE
 ========================================== */
 
 .floor-table {
@@ -372,23 +417,41 @@ button {
         repeating-linear-gradient(
             0deg,
             transparent 0px,
-            rgba(255,220,170,.13) 3px,
-            transparent 7px,
-            rgba(45,20,5,.13) 11px
+            rgba(255,220,170,.10) 2px,
+            transparent 5px,
+            rgba(45,20,5,.12) 8px,
+            transparent 13px
         ),
-        linear-gradient(135deg, #bd895a, #8a542f 48%, #63391f);
+        repeating-linear-gradient(
+            90deg,
+            rgba(255,255,255,.025) 0px,
+            transparent 2px,
+            rgba(30,10,0,.035) 5px,
+            transparent 12px
+        ),
+        linear-gradient(
+            135deg,
+            #bd895a,
+            #956039 35%,
+            #754526 70%,
+            #63391f
+        );
 
     border: 4px solid #59331e;
-    box-shadow:
-        inset 0 3px 5px rgba(255,220,180,.25),
-        inset 0 -4px 7px rgba(30,10,0,.3),
-        0 5px 8px rgba(0,0,0,.32);
 
-    transition: transform .18s ease, filter .18s ease;
+    box-shadow:
+        inset 0 3px 6px rgba(255,220,180,.25),
+        inset 0 -5px 8px rgba(30,10,0,.32),
+        0 6px 12px rgba(0,0,0,.32);
+
+    transition:
+        transform .18s ease,
+        filter .18s ease,
+        box-shadow .18s ease;
 }
 
 .floor-table:hover {
-    filter: brightness(1.12);
+    filter: brightness(1.08);
     transform: translateY(-2px);
 }
 
@@ -415,33 +478,35 @@ button {
 }
 
 
-/* Rectangle tables */
+/* RECTANGLE TABLES */
 
 .rectangle-table {
     width: 100%;
-    min-height: 100px;
-    border-radius: 12px;
+    height: 125px;
+    min-height: 125px;
+    border-radius: 9px;
 }
 
-/* Round tables */
+/* ROUND TABLES */
 
 .round-table {
-    width: 112px;
-    height: 112px;
+    width: 115px;
+    height: 115px;
+    flex-shrink: 0;
     border-radius: 50%;
 }
 
-/* Square table */
+/* SQUARE TABLE */
 
 .square-table {
-    width: 130px;
-    height: 110px;
-    border-radius: 14px;
+    width: 125px;
+    height: 125px;
+    border-radius: 10px;
 }
 
 
 /* ==========================================
-   CHAIRS - DECORATIVE SEAT ELEMENTS
+   CHAIRS
 ========================================== */
 
 .floor-table::before,
@@ -453,14 +518,16 @@ button {
     width: 24px;
     height: 13px;
 
-    background: linear-gradient(180deg, #d7bb98, #94704e);
-    border: 2px solid #65472f;
-    border-radius: 5px;
+    background:
+        linear-gradient(180deg, #d7bb98, #94704e);
 
-    box-shadow: 0 2px 4px rgba(0,0,0,.35);
+    border: 2px solid #65472f;
+    border-radius: 4px;
+
+    box-shadow: 0 3px 5px rgba(0,0,0,.32);
 }
 
-/* Rectangle table: 8 chairs, four on each long side */
+/* Rectangle - chairs on both long sides */
 
 .rectangle-table::before {
     left: 10%;
@@ -472,19 +539,19 @@ button {
         76px 0 0 -1px #bd9a73,
         76px 0 0 1px #65472f,
 
-        0 108px 0 -1px #bd9a73,
-        0 108px 0 1px #65472f,
-        38px 108px 0 -1px #bd9a73,
-        38px 108px 0 1px #65472f,
-        76px 108px 0 -1px #bd9a73,
-        76px 108px 0 1px #65472f;
+        0 140px 0 -1px #bd9a73,
+        0 140px 0 1px #65472f,
+        38px 140px 0 -1px #bd9a73,
+        38px 140px 0 1px #65472f,
+        76px 140px 0 -1px #bd9a73,
+        76px 140px 0 1px #65472f;
 }
 
 .rectangle-table::after {
     display: none;
 }
 
-/* Round table: two chairs */
+/* Round - two opposite chairs */
 
 .round-table::before {
     top: -17px;
@@ -498,7 +565,7 @@ button {
     transform: translateX(-50%);
 }
 
-/* Square table: four chairs */
+/* Square - four chairs */
 
 .square-table::before {
     top: -17px;
@@ -506,8 +573,8 @@ button {
     transform: translateX(-50%);
 
     box-shadow:
-        0 127px 0 -1px #bd9a73,
-        0 127px 0 1px #65472f;
+        0 147px 0 -1px #bd9a73,
+        0 147px 0 1px #65472f;
 }
 
 .square-table::after {
@@ -518,8 +585,8 @@ button {
     transform: translateY(-50%);
 
     box-shadow:
-        144px 0 0 -1px #bd9a73,
-        144px 0 0 1px #65472f;
+        139px 0 0 -1px #bd9a73,
+        139px 0 0 1px #65472f;
 }
 
 
@@ -1306,13 +1373,28 @@ button {
 
 @media (max-width: 900px) {
 
+    .floor-plan {
+        min-height: 760px;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
     .floor-tables {
-        gap: 32px;
+        width: min(100%, 650px);
+        column-gap: 55px;
+    }
+
+    .rectangle-column {
+        gap: 65px;
+    }
+
+    .round-column {
+        gap: 25px;
     }
 
     .round-table {
-        width: 95px;
-        height: 95px;
+        width: 100px;
+        height: 100px;
     }
 
     #foodMenu {
@@ -1347,8 +1429,8 @@ button {
     }
 
     .main-content {
-        width: calc(100% - 26px);
-        padding-top: 22px;
+        width: calc(100% - 18px);
+        padding-top: 18px;
     }
 
     .section-heading h2 {
@@ -1359,16 +1441,21 @@ button {
         font-size: 11px;
     }
 
+    /* Keep the same floor arrangement */
+
     .floor-plan {
-        min-height: 0;
-        padding: 21px 11px 32px;
-        border-width: 5px;
+        width: 100%;
+        min-height: 720px;
+
+        padding: 18px 10px 30px;
+        border: none;
+        border-radius: 0;
     }
 
     .wash-area {
-        width: min(100%, 290px);
+        width: 170px;
         min-height: 82px;
-        margin-bottom: 36px;
+        margin-bottom: 35px;
     }
 
     .wash-counter strong {
@@ -1380,29 +1467,41 @@ button {
     }
 
     .floor-tables {
-        gap: 30px 13px;
+        width: 100%;
+
+        grid-template-columns: 1.2fr .8fr;
+        grid-template-rows: auto auto;
+
+        column-gap: 15px;
+        row-gap: 30px;
     }
 
     .rectangle-column {
-        gap: 36px;
-    }
-
-    .rectangle-table {
-        min-height: 79px;
+        gap: 52px;
     }
 
     .round-column {
-        gap: 29px 8px;
+        gap: 25px;
+    }
+
+    .rectangle-table {
+        width: 100%;
+        height: 85px;
+        min-height: 85px;
     }
 
     .round-table {
-        width: min(100%, 80px);
-        height: 80px;
+        width: 72px;
+        height: 72px;
+    }
+
+    .square-row {
+        margin-top: 10px;
     }
 
     .square-table {
-        width: 105px;
-        height: 88px;
+        width: 100px;
+        height: 100px;
     }
 
     .table-name {
@@ -1413,43 +1512,57 @@ button {
         font-size: 9px;
     }
 
-    .rectangle-table::before {
-        left: 7%;
-        top: -17px;
+    /* Mobile chair sizing */
 
-        box-shadow:
-            31px 0 0 -1px #bd9a73,
-            31px 0 0 1px #65472f,
-            62px 0 0 -1px #bd9a73,
-            62px 0 0 1px #65472f,
-
-            0 87px 0 -1px #bd9a73,
-            0 87px 0 1px #65472f,
-            31px 87px 0 -1px #bd9a73,
-            31px 87px 0 1px #65472f,
-            62px 87px 0 -1px #bd9a73,
-            62px 87px 0 1px #65472f;
-    }
-
-    .round-table::before,
-    .round-table::after,
-    .square-table::before,
-    .square-table::after {
-        width: 18px;
+    .floor-table::before,
+    .floor-table::after {
+        width: 17px;
         height: 10px;
     }
 
-    .square-table::before {
+    .rectangle-table::before {
+        left: 8%;
+        top: -15px;
+
         box-shadow:
-            0 105px 0 -1px #bd9a73,
-            0 105px 0 1px #65472f;
+            25px 0 0 -1px #bd9a73,
+            25px 0 0 1px #65472f,
+            50px 0 0 -1px #bd9a73,
+            50px 0 0 1px #65472f,
+
+            0 100px 0 -1px #bd9a73,
+            0 100px 0 1px #65472f,
+            25px 100px 0 -1px #bd9a73,
+            25px 100px 0 1px #65472f,
+            50px 100px 0 -1px #bd9a73,
+            50px 100px 0 1px #65472f;
+    }
+
+    .round-table::before {
+        top: -14px;
+    }
+
+    .round-table::after {
+        bottom: -14px;
+    }
+
+    .square-table::before {
+        top: -14px;
+
+        box-shadow:
+            0 114px 0 -1px #bd9a73,
+            0 114px 0 1px #65472f;
     }
 
     .square-table::after {
+        left: -14px;
+
         box-shadow:
-            119px 0 0 -1px #bd9a73,
-            119px 0 0 1px #65472f;
+            114px 0 0 -1px #bd9a73,
+            114px 0 0 1px #65472f;
     }
+
+    /* Ordering */
 
     .selected-table-card {
         padding: 16px;
@@ -1492,10 +1605,14 @@ button {
         font-size: 13px;
     }
 
+    /* Cart */
+
     #cartBar {
         bottom: 82px;
         width: calc(100% - 22px);
     }
+
+    /* Navigation */
 
     .bottom-nav {
         min-height: 68px;
@@ -1508,6 +1625,8 @@ button {
     .nav-icon {
         font-size: 21px;
     }
+
+    /* Statistics */
 
     .table-statistics {
         gap: 8px;
@@ -1550,6 +1669,8 @@ button {
         font-size: 10px;
     }
 
+    /* Bill */
+
     .bill-item {
         grid-template-columns: 1fr auto;
         row-gap: 8px;
@@ -1569,7 +1690,7 @@ button {
 @media (max-width: 360px) {
 
     .main-content {
-        width: calc(100% - 18px);
+        width: calc(100% - 12px);
     }
 
     .floor-plan {
@@ -1578,12 +1699,30 @@ button {
     }
 
     .floor-tables {
-        gap: 25px 8px;
+        column-gap: 9px;
+    }
+
+    .rectangle-column {
+        gap: 48px;
+    }
+
+    .round-column {
+        gap: 23px;
     }
 
     .round-table {
-        width: 69px;
-        height: 69px;
+        width: 65px;
+        height: 65px;
+    }
+
+    .rectangle-table {
+        height: 78px;
+        min-height: 78px;
+    }
+
+    .square-table {
+        width: 90px;
+        height: 90px;
     }
 
     .table-name {
@@ -1593,50 +1732,6 @@ button {
     .food-item {
         padding: 9px;
     }
-   /* FLOOR - GREY GRANITE TEXTURE */
-.floor-plan {
-    background-color: #d8d8d5;
-    background-image:
-        repeating-linear-gradient(
-            35deg,
-            transparent 0px,
-            rgba(80, 80, 80, 0.035) 2px,
-            transparent 4px,
-            transparent 18px
-        ),
-        repeating-linear-gradient(
-            120deg,
-            rgba(255,255,255,0.15) 0px,
-            transparent 3px,
-            rgba(80,80,80,0.04) 5px,
-            transparent 20px
-        );
-}
-
-/* WOODEN TABLE TEXTURE */
-.floor-table {
-    background-image:
-        repeating-linear-gradient(
-            0deg,
-            rgba(70, 35, 12, 0.08) 0px,
-            transparent 2px,
-            rgba(255,255,255,0.08) 4px,
-            transparent 9px
-        ) !important;
-    border: 2px solid #79502f;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.18);
-}
-
-/* WASH AREA - KEEP EXISTING SIZE AND POSITION */
-.wash-area {
-    background: linear-gradient(
-        135deg,
-        #d9dcde,
-        #f4f4f4,
-        #c9cdcf
-    );
-    border: 1px solid #aaa;
-}
 
     .food-item-name {
         font-size: 11px;
