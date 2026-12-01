@@ -231,8 +231,6 @@ function renderCategories() {
 }
 
 
-/* Mobile-friendly category click */
-
 menuCategories.addEventListener("click", event => {
     const button = event.target.closest("[data-category]");
 
@@ -311,7 +309,6 @@ foodMenu.addEventListener("click", event => {
 
 /* ==========================================
    TABLE SELECTION
-   Direct click listeners for both floor plans
 ========================================== */
 
 function setupTableButtons() {
@@ -721,6 +718,7 @@ document.querySelectorAll(".nav-btn").forEach(button => {
 
 /* ==========================================
    SALES DISPLAY
+   Expandable completed bill dropdown
 ========================================== */
 
 function renderSales() {
@@ -748,21 +746,58 @@ function renderSales() {
         const formattedDate = date.toLocaleString("en-IN", {
             day: "numeric",
             month: "short",
+            year: "numeric",
             hour: "2-digit",
             minute: "2-digit"
         });
 
-        return `
-            <div class="sales-history-item">
+        const itemsHTML = (sale.items || []).map(item => `
+            <div class="completed-bill-item">
                 <div>
-                    <strong>${escapeHTML(sale.table)}</strong>
-                    <small>${formattedDate}</small>
+                    <strong>${escapeHTML(item.name)}</strong>
+                    <small>
+                        ${formatPrice(item.price)} × ${item.quantity}
+                    </small>
                 </div>
 
-                <span class="sale-amount">
-                    ${formatPrice(sale.total)}
-                </span>
+                <strong>
+                    ${formatPrice(item.price * item.quantity)}
+                </strong>
             </div>
+        `).join("");
+
+        return `
+            <details class="completed-sale">
+                <summary class="completed-sale-summary">
+                    <div class="completed-sale-info">
+                        <strong>${escapeHTML(sale.table)}</strong>
+                        <small>${formattedDate}</small>
+                    </div>
+
+                    <div class="completed-sale-total">
+                        <strong>${formatPrice(sale.total)}</strong>
+                        <span>View Bill ⌄</span>
+                    </div>
+                </summary>
+
+                <div class="completed-sale-details">
+                    <div class="completed-sale-heading">
+                        <strong>Order Details</strong>
+                        <span>${(sale.items || []).length} items</span>
+                    </div>
+
+                    ${itemsHTML || `
+                        <div class="empty-state">
+                            <p>Item details not available</p>
+                        </div>
+                    `}
+
+                    <div class="completed-sale-grand-total">
+                        <span>Grand Total</span>
+                        <strong>${formatPrice(sale.total)}</strong>
+                    </div>
+                </div>
+            </details>
         `;
     }).join("");
 }
