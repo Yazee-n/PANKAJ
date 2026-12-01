@@ -296,6 +296,7 @@ input:focus-visible {
     gap: 3px;
     transition: background 0.18s, border 0.18s, transform 0.18s;
     position: relative;
+    touch-action: manipulation;
 }
 
 .floor-table:active {
@@ -313,8 +314,6 @@ input:focus-visible {
     font-weight: 500;
 }
 
-/* Rectangle tables */
-
 .rectangle-table {
     width: 100%;
     max-width: 135px;
@@ -322,15 +321,11 @@ input:focus-visible {
     border-radius: 11px;
 }
 
-/* Round tables */
-
 .round-table {
     width: 62px;
     height: 62px;
     border-radius: 50%;
 }
-
-/* Square table */
 
 .square-row {
     display: flex;
@@ -344,8 +339,6 @@ input:focus-visible {
     border-radius: 13px;
 }
 
-/* Occupied */
-
 .floor-table.occupied {
     background: var(--occupied);
     border-color: #f2b9bd;
@@ -354,8 +347,6 @@ input:focus-visible {
 .floor-table.occupied .table-number {
     color: var(--primary-dark);
 }
-
-/* Selected */
 
 .floor-table.selected {
     background: var(--selected);
@@ -460,9 +451,6 @@ input:focus-visible {
     margin-top: 4px;
 }
 
-
-/* Search */
-
 .search-box {
     height: 46px;
     display: flex;
@@ -494,9 +482,6 @@ input:focus-visible {
     color: #aaa;
 }
 
-
-/* Categories */
-
 .menu-categories {
     display: flex;
     gap: 8px;
@@ -505,6 +490,7 @@ input:focus-visible {
     padding-bottom: 13px;
     margin-bottom: 12px;
     scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
 }
 
 .menu-categories::-webkit-scrollbar {
@@ -520,6 +506,7 @@ input:focus-visible {
     color: #666;
     font-size: 11px;
     font-weight: 650;
+    touch-action: manipulation;
 }
 
 .category-btn.active {
@@ -527,9 +514,6 @@ input:focus-visible {
     color: white;
     border-color: var(--primary);
 }
-
-
-/* Food grid */
 
 .food-menu {
     display: grid;
@@ -567,13 +551,14 @@ input:focus-visible {
 
 .add-item-btn {
     width: 100%;
-    min-height: 34px;
+    min-height: 38px;
     background: var(--primary-light);
     color: var(--primary);
     border: 1px solid #ffdcdf;
     border-radius: 9px;
     font-size: 11px;
     font-weight: 750;
+    touch-action: manipulation;
 }
 
 .add-item-btn:active {
@@ -675,6 +660,7 @@ input:focus-visible {
     gap: 4px;
     font-size: 10px;
     font-weight: 600;
+    touch-action: manipulation;
 }
 
 .nav-icon {
@@ -746,8 +732,8 @@ input:focus-visible {
 }
 
 .close-bill-btn {
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     background: #f2f2f2;
     font-size: 23px;
@@ -759,6 +745,7 @@ input:focus-visible {
     overflow-y: auto;
     flex: 1;
     min-height: 100px;
+    -webkit-overflow-scrolling: touch;
 }
 
 .bill-items-heading {
@@ -815,12 +802,13 @@ input:focus-visible {
 }
 
 .quantity-controls button {
-    width: 27px;
-    height: 27px;
+    width: 30px;
+    height: 30px;
     border-radius: 8px;
     background: #f4f4f4;
     color: var(--text);
     font-size: 16px;
+    touch-action: manipulation;
 }
 
 .quantity-controls span {
@@ -871,6 +859,7 @@ input:focus-visible {
     border-radius: 11px;
     font-size: 13px;
     font-weight: 750;
+    touch-action: manipulation;
 }
 
 .save-order-btn {
@@ -989,6 +978,149 @@ input:focus-visible {
     display: flex;
     flex-direction: column;
 }
+
+
+/* =====================================
+   COMPLETED SALES BILL DROPDOWN
+===================================== */
+
+.completed-sale {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.completed-sale:last-child {
+    margin-bottom: 0;
+}
+
+.completed-sale-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 12px;
+    cursor: pointer;
+    list-style: none;
+    min-height: 68px;
+    touch-action: manipulation;
+}
+
+.completed-sale-summary::-webkit-details-marker {
+    display: none;
+}
+
+.completed-sale-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.completed-sale-info strong {
+    font-size: 13px;
+}
+
+.completed-sale-info small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.completed-sale-total {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.completed-sale-total strong {
+    font-size: 14px;
+    color: var(--primary);
+}
+
+.completed-sale-total span {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.completed-sale[open] .completed-sale-total span {
+    color: var(--primary);
+}
+
+.completed-sale-details {
+    padding: 13px;
+    border-top: 1px solid var(--border);
+    background: #fafafa;
+}
+
+.completed-sale-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 11px;
+}
+
+.completed-sale-heading span {
+    color: var(--muted);
+}
+
+.completed-bill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.completed-bill-item div {
+    min-width: 0;
+}
+
+.completed-bill-item div strong {
+    display: block;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.completed-bill-item small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.completed-bill-item > strong {
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.completed-sale-grand-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    margin-top: 5px;
+}
+
+.completed-sale-grand-total span {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.completed-sale-grand-total strong {
+    font-size: 17px;
+    color: var(--primary);
+}
+
+
+/* =====================================
+   OLD SALES HISTORY SUPPORT
+===================================== */
 
 .sales-history-item {
     display: flex;
@@ -1250,5 +1382,9 @@ input:focus-visible {
 
     .food-card {
         padding: 11px 9px;
+    }
+
+    .completed-sale-summary {
+        padding: 13px 10px;
     }
 }
