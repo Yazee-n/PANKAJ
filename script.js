@@ -7,7 +7,7 @@
 
 // SETTINGS
 
-const TOTAL_TABLES = 8;
+const TOTAL_TABLES = 15;
 const STORAGE_KEY = "pankajHotelData";
 
 
