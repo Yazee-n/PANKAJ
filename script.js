@@ -1,6 +1,7 @@
 
 /* ==========================================
    PANKAJ HOTEL - ORDER MANAGEMENT
+   Mobile Touch Compatible Version
 ========================================== */
 
 const STORAGE_KEYS = {
@@ -21,9 +22,19 @@ const TABLE_NAMES = [
 ];
 
 
-// ==========================================
-// DATA
-// ==========================================
+/* ==========================================
+   DATA
+========================================== */
+
+function loadData(key, fallback) {
+    try {
+        const saved = localStorage.getItem(key);
+        return saved ? JSON.parse(saved) : fallback;
+    } catch (error) {
+        console.error("Storage error:", error);
+        return fallback;
+    }
+}
 
 let orders = loadData(STORAGE_KEYS.orders, {});
 let sales = loadData(STORAGE_KEYS.sales, []);
@@ -34,78 +45,66 @@ let activeCategory = "All";
 let searchText = "";
 
 
-// ==========================================
-// ELEMENTS
-// ==========================================
+/* ==========================================
+   ELEMENTS
+========================================== */
 
-const floorView = document.getElementById("floorView");
-const orderingSection = document.getElementById("orderingSection");
+const $ = id => document.getElementById(id);
 
-const selectedTableTitle = document.getElementById("selectedTableTitle");
-const backToFloorBtn = document.getElementById("backToFloorBtn");
+const floorView = $("floorView");
+const orderingSection = $("orderingSection");
 
-const menuCategories = document.getElementById("menuCategories");
-const foodMenu = document.getElementById("foodMenu");
-const menuSearch = document.getElementById("menuSearch");
+const selectedTableTitle = $("selectedTableTitle");
+const backToFloorBtn = $("backToFloorBtn");
 
-const cartCount = document.getElementById("cartCount");
-const cartBarTotal = document.getElementById("cartBarTotal");
+const menuCategories = $("menuCategories");
+const foodMenu = $("foodMenu");
+const menuSearch = $("menuSearch");
 
-const billPanel = document.getElementById("billPanel");
-const billBackdrop = document.getElementById("billBackdrop");
-const viewOrderBtn = document.getElementById("viewOrderBtn");
-const closeBillBtn = document.getElementById("closeBillBtn");
+const cartCount = $("cartCount");
+const cartBarTotal = $("cartBarTotal");
 
-const billTableName = document.getElementById("billTableName");
-const orderItems = document.getElementById("orderItems");
+const billPanel = $("billPanel");
+const billBackdrop = $("billBackdrop");
+const viewOrderBtn = $("viewOrderBtn");
+const closeBillBtn = $("closeBillBtn");
 
-const subtotal = document.getElementById("subtotal");
-const grandTotal = document.getElementById("grandTotal");
+const billTableName = $("billTableName");
+const orderItems = $("orderItems");
 
-const saveOrderBtn = document.getElementById("saveOrderBtn");
-const completeBillBtn = document.getElementById("completeBillBtn");
+const subtotal = $("subtotal");
+const grandTotal = $("grandTotal");
 
-const todaySales = document.getElementById("todaySales");
-const completedOrders = document.getElementById("completedOrders");
-const salesHistory = document.getElementById("salesHistory");
+const saveOrderBtn = $("saveOrderBtn");
+const completeBillBtn = $("completeBillBtn");
 
-const clearSalesBtn = document.getElementById("clearSalesBtn");
-const confirmBackdrop = document.getElementById("confirmBackdrop");
-const cancelClearSalesBtn = document.getElementById("cancelClearSalesBtn");
-const confirmClearSalesBtn = document.getElementById("confirmClearSalesBtn");
+const todaySales = $("todaySales");
+const completedOrders = $("completedOrders");
+const salesHistory = $("salesHistory");
+
+const clearSalesBtn = $("clearSalesBtn");
+const confirmBackdrop = $("confirmBackdrop");
+const cancelClearSalesBtn = $("cancelClearSalesBtn");
+const confirmClearSalesBtn = $("confirmClearSalesBtn");
 
 
-// ==========================================
-// STORAGE FUNCTIONS
-// ==========================================
-
-function loadData(key, fallback) {
-    try {
-        const saved = localStorage.getItem(key);
-        return saved ? JSON.parse(saved) : fallback;
-    } catch (error) {
-        console.error("Storage loading error:", error);
-        return fallback;
-    }
-}
-
+/* ==========================================
+   HELPERS
+========================================== */
 
 function saveOrders() {
     localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
 }
 
-
 function saveSales() {
     localStorage.setItem(STORAGE_KEYS.sales, JSON.stringify(sales));
 }
-
 
 function formatPrice(amount) {
     return "₹" + Number(amount || 0).toLocaleString("en-IN", {
         maximumFractionDigits: 2
     });
 }
-
 
 function escapeHTML(value) {
     return String(value).replace(/[&<>"']/g, char => ({
@@ -117,27 +116,22 @@ function escapeHTML(value) {
     })[char]);
 }
 
-
-// ==========================================
-// DATE
-// ==========================================
-
 function updateDate() {
-    const dateElement = document.getElementById("currentDate");
+    const dateElement = $("currentDate");
 
-    if (!dateElement) return;
-
-    dateElement.textContent = new Date().toLocaleDateString("en-IN", {
-        day: "numeric",
-        month: "short",
-        year: "numeric"
-    });
+    if (dateElement) {
+        dateElement.textContent = new Date().toLocaleDateString("en-IN", {
+            day: "numeric",
+            month: "short",
+            year: "numeric"
+        });
+    }
 }
 
 
-// ==========================================
-// MENU.TXT LOADING
-// ==========================================
+/* ==========================================
+   MENU.TXT
+========================================== */
 
 async function loadMenu() {
     try {
@@ -176,30 +170,15 @@ async function loadMenu() {
 }
 
 
-// ==========================================
-// MENU.TXT PARSER
-// Expected format:
-//
-// [Biriyani]
-// Chicken Biriyani Full | 180
-// Chicken Biriyani Half | 120
-//
-// [Juices]
-// Fresh Lime | 30
-// ==========================================
-
 function parseMenu(text) {
     const items = [];
     let currentCategory = "Other";
 
-    const lines = text.split(/\r?\n/);
-
-    lines.forEach(line => {
+    text.split(/\r?\n/).forEach(line => {
         line = line.trim();
 
         if (!line || line.startsWith("#")) return;
 
-        // Category
         const categoryMatch = line.match(/^\[(.+)\]$/);
 
         if (categoryMatch) {
@@ -207,7 +186,6 @@ function parseMenu(text) {
             return;
         }
 
-        // Item and price
         const parts = line.split("|");
 
         if (parts.length < 2) return;
@@ -215,13 +193,10 @@ function parseMenu(text) {
         const name = parts[0].trim();
 
         const price = Number(
-            parts.slice(1).join("|")
-                .replace(/[₹,\s]/g, "")
+            parts.slice(1).join("|").replace(/[₹,\s]/g, "")
         );
 
-        if (!name || !Number.isFinite(price) || price < 0) {
-            return;
-        }
+        if (!name || !Number.isFinite(price) || price < 0) return;
 
         items.push({
             id: "menu-" + items.length,
@@ -235,9 +210,9 @@ function parseMenu(text) {
 }
 
 
-// ==========================================
-// MENU CATEGORIES
-// ==========================================
+/* ==========================================
+   MENU CATEGORIES
+========================================== */
 
 function renderCategories() {
     const categories = [
@@ -256,6 +231,8 @@ function renderCategories() {
 }
 
 
+/* Mobile-friendly category click */
+
 menuCategories.addEventListener("click", event => {
     const button = event.target.closest("[data-category]");
 
@@ -268,9 +245,9 @@ menuCategories.addEventListener("click", event => {
 });
 
 
-// ==========================================
-// MENU DISPLAY
-// ==========================================
+/* ==========================================
+   MENU DISPLAY
+========================================== */
 
 function renderMenu() {
     const filteredItems = menuItems.filter(item => {
@@ -295,7 +272,6 @@ function renderMenu() {
 
     foodMenu.innerHTML = filteredItems.map(item => `
         <article class="food-card">
-
             <div>
                 <h3>${escapeHTML(item.name)}</h3>
                 <div class="food-price">${formatPrice(item.price)}</div>
@@ -307,7 +283,6 @@ function renderMenu() {
                 data-add-item="${escapeHTML(item.id)}">
                 + Add
             </button>
-
         </article>
     `).join("");
 }
@@ -334,21 +309,24 @@ foodMenu.addEventListener("click", event => {
 });
 
 
-// ==========================================
-// TABLE SELECTION
-// ==========================================
+/* ==========================================
+   TABLE SELECTION
+   Direct click listeners for both floor plans
+========================================== */
 
-document.addEventListener("click", event => {
-    const tableButton = event.target.closest(".floor-table");
+function setupTableButtons() {
+    document.querySelectorAll(".floor-table").forEach(button => {
 
-    if (!tableButton) return;
+        button.addEventListener("click", function () {
+            const tableName = this.dataset.table;
 
-    const tableName = tableButton.dataset.table;
+            if (!TABLE_NAMES.includes(tableName)) return;
 
-    if (!TABLE_NAMES.includes(tableName)) return;
+            openTable(tableName);
+        });
 
-    openTable(tableName);
-});
+    });
+}
 
 
 function openTable(tableName) {
@@ -372,12 +350,17 @@ function openTable(tableName) {
 
     updateBill();
     updateTableStatus();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 }
 
 
-// ==========================================
-// BACK TO FLOOR
-// ==========================================
+/* ==========================================
+   BACK TO FLOOR
+========================================== */
 
 backToFloorBtn.addEventListener("click", () => {
     closeBill();
@@ -388,12 +371,17 @@ backToFloorBtn.addEventListener("click", () => {
     floorView.hidden = false;
 
     updateTableStatus();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 });
 
 
-// ==========================================
-// ORDER FUNCTIONS
-// ==========================================
+/* ==========================================
+   ORDER FUNCTIONS
+========================================== */
 
 function getCurrentOrder() {
     if (!selectedTable) return [];
@@ -427,10 +415,6 @@ function addItemToOrder(item) {
     updateTableStatus();
 }
 
-
-// ==========================================
-// QUANTITY CONTROLS
-// ==========================================
 
 function changeQuantity(itemId, change) {
     if (!selectedTable) return;
@@ -469,9 +453,9 @@ orderItems.addEventListener("click", event => {
 });
 
 
-// ==========================================
-// TOTAL CALCULATION
-// ==========================================
+/* ==========================================
+   TOTALS
+========================================== */
 
 function calculateTotal() {
     return getCurrentOrder().reduce((total, item) => {
@@ -480,13 +464,8 @@ function calculateTotal() {
 }
 
 
-// ==========================================
-// UPDATE BILL
-// ==========================================
-
 function updateBill() {
     const currentOrder = getCurrentOrder();
-
     const total = calculateTotal();
 
     const totalItems = currentOrder.reduce(
@@ -515,7 +494,6 @@ function updateBill() {
 
     orderItems.innerHTML = currentOrder.map(item => `
         <div class="bill-item">
-
             <div class="bill-item-info">
                 <strong>${escapeHTML(item.name)}</strong>
                 <small>
@@ -524,7 +502,6 @@ function updateBill() {
             </div>
 
             <div class="quantity-controls">
-
                 <button
                     type="button"
                     data-quantity-action="minus"
@@ -540,21 +517,19 @@ function updateBill() {
                     data-item-id="${escapeHTML(item.id)}">
                     +
                 </button>
-
             </div>
 
             <div class="bill-item-price">
                 ${formatPrice(item.price * item.quantity)}
             </div>
-
         </div>
     `).join("");
 }
 
 
-// ==========================================
-// BILL DRAWER
-// ==========================================
+/* ==========================================
+   BILL DRAWER
+========================================== */
 
 function openBill() {
     if (!selectedTable) return;
@@ -585,15 +560,13 @@ function closeBill() {
 
 
 viewOrderBtn.addEventListener("click", openBill);
-
 closeBillBtn.addEventListener("click", closeBill);
-
 billBackdrop.addEventListener("click", closeBill);
 
 
-// ==========================================
-// SAVE ORDER
-// ==========================================
+/* ==========================================
+   SAVE ORDER
+========================================== */
 
 saveOrderBtn.addEventListener("click", () => {
     if (!selectedTable) return;
@@ -610,9 +583,9 @@ saveOrderBtn.addEventListener("click", () => {
 });
 
 
-// ==========================================
-// COMPLETE BILL
-// ==========================================
+/* ==========================================
+   COMPLETE BILL
+========================================== */
 
 completeBillBtn.addEventListener("click", () => {
     if (!selectedTable) return;
@@ -643,7 +616,6 @@ completeBillBtn.addEventListener("click", () => {
 
     sales.unshift(completedSale);
 
-    // Release table
     delete orders[selectedTable];
 
     saveOrders();
@@ -663,9 +635,9 @@ completeBillBtn.addEventListener("click", () => {
 });
 
 
-// ==========================================
-// TABLE STATUS
-// ==========================================
+/* ==========================================
+   TABLE STATUS
+========================================== */
 
 function updateTableStatus() {
     const occupiedCount = TABLE_NAMES.filter(tableName => {
@@ -688,33 +660,30 @@ function updateTableStatus() {
         );
     });
 
-    document.getElementById("totalTables").textContent =
-        TABLE_NAMES.length;
-
-    document.getElementById("occupiedTables").textContent =
-        occupiedCount;
-
-    document.getElementById("availableTables").textContent =
-        availableCount;
+    $("totalTables").textContent = TABLE_NAMES.length;
+    $("occupiedTables").textContent = occupiedCount;
+    $("availableTables").textContent = availableCount;
 }
 
 
-// ==========================================
-// BOTTOM NAVIGATION
-// ==========================================
+/* ==========================================
+   BOTTOM NAVIGATION
+========================================== */
 
 document.querySelectorAll(".nav-btn").forEach(button => {
     button.addEventListener("click", () => {
         const pageName = button.dataset.page;
+        const targetPage = $(pageName);
 
-        // Close bill and clear active table view when changing pages
+        if (!targetPage) return;
+
         closeBill();
 
         document.querySelectorAll(".page").forEach(page => {
             page.classList.remove("active");
         });
 
-        document.getElementById(pageName).classList.add("active");
+        targetPage.classList.add("active");
 
         document.querySelectorAll(".nav-btn").forEach(navButton => {
             navButton.classList.remove("active");
@@ -741,13 +710,18 @@ document.querySelectorAll(".nav-btn").forEach(button => {
         if (pageName === "sales") {
             renderSales();
         }
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
     });
 });
 
 
-// ==========================================
-// SALES DISPLAY
-// ==========================================
+/* ==========================================
+   SALES DISPLAY
+========================================== */
 
 function renderSales() {
     const totalSales = sales.reduce(
@@ -780,7 +754,6 @@ function renderSales() {
 
         return `
             <div class="sales-history-item">
-
                 <div>
                     <strong>${escapeHTML(sale.table)}</strong>
                     <small>${formattedDate}</small>
@@ -789,16 +762,15 @@ function renderSales() {
                 <span class="sale-amount">
                     ${formatPrice(sale.total)}
                 </span>
-
             </div>
         `;
     }).join("");
 }
 
 
-// ==========================================
-// CLEAR SALES CONFIRMATION
-// ==========================================
+/* ==========================================
+   CLEAR SALES
+========================================== */
 
 clearSalesBtn.addEventListener("click", () => {
     confirmBackdrop.hidden = false;
@@ -831,19 +803,19 @@ confirmBackdrop.addEventListener("click", event => {
 });
 
 
-// ==========================================
-// INITIALIZE
-// ==========================================
+/* ==========================================
+   INITIALIZE
+========================================== */
 
 function initializeApp() {
-    // Keep overlays hidden until opened
     billPanel.hidden = true;
     billBackdrop.hidden = true;
     confirmBackdrop.hidden = true;
 
-    // Start with floor layout only
     floorView.hidden = false;
     orderingSection.hidden = true;
+
+    setupTableButtons();
 
     updateDate();
     updateTableStatus();
