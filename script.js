@@ -4,6 +4,37 @@
    Mobile Touch Compatible Version
 ========================================== */
 
+const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbz4V2ZiE8HgiVNcvlwoJyRJ0NF08fkZdmvC2IMSTFFQlIiyfz3_QjNTN3b6RSs2PTbAPw/exec";
+
+const GOOGLE_SHEETS_SECRET = "PANKAJ_HOTEL_2026_SECRET";
+
+async function sendBillToGoogleSheets(sale) {
+    try {
+        await fetch(GOOGLE_SHEETS_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify({
+                secret: GOOGLE_SHEETS_SECRET,
+                id: sale.id,
+                date: sale.date,
+                table: sale.table,
+                items: sale.items,
+                total: sale.total
+            })
+        });
+
+        console.log("Bill sent to Google Sheets");
+
+    } catch (error) {
+        console.error("Google Sheets error:", error);
+        alert("Bill saved locally, but Google Sheets connection failed. Please check the connection.");
+    }
+}
+
+
 const STORAGE_KEYS = {
     orders: "pankajHotel_orders",
     sales: "pankajHotel_sales"
