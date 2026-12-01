@@ -1593,6 +1593,50 @@ button {
     .food-item {
         padding: 9px;
     }
+   /* FLOOR - GREY GRANITE TEXTURE */
+.floor-plan {
+    background-color: #d8d8d5;
+    background-image:
+        repeating-linear-gradient(
+            35deg,
+            transparent 0px,
+            rgba(80, 80, 80, 0.035) 2px,
+            transparent 4px,
+            transparent 18px
+        ),
+        repeating-linear-gradient(
+            120deg,
+            rgba(255,255,255,0.15) 0px,
+            transparent 3px,
+            rgba(80,80,80,0.04) 5px,
+            transparent 20px
+        );
+}
+
+/* WOODEN TABLE TEXTURE */
+.floor-table {
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(70, 35, 12, 0.08) 0px,
+            transparent 2px,
+            rgba(255,255,255,0.08) 4px,
+            transparent 9px
+        ) !important;
+    border: 2px solid #79502f;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+}
+
+/* WASH AREA - KEEP EXISTING SIZE AND POSITION */
+.wash-area {
+    background: linear-gradient(
+        135deg,
+        #d9dcde,
+        #f4f4f4,
+        #c9cdcf
+    );
+    border: 1px solid #aaa;
+}
 
     .food-item-name {
         font-size: 11px;
