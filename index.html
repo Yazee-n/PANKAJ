@@ -4,10 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#c92732">
 
     <title>Pankaj Hotel | Order Management</title>
 
-    <link rel="stylesheet" href="style.css?v=1">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 
 <body>
@@ -19,21 +20,18 @@
         <div class="header-brand">
             <div class="brand-icon">P</div>
             <div>
-                <h1>Pankaj Hotel</h1>
+                <h1>PANKAJ HOTEL</h1>
                 <p>Order Management</p>
             </div>
         </div>
 
-        <div class="header-date" id="currentDate"></div>
+        <div id="currentDate" class="header-date"></div>
     </header>
 
 
-    <!-- MAIN CONTENT -->
     <main class="main-content">
 
-        <!-- =================================
-             ORDERS PAGE
-        ================================== -->
+        <!-- ORDERS PAGE -->
         <section class="page active" id="orders">
 
             <!-- FLOOR VIEW -->
@@ -41,150 +39,136 @@
 
                 <div class="section-heading">
                     <div>
-                        <h2>Choose a Table</h2>
-                        <p>Select a table to start taking orders</p>
+                        <h2>Restaurant Floor</h2>
+                        <p>Select a table to start an order</p>
                     </div>
 
-                    <span class="live-status">
-                        <span></span> Live
-                    </span>
+                    <div class="live-status">
+                        <span></span>
+                        LIVE
+                    </div>
                 </div>
 
-                <!-- TABLE LEGEND -->
                 <div class="table-legend">
-                    <div>
-                        <span class="legend-dot available-dot"></span>
-                        Available
-                    </div>
-
-                    <div>
-                        <span class="legend-dot occupied-dot"></span>
-                        Occupied
-                    </div>
-
-                    <div>
-                        <span class="legend-dot selected-dot"></span>
-                        Selected
-                    </div>
+                    <div><span class="legend-dot available-dot"></span> Available</div>
+                    <div><span class="legend-dot occupied-dot"></span> Occupied</div>
+                    <div><span class="legend-dot selected-dot"></span> Selected</div>
                 </div>
 
-                <!-- FLOOR PLAN -->
                 <div class="floor-plan">
 
+                    <!-- WASH COUNTERS -->
                     <div class="wash-area">
-                        <span>🚰</span>
-                        <strong>WASH AREA</strong>
+                        <div class="wash-counter">
+                            <span class="wash-icon">🚰</span>
+                            <strong>WASH 01</strong>
+                            <small>Hand Wash</small>
+                        </div>
+
+                        <div class="wash-counter">
+                            <span class="wash-icon">🚰</span>
+                            <strong>WASH 02</strong>
+                            <small>Hand Wash</small>
+                        </div>
                     </div>
 
+                    <!-- TABLES -->
                     <div class="floor-tables">
 
-                        <!-- RECTANGLE TABLES -->
                         <div class="rectangle-column">
 
                             <button class="floor-table rectangle-table"
-                                data-table="Rectangle 1" type="button">
-                                <span class="table-name">Rectangle 1</span>
+                                type="button" data-table="Rectangle 1">
+                                <span class="table-name">R1</span>
                                 <span class="seat-count">8 Seats</span>
                             </button>
 
                             <button class="floor-table rectangle-table"
-                                data-table="Rectangle 2" type="button">
-                                <span class="table-name">Rectangle 2</span>
+                                type="button" data-table="Rectangle 2">
+                                <span class="table-name">R2</span>
                                 <span class="seat-count">8 Seats</span>
                             </button>
 
                             <button class="floor-table rectangle-table"
-                                data-table="Rectangle 3" type="button">
-                                <span class="table-name">Rectangle 3</span>
+                                type="button" data-table="Rectangle 3">
+                                <span class="table-name">R3</span>
                                 <span class="seat-count">8 Seats</span>
                             </button>
 
                         </div>
 
-
-                        <!-- ROUND TABLES -->
                         <div class="round-column">
 
                             <button class="floor-table round-table"
-                                data-table="Round 1" type="button">
-                                <span class="table-name">Round 1</span>
+                                type="button" data-table="Round 1">
+                                <span class="table-name">R1</span>
                                 <span class="seat-count">2 Seats</span>
                             </button>
 
                             <button class="floor-table round-table"
-                                data-table="Round 2" type="button">
-                                <span class="table-name">Round 2</span>
+                                type="button" data-table="Round 2">
+                                <span class="table-name">R2</span>
                                 <span class="seat-count">2 Seats</span>
                             </button>
 
                             <button class="floor-table round-table"
-                                data-table="Round 3" type="button">
-                                <span class="table-name">Round 3</span>
+                                type="button" data-table="Round 3">
+                                <span class="table-name">R3</span>
                                 <span class="seat-count">2 Seats</span>
                             </button>
 
                             <button class="floor-table round-table"
-                                data-table="Round 4" type="button">
-                                <span class="table-name">Round 4</span>
+                                type="button" data-table="Round 4">
+                                <span class="table-name">R4</span>
                                 <span class="seat-count">2 Seats</span>
                             </button>
 
                             <button class="floor-table round-table"
-                                data-table="Round 5" type="button">
-                                <span class="table-name">Round 5</span>
+                                type="button" data-table="Round 5">
+                                <span class="table-name">R5</span>
                                 <span class="seat-count">2 Seats</span>
                             </button>
 
                         </div>
 
-
-                        <!-- SQUARE TABLE -->
                         <div class="square-row">
-
                             <button class="floor-table square-table"
-                                data-table="Square 1" type="button">
-                                <span class="table-name">Square 1</span>
+                                type="button" data-table="Square 1">
+                                <span class="table-name">S1</span>
                                 <span class="seat-count">4 Seats</span>
                             </button>
-
                         </div>
 
                     </div>
                 </div>
-
             </div>
 
 
             <!-- ORDERING SECTION -->
             <div id="orderingSection" hidden>
 
-                <button class="back-button" id="backToFloorBtn"
-                    type="button">
-                    ← Back to Tables
+                <button type="button" class="back-button" id="backToFloorBtn">
+                    <span>←</span> Back to Floor
                 </button>
 
-                <!-- SELECTED TABLE -->
                 <div class="selected-table-card">
                     <div>
                         <small>Currently ordering for</small>
                         <h2 id="selectedTableTitle">Table</h2>
                     </div>
 
-                    <span class="active-label">Active</span>
+                    <span class="active-label">Active Order</span>
                 </div>
 
-
-                <!-- MENU -->
                 <section class="menu-section">
 
                     <div class="section-heading">
                         <div>
-                            <h2>Menu</h2>
-                            <p>Choose items to add to this order</p>
+                            <h2>Food Menu</h2>
+                            <p>Select food items to add to the order</p>
                         </div>
                     </div>
 
-                    <!-- SEARCH -->
                     <div class="menu-search-wrapper">
                         <span>⌕</span>
                         <input
@@ -194,50 +178,28 @@
                             autocomplete="off">
                     </div>
 
-                    <!-- CATEGORIES -->
                     <div id="menuCategories"></div>
 
-                    <!-- FOOD ITEMS -->
-                    <div id="foodMenu"></div>
+                    <div id="foodMenu">
+                        <p class="empty-message">Loading menu...</p>
+                    </div>
 
                 </section>
 
-
-                <!-- CART BAR -->
-                <div id="cartBar" hidden>
-                    <div class="cart-bar-info">
-                        <span>
-                            <strong id="cartCount">0</strong>
-                            Items
-                        </span>
-
-                        <strong id="cartBarTotal">₹0</strong>
-                    </div>
-
-                    <button id="viewOrderBtn" type="button">
-                        View Order →
-                    </button>
-                </div>
-
             </div>
-
         </section>
 
 
-
-        <!-- =================================
-             TABLES PAGE
-        ================================== -->
+        <!-- TABLES PAGE -->
         <section class="page" id="tables">
 
             <div class="section-heading">
                 <div>
-                    <h2>Tables Overview</h2>
+                    <h2>Table Overview</h2>
                     <p>Current restaurant table status</p>
                 </div>
             </div>
 
-            <!-- TABLE STATISTICS -->
             <div class="table-statistics">
 
                 <div class="stat-card">
@@ -260,16 +222,24 @@
             <div class="section-heading tables-heading">
                 <div>
                     <h3>Floor Layout</h3>
-                    <p>Tap a table to view its order</p>
+                    <p>Tap a table to open its order</p>
                 </div>
             </div>
 
-            <!-- SECOND FLOOR PLAN -->
             <div class="floor-plan">
 
                 <div class="wash-area">
-                    <span>🚰</span>
-                    <strong>WASH AREA</strong>
+                    <div class="wash-counter">
+                        <span class="wash-icon">🚰</span>
+                        <strong>WASH 01</strong>
+                        <small>Hand Wash</small>
+                    </div>
+
+                    <div class="wash-counter">
+                        <span class="wash-icon">🚰</span>
+                        <strong>WASH 02</strong>
+                        <small>Hand Wash</small>
+                    </div>
                 </div>
 
                 <div class="floor-tables">
@@ -277,20 +247,20 @@
                     <div class="rectangle-column">
 
                         <button class="floor-table rectangle-table"
-                            data-table="Rectangle 1" type="button">
-                            <span class="table-name">Rectangle 1</span>
+                            type="button" data-table="Rectangle 1">
+                            <span class="table-name">R1</span>
                             <span class="seat-count">8 Seats</span>
                         </button>
 
                         <button class="floor-table rectangle-table"
-                            data-table="Rectangle 2" type="button">
-                            <span class="table-name">Rectangle 2</span>
+                            type="button" data-table="Rectangle 2">
+                            <span class="table-name">R2</span>
                             <span class="seat-count">8 Seats</span>
                         </button>
 
                         <button class="floor-table rectangle-table"
-                            data-table="Rectangle 3" type="button">
-                            <span class="table-name">Rectangle 3</span>
+                            type="button" data-table="Rectangle 3">
+                            <span class="table-name">R3</span>
                             <span class="seat-count">8 Seats</span>
                         </button>
 
@@ -299,45 +269,43 @@
                     <div class="round-column">
 
                         <button class="floor-table round-table"
-                            data-table="Round 1" type="button">
-                            <span class="table-name">Round 1</span>
+                            type="button" data-table="Round 1">
+                            <span class="table-name">R1</span>
                             <span class="seat-count">2 Seats</span>
                         </button>
 
                         <button class="floor-table round-table"
-                            data-table="Round 2" type="button">
-                            <span class="table-name">Round 2</span>
+                            type="button" data-table="Round 2">
+                            <span class="table-name">R2</span>
                             <span class="seat-count">2 Seats</span>
                         </button>
 
                         <button class="floor-table round-table"
-                            data-table="Round 3" type="button">
-                            <span class="table-name">Round 3</span>
+                            type="button" data-table="Round 3">
+                            <span class="table-name">R3</span>
                             <span class="seat-count">2 Seats</span>
                         </button>
 
                         <button class="floor-table round-table"
-                            data-table="Round 4" type="button">
-                            <span class="table-name">Round 4</span>
+                            type="button" data-table="Round 4">
+                            <span class="table-name">R4</span>
                             <span class="seat-count">2 Seats</span>
                         </button>
 
                         <button class="floor-table round-table"
-                            data-table="Round 5" type="button">
-                            <span class="table-name">Round 5</span>
+                            type="button" data-table="Round 5">
+                            <span class="table-name">R5</span>
                             <span class="seat-count">2 Seats</span>
                         </button>
 
                     </div>
 
                     <div class="square-row">
-
                         <button class="floor-table square-table"
-                            data-table="Square 1" type="button">
-                            <span class="table-name">Square 1</span>
+                            type="button" data-table="Square 1">
+                            <span class="table-name">S1</span>
                             <span class="seat-count">4 Seats</span>
                         </button>
-
                     </div>
 
                 </div>
@@ -346,20 +314,16 @@
         </section>
 
 
-
-        <!-- =================================
-             SALES PAGE
-        ================================== -->
+        <!-- SALES PAGE -->
         <section class="page" id="sales">
 
             <div class="section-heading">
                 <div>
-                    <h2>Sales</h2>
-                    <p>Completed orders and daily revenue</p>
+                    <h2>Sales Overview</h2>
+                    <p>Completed bills and daily revenue</p>
                 </div>
             </div>
 
-            <!-- SALES SUMMARY -->
             <div class="sales-statistics">
 
                 <div class="sales-stat-card">
@@ -374,14 +338,13 @@
 
             </div>
 
-            <!-- SALES HISTORY -->
             <div class="sales-history-heading">
                 <div>
                     <h3>Sales History</h3>
-                    <p>Tap an order to view its details</p>
+                    <p>Tap a bill to view its items</p>
                 </div>
 
-                <button id="clearSalesBtn" type="button">
+                <button type="button" id="clearSalesBtn">
                     Clear Sales
                 </button>
             </div>
@@ -395,120 +358,114 @@
     </main>
 
 
+    <!-- CART BAR -->
+    <div id="cartBar" hidden>
 
-    <!-- =================================
-         BOTTOM NAVIGATION
-    ================================== -->
+        <div class="cart-bar-info">
+            <span><strong id="cartCount">0</strong> items added</span>
+            <strong id="cartBarTotal">₹0</strong>
+        </div>
+
+        <button type="button" id="viewOrderBtn">
+            VIEW ORDER →
+        </button>
+
+    </div>
+
+
+    <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav">
 
-        <button class="nav-btn active"
-            data-page="orders" type="button">
+        <button class="nav-btn active" type="button" data-page="orders">
             <span class="nav-icon">＋</span>
             <span>Orders</span>
         </button>
 
-        <button class="nav-btn"
-            data-page="tables" type="button">
+        <button class="nav-btn" type="button" data-page="tables">
             <span class="nav-icon">▦</span>
             <span>Tables</span>
         </button>
 
-        <button class="nav-btn"
-            data-page="sales" type="button">
+        <button class="nav-btn" type="button" data-page="sales">
             <span class="nav-icon">₹</span>
             <span>Sales</span>
         </button>
 
     </nav>
 
-</div>
+
+    <!-- BILL BACKDROP -->
+    <div id="billBackdrop" class="bill-backdrop"></div>
 
 
+    <!-- BILL PANEL -->
+    <aside id="billPanel" class="bill-panel">
 
-<!-- =================================
-     BILL BACKDROP
-================================== -->
-<div class="bill-backdrop" id="billBackdrop"></div>
+        <div class="bill-header">
+            <div>
+                <small>ORDER SUMMARY</small>
+                <h2 id="billTableName">Table</h2>
+            </div>
 
-
-<!-- =================================
-     BILL PANEL
-================================== -->
-<aside class="bill-panel" id="billPanel">
-
-    <div class="bill-header">
-        <div>
-            <small>Order summary</small>
-            <h2 id="billTableName">Table</h2>
-        </div>
-
-        <button id="closeBillBtn" type="button"
-            aria-label="Close bill">
-            ×
-        </button>
-    </div>
-
-    <div class="bill-content">
-
-        <div id="orderItems">
-            <p class="empty-message">No items added yet.</p>
-        </div>
-
-    </div>
-
-    <div class="bill-footer">
-
-        <div class="bill-total-row">
-            <span>Subtotal</span>
-            <strong id="subtotal">₹0</strong>
-        </div>
-
-        <div class="bill-grand-total">
-            <span>Grand Total</span>
-            <strong id="grandTotal">₹0</strong>
-        </div>
-
-        <div class="bill-actions">
-
-            <button id="saveOrderBtn" type="button">
-                Save Order
+            <button type="button" id="closeBillBtn" aria-label="Close bill">
+                ×
             </button>
+        </div>
 
-            <button id="completeBillBtn" type="button">
-                Complete Bill
-            </button>
+        <div class="bill-content">
+            <div id="orderItems">
+                <p class="empty-message">No items added yet.</p>
+            </div>
+        </div>
+
+        <div class="bill-footer">
+
+            <div class="bill-total-row">
+                <span>Subtotal</span>
+                <strong id="subtotal">₹0</strong>
+            </div>
+
+            <div class="bill-grand-total">
+                <span>Grand Total</span>
+                <strong id="grandTotal">₹0</strong>
+            </div>
+
+            <div class="bill-actions">
+                <button type="button" id="saveOrderBtn">
+                    SAVE ORDER
+                </button>
+
+                <button type="button" id="completeBillBtn">
+                    COMPLETE BILL
+                </button>
+            </div>
 
         </div>
 
-    </div>
-
-</aside>
+    </aside>
 
 
+    <!-- CLEAR SALES CONFIRMATION -->
+    <div id="confirmBackdrop" class="confirm-backdrop">
 
-<!-- =================================
-     CLEAR SALES CONFIRMATION
-================================== -->
-<div class="confirm-backdrop" id="confirmBackdrop">
+        <div class="confirm-dialog">
 
-    <div class="confirm-dialog">
+            <h3>Clear Sales History?</h3>
 
-        <h3>Clear Sales History?</h3>
+            <p>
+                This will permanently clear completed sales from this device.
+                Active table orders will not be affected.
+            </p>
 
-        <p>
-            This will permanently clear completed sales
-            from this device. Active orders will not be affected.
-        </p>
+            <div class="confirm-actions">
+                <button type="button" id="cancelClearSalesBtn">
+                    Cancel
+                </button>
 
-        <div class="confirm-actions">
-
-            <button id="cancelClearSalesBtn" type="button">
-                Cancel
-            </button>
-
-            <button id="confirmClearSalesBtn" type="button">
-                Clear Sales
-            </button>
+                <button type="button" id="confirmClearSalesBtn">
+                    Clear History
+                </button>
+            </div>
 
         </div>
 
@@ -516,10 +473,7 @@
 
 </div>
 
-
-
-<!-- JAVASCRIPT -->
-<script src="script.js?v=3"></script>
+<script src="script.js?v=2"></script>
 
 </body>
 </html>
