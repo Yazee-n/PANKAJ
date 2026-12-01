@@ -1,32 +1,20 @@
 
 /* ==========================================
-   PANKAJ HOTEL
-   Fresh Mobile-First POS Design
-========================================== */
-
-
-/* ==========================================
-   1. GLOBAL SETTINGS
+   PANKAJ HOTEL - RESTAURANT POS
+   Granite Floor | Wooden Tables
+   Mobile First Design
 ========================================== */
 
 :root {
-    --primary: #c92732;
-    --primary-dark: #a91e29;
-    --primary-light: #fff0f1;
-
-    --background: #f7f7f8;
-    --surface: #ffffff;
-
+    --red: #c92732;
+    --red-dark: #a91e29;
+    --red-light: #fff0f1;
+    --bg: #f6f6f7;
+    --white: #fff;
     --text: #202124;
     --muted: #85878d;
-    --border: #eeeeef;
-
-    --success: #248653;
-    --success-bg: #eaf7ef;
-
-    --danger-bg: #fff0f1;
-
-    --shadow: 0 4px 18px rgba(0, 0, 0, 0.045);
+    --border: #e9e9eb;
+    --green: #248653;
 }
 
 * {
@@ -41,13 +29,12 @@ html {
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: var(--background);
+    background: var(--bg);
     color: var(--text);
     min-height: 100vh;
 }
 
-button,
-input {
+button, input {
     font: inherit;
 }
 
@@ -60,59 +47,31 @@ button {
     display: none !important;
 }
 
-
-/* ==========================================
-   2. MAIN LAYOUT
-========================================== */
-
 .app-container {
-    width: 100%;
     min-height: 100vh;
-    padding-bottom: 95px;
+    padding-bottom: 90px;
 }
 
 .main-content {
-    width: min(100% - 40px, 1250px);
-    margin: 0 auto;
-    padding-top: 28px;
-}
-
-.page {
-    display: none;
-    animation: pageFade 0.2s ease;
-}
-
-.page.active {
-    display: block;
-}
-
-@keyframes pageFade {
-    from {
-        opacity: 0;
-        transform: translateY(5px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    width: min(100% - 36px, 1200px);
+    margin: auto;
+    padding: 26px 0 35px;
 }
 
 
 /* ==========================================
-   3. HEADER
+   HEADER
 ========================================== */
 
 .app-header {
-    width: 100%;
-    min-height: 78px;
-    padding: 14px max(20px, calc((100% - 1250px) / 2));
+    min-height: 76px;
+    padding: 12px max(18px, calc((100% - 1200px) / 2));
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    background: var(--surface);
+    background: white;
     border-bottom: 1px solid var(--border);
 }
 
@@ -125,14 +84,11 @@ button {
 .brand-icon {
     width: 43px;
     height: 43px;
+    display: grid;
+    place-items: center;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: var(--primary);
+    background: var(--red);
     color: white;
-
     border-radius: 12px;
 
     font-size: 23px;
@@ -140,49 +96,62 @@ button {
 }
 
 .header-brand h1 {
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 800;
-    letter-spacing: -0.4px;
+    letter-spacing: .4px;
 }
 
 .header-brand p {
-    margin-top: 3px;
-    font-size: 12px;
+    margin-top: 4px;
+    font-size: 11px;
     color: var(--muted);
 }
 
 .header-date {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--muted);
 }
 
 
 /* ==========================================
-   4. SECTION HEADINGS
+   PAGE NAVIGATION
 ========================================== */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+    animation: fadeIn .2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
 
 .section-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 22px;
+    gap: 12px;
+    margin-bottom: 20px;
 }
 
 .section-heading h2 {
     font-size: 25px;
-    font-weight: 800;
-    letter-spacing: -0.7px;
-}
-
-.section-heading p {
-    margin-top: 6px;
-    font-size: 13px;
-    color: var(--muted);
+    letter-spacing: -.6px;
 }
 
 .section-heading h3 {
     font-size: 19px;
+}
+
+.section-heading p {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 .live-status {
@@ -190,44 +159,41 @@ button {
     align-items: center;
     gap: 7px;
 
-    background: var(--success-bg);
-    color: var(--success);
-
+    padding: 8px 12px;
     border-radius: 30px;
-    padding: 8px 13px;
 
-    font-size: 12px;
-    font-weight: 700;
+    background: #eaf7ef;
+    color: var(--green);
+
+    font-size: 11px;
+    font-weight: 800;
 }
 
 .live-status span {
     width: 7px;
     height: 7px;
-    background: var(--success);
     border-radius: 50%;
+    background: var(--green);
 }
 
 
 /* ==========================================
-   5. TABLE LEGEND
+   TABLE LEGEND
 ========================================== */
 
 .table-legend {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 20px;
-
-    margin-bottom: 20px;
+    gap: 17px;
+    margin-bottom: 17px;
 }
 
 .table-legend > div {
     display: flex;
     align-items: center;
     gap: 7px;
-
-    font-size: 12px;
     color: var(--muted);
+    font-size: 11px;
 }
 
 .legend-dot {
@@ -237,90 +203,160 @@ button {
 }
 
 .available-dot {
-    background: #ffffff;
-    border: 1px solid #cfd0d4;
+    background: #a8784e;
 }
 
 .occupied-dot {
-    background: #f4c9cc;
+    background: #d96b6b;
 }
 
 .selected-dot {
-    background: var(--primary);
+    background: var(--red);
 }
 
 
 /* ==========================================
-   6. FLOOR PLAN
+   RESTAURANT FLOOR - GRANITE
 ========================================== */
 
 .floor-plan {
     position: relative;
-
-    background: #ffffff;
-    border: 1px solid var(--border);
-    border-radius: 18px;
-
-    padding: 30px 24px;
-    min-height: 430px;
-
-    box-shadow: var(--shadow);
+    isolation: isolate;
     overflow: hidden;
+
+    padding: 28px 25px 40px;
+    min-height: 500px;
+
+    border: 8px solid #55575a;
+    border-radius: 14px;
+
+    background-color: #858585;
+
+    background-image:
+        radial-gradient(ellipse at 12% 20%, rgba(255,255,255,.20) 0 1px, transparent 2px),
+        radial-gradient(ellipse at 70% 30%, rgba(20,20,20,.18) 0 1px, transparent 2px),
+        radial-gradient(ellipse at 35% 75%, rgba(255,255,255,.16) 0 1px, transparent 2px),
+        radial-gradient(ellipse at 90% 85%, rgba(0,0,0,.16) 0 1px, transparent 2px),
+        repeating-linear-gradient(
+            115deg,
+            rgba(255,255,255,.035) 0px,
+            rgba(255,255,255,.035) 2px,
+            transparent 2px,
+            transparent 8px
+        ),
+        linear-gradient(135deg, #999, #777 50%, #898989);
+
+    box-shadow:
+        inset 0 0 25px rgba(0,0,0,.2),
+        0 5px 15px rgba(0,0,0,.1);
 }
+
+
+/* ==========================================
+   WASH COUNTERS
+========================================== */
 
 .wash-area {
-    width: 145px;
-    min-height: 65px;
-
-    margin: 0 auto 32px;
+    width: min(100%, 350px);
+    min-height: 95px;
 
     display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 10px;
+
+    margin: 0 auto 45px;
+    padding: 8px;
+
+    background: #505050;
+    border: 2px solid #393939;
+    border-radius: 8px;
+
+    box-shadow: 0 5px 10px rgba(0,0,0,.28);
+}
+
+.wash-counter {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    flex-direction: column;
     gap: 4px;
 
-    background: #f4f5f6;
-    border: 1px dashed #d5d6d9;
-    border-radius: 12px;
+    background:
+        linear-gradient(145deg, #eeeeee, #a9adb0);
 
-    color: #777;
+    border: 2px solid #85898b;
+    border-radius: 6px;
+
+    color: #343434;
+
+    box-shadow:
+        inset 0 2px 5px rgba(255,255,255,.8),
+        0 2px 4px rgba(0,0,0,.2);
 }
 
-.wash-area span {
-    font-size: 19px;
+.wash-icon {
+    font-size: 22px;
 }
 
-.wash-area strong {
+.wash-counter strong {
     font-size: 10px;
-    letter-spacing: 1px;
+    letter-spacing: .5px;
 }
+
+.wash-counter small {
+    font-size: 9px;
+    color: #555;
+}
+
+
+/* ==========================================
+   TABLE LAYOUT
+========================================== */
 
 .floor-tables {
+    width: min(100%, 780px);
+    margin: auto;
+
     display: grid;
     grid-template-columns: 1fr 1fr;
+    gap: 40px 55px;
     align-items: center;
-    gap: 45px;
-
-    max-width: 760px;
-    margin: 0 auto;
 }
 
 .rectangle-column {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 40px;
 }
 
 .round-column {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px 22px;
     justify-items: center;
+    align-items: center;
 }
+
+.square-row {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    margin-top: 8px;
+}
+
+
+/* ==========================================
+   WOODEN TABLE STYLE
+========================================== */
 
 .floor-table {
     position: relative;
+    isolation: isolate;
+    z-index: 1;
 
     display: flex;
     align-items: center;
@@ -328,25 +364,66 @@ button {
     flex-direction: column;
     gap: 5px;
 
-    background: #ffffff;
-    border: 2px solid #e6e6e8;
+    color: #fff5e9;
 
-    color: var(--text);
+    background-color: #87512e;
 
-    transition: 0.2s ease;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.035);
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            rgba(255,220,170,.13) 3px,
+            transparent 7px,
+            rgba(45,20,5,.13) 11px
+        ),
+        linear-gradient(135deg, #bd895a, #8a542f 48%, #63391f);
+
+    border: 4px solid #59331e;
+    box-shadow:
+        inset 0 3px 5px rgba(255,220,180,.25),
+        inset 0 -4px 7px rgba(30,10,0,.3),
+        0 5px 8px rgba(0,0,0,.32);
+
+    transition: transform .18s ease, filter .18s ease;
 }
 
 .floor-table:hover {
-    border-color: var(--primary);
+    filter: brightness(1.12);
     transform: translateY(-2px);
 }
 
+.floor-table:active {
+    transform: scale(.97);
+}
+
+.table-name {
+    position: relative;
+    z-index: 3;
+
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff8ed;
+    text-shadow: 0 1px 3px rgba(0,0,0,.65);
+}
+
+.seat-count {
+    position: relative;
+    z-index: 3;
+
+    color: #f0d8c0;
+    font-size: 10px;
+}
+
+
+/* Rectangle tables */
+
 .rectangle-table {
     width: 100%;
-    min-height: 85px;
-    border-radius: 13px;
+    min-height: 100px;
+    border-radius: 12px;
 }
+
+/* Round tables */
 
 .round-table {
     width: 112px;
@@ -354,75 +431,155 @@ button {
     border-radius: 50%;
 }
 
-.square-row {
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: center;
-    margin-top: 5px;
-}
+/* Square table */
 
 .square-table {
-    width: 125px;
-    height: 100px;
+    width: 130px;
+    height: 110px;
     border-radius: 14px;
-}
-
-.table-name {
-    font-size: 14px;
-    font-weight: 800;
-}
-
-.seat-count {
-    font-size: 11px;
-    color: var(--muted);
-}
-
-/* Occupied table */
-
-.floor-table.occupied {
-    background: #fff0f1;
-    border-color: #efb8bd;
-    color: var(--primary-dark);
-}
-
-/* Selected table */
-
-.floor-table.selected {
-    background: var(--primary);
-    border-color: var(--primary);
-    color: #ffffff;
-}
-
-.floor-table.selected .seat-count {
-    color: rgba(255, 255, 255, 0.8);
 }
 
 
 /* ==========================================
-   7. ORDERING SECTION
+   CHAIRS - DECORATIVE SEAT ELEMENTS
+========================================== */
+
+.floor-table::before,
+.floor-table::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    width: 24px;
+    height: 13px;
+
+    background: linear-gradient(180deg, #d7bb98, #94704e);
+    border: 2px solid #65472f;
+    border-radius: 5px;
+
+    box-shadow: 0 2px 4px rgba(0,0,0,.35);
+}
+
+/* Rectangle table: 8 chairs, four on each long side */
+
+.rectangle-table::before {
+    left: 10%;
+    top: -19px;
+
+    box-shadow:
+        38px 0 0 -1px #bd9a73,
+        38px 0 0 1px #65472f,
+        76px 0 0 -1px #bd9a73,
+        76px 0 0 1px #65472f,
+
+        0 108px 0 -1px #bd9a73,
+        0 108px 0 1px #65472f,
+        38px 108px 0 -1px #bd9a73,
+        38px 108px 0 1px #65472f,
+        76px 108px 0 -1px #bd9a73,
+        76px 108px 0 1px #65472f;
+}
+
+.rectangle-table::after {
+    display: none;
+}
+
+/* Round table: two chairs */
+
+.round-table::before {
+    top: -17px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.round-table::after {
+    bottom: -17px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Square table: four chairs */
+
+.square-table::before {
+    top: -17px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    box-shadow:
+        0 127px 0 -1px #bd9a73,
+        0 127px 0 1px #65472f;
+}
+
+.square-table::after {
+    display: block;
+
+    left: -17px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    box-shadow:
+        144px 0 0 -1px #bd9a73,
+        144px 0 0 1px #65472f;
+}
+
+
+/* ==========================================
+   TABLE STATES
+========================================== */
+
+.floor-table.occupied {
+    background-color: #a53c38;
+
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            rgba(255,255,255,.08) 3px,
+            transparent 7px
+        ),
+        linear-gradient(135deg, #cf7569, #8d302c);
+
+    border-color: #70201e;
+}
+
+.floor-table.selected {
+    background-color: #a51e27;
+
+    background-image:
+        linear-gradient(135deg, #d74a4f, #8e101c);
+
+    border: 4px solid #ffe1b8;
+
+    box-shadow:
+        0 0 0 3px rgba(255,255,255,.45),
+        0 6px 13px rgba(0,0,0,.35);
+}
+
+
+/* ==========================================
+   ORDERING SECTION
 ========================================== */
 
 .back-button {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
 
-    padding: 12px 17px;
     margin-bottom: 22px;
-
-    border: 1px solid var(--border);
-    border-radius: 11px;
+    padding: 12px 16px;
 
     background: white;
-    color: #444;
+    border: 1px solid var(--border);
+    border-radius: 10px;
 
+    color: #444;
     font-size: 13px;
     font-weight: 700;
 }
 
 .back-button:hover {
-    border-color: var(--primary);
-    color: var(--primary);
+    color: var(--red);
+    border-color: var(--red);
 }
 
 .selected-table-card {
@@ -430,14 +587,14 @@ button {
     align-items: center;
     justify-content: space-between;
 
-    padding: 22px;
-    margin-bottom: 30px;
+    padding: 20px;
+    margin-bottom: 28px;
 
     background: white;
     border: 1px solid var(--border);
-    border-radius: 15px;
+    border-radius: 14px;
 
-    box-shadow: var(--shadow);
+    box-shadow: 0 3px 12px rgba(0,0,0,.035);
 }
 
 .selected-table-card small {
@@ -446,85 +603,70 @@ button {
 }
 
 .selected-table-card h2 {
-    margin-top: 6px;
+    margin-top: 5px;
     font-size: 24px;
-    font-weight: 800;
 }
 
 .active-label {
-    padding: 8px 14px;
+    padding: 8px 13px;
     border-radius: 30px;
 
-    background: var(--success-bg);
-    color: var(--success);
+    background: #eaf7ef;
+    color: var(--green);
 
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 700;
 }
 
 
 /* ==========================================
-   8. MENU SECTION
+   MENU
 ========================================== */
 
 .menu-section {
-    padding-bottom: 25px;
+    padding-bottom: 30px;
 }
-
-.menu-section .section-heading {
-    margin-bottom: 18px;
-}
-
-/* Search */
 
 .menu-search-wrapper {
-    width: 100%;
-    height: 53px;
+    height: 52px;
 
     display: flex;
     align-items: center;
     gap: 12px;
 
-    padding: 0 17px;
+    padding: 0 15px;
+    margin-bottom: 17px;
 
     background: white;
     border: 1px solid var(--border);
-    border-radius: 12px;
-
-    margin-bottom: 18px;
+    border-radius: 11px;
 }
 
 .menu-search-wrapper span {
-    font-size: 24px;
     color: #999;
+    font-size: 23px;
 }
 
 .menu-search-wrapper input {
     width: 100%;
     height: 100%;
 
-    outline: none;
     border: none;
+    outline: none;
 
     background: transparent;
     color: var(--text);
-
     font-size: 14px;
 }
 
 .menu-search-wrapper:focus-within {
-    border-color: var(--primary);
+    border-color: var(--red);
 }
-
-
-/* Categories */
 
 #menuCategories {
     display: flex;
     align-items: center;
-    gap: 10px;
-
-    width: 100%;
+    gap: 9px;
 
     overflow-x: auto;
     padding: 2px 2px 14px;
@@ -539,66 +681,51 @@ button {
 .category-btn {
     flex-shrink: 0;
 
-    padding: 11px 19px;
+    padding: 11px 17px;
 
     background: white;
     border: 1px solid var(--border);
     border-radius: 30px;
 
     color: #555;
-
     font-size: 12px;
     font-weight: 700;
-
-    transition: 0.2s ease;
-}
-
-.category-btn:hover {
-    border-color: var(--primary);
-    color: var(--primary);
 }
 
 .category-btn.active {
-    background: var(--primary);
-    border-color: var(--primary);
+    background: var(--red);
+    border-color: var(--red);
     color: white;
 }
-
-
-/* Food menu grid */
 
 #foodMenu {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 13px;
+    gap: 12px;
 
-    width: 100%;
     margin-top: 5px;
 }
 
-/* Food cards */
-
 .food-item {
-    min-height: 76px;
     width: 100%;
+    min-height: 75px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
 
-    padding: 15px 16px;
+    padding: 14px;
 
     background: white;
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 12px;
 
     color: var(--text);
     text-align: left;
 
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
-
-    transition: 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,.025);
+    transition: .18s ease;
 }
 
 .food-item:hover {
@@ -607,38 +734,33 @@ button {
     transform: translateY(-2px);
 }
 
-.food-item:active {
-    transform: scale(0.98);
-}
-
 .food-item-name {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
     line-height: 1.4;
 }
 
 .food-item-price {
     flex-shrink: 0;
-
-    color: var(--primary);
+    color: var(--red);
     font-size: 14px;
     font-weight: 800;
 }
 
 .empty-message {
-    color: var(--muted);
-    font-size: 14px;
     padding: 22px 0;
+    color: var(--muted);
+    font-size: 13px;
 }
 
 .error-message {
-    color: var(--primary);
     padding: 20px 0;
+    color: var(--red);
 }
 
 
 /* ==========================================
-   9. CART BAR
+   CART BAR
 ========================================== */
 
 #cartBar {
@@ -646,10 +768,10 @@ button {
     z-index: 50;
 
     left: 50%;
-    bottom: 90px;
+    bottom: 88px;
     transform: translateX(-50%);
 
-    width: min(650px, calc(100% - 30px));
+    width: min(620px, calc(100% - 28px));
 
     display: flex;
     align-items: center;
@@ -661,8 +783,8 @@ button {
     background: #222326;
     color: white;
 
-    border-radius: 14px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+    border-radius: 13px;
+    box-shadow: 0 8px 25px rgba(0,0,0,.2);
 }
 
 #cartBar[hidden] {
@@ -676,7 +798,7 @@ button {
 }
 
 .cart-bar-info span {
-    color: #c6c6c6;
+    color: #ccc;
     font-size: 11px;
 }
 
@@ -685,25 +807,20 @@ button {
 }
 
 #viewOrderBtn {
+    padding: 13px 17px;
+
+    background: var(--red);
     border: none;
     border-radius: 9px;
 
-    padding: 13px 18px;
-
-    background: var(--primary);
     color: white;
-
     font-size: 12px;
     font-weight: 800;
 }
 
-#viewOrderBtn:hover {
-    background: var(--primary-dark);
-}
-
 
 /* ==========================================
-   10. BOTTOM NAVIGATION
+   BOTTOM NAVIGATION
 ========================================== */
 
 .bottom-nav {
@@ -714,8 +831,8 @@ button {
     bottom: 0;
     transform: translateX(-50%);
 
-    width: min(100%, 1250px);
-    min-height: 76px;
+    width: min(100%, 1200px);
+    min-height: 75px;
 
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -724,7 +841,7 @@ button {
     border: 1px solid var(--border);
     border-bottom: none;
 
-    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.035);
+    box-shadow: 0 -4px 18px rgba(0,0,0,.04);
 }
 
 .nav-btn {
@@ -734,53 +851,43 @@ button {
     flex-direction: column;
     gap: 5px;
 
-    border: none;
     background: transparent;
+    border: none;
 
     color: #85878d;
-
     font-size: 11px;
     font-weight: 700;
 }
 
 .nav-icon {
     font-size: 22px;
-    font-weight: 700;
 }
 
 .nav-btn.active {
-    color: var(--primary);
-}
-
-.nav-btn:active {
-    background: var(--primary-light);
+    color: var(--red);
 }
 
 
 /* ==========================================
-   11. TABLE STATISTICS
+   TABLE STATISTICS
 ========================================== */
 
 .table-statistics {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-
-    margin-bottom: 35px;
+    gap: 13px;
+    margin-bottom: 32px;
 }
 
 .stat-card {
-    padding: 22px;
+    padding: 20px;
 
     background: white;
     border: 1px solid var(--border);
-    border-radius: 14px;
-
-    box-shadow: var(--shadow);
+    border-radius: 13px;
 }
 
 .stat-card span {
-    display: block;
     color: var(--muted);
     font-size: 12px;
 }
@@ -789,56 +896,49 @@ button {
     display: block;
     margin-top: 10px;
     font-size: 27px;
-    font-weight: 800;
 }
 
 .tables-heading {
-    margin-bottom: 18px;
+    margin-bottom: 17px;
 }
 
 
 /* ==========================================
-   12. SALES PAGE
+   SALES
 ========================================== */
 
 .sales-statistics {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-
-    margin-bottom: 35px;
+    gap: 14px;
+    margin-bottom: 32px;
 }
 
 .sales-stat-card {
-    padding: 25px;
+    padding: 23px;
 
     background: white;
     border: 1px solid var(--border);
-    border-radius: 15px;
-
-    box-shadow: var(--shadow);
+    border-radius: 14px;
 }
 
 .sales-stat-card span {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .sales-stat-card strong {
     display: block;
-    margin-top: 12px;
-
-    font-size: 28px;
-    font-weight: 800;
+    margin-top: 11px;
+    font-size: 27px;
 }
 
 .sales-history-heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
-
-    margin-bottom: 18px;
+    gap: 12px;
+    margin-bottom: 17px;
 }
 
 .sales-history-heading h3 {
@@ -847,50 +947,40 @@ button {
 
 .sales-history-heading p {
     margin-top: 5px;
-    font-size: 12px;
     color: var(--muted);
+    font-size: 12px;
 }
 
 #clearSalesBtn {
-    padding: 10px 14px;
+    padding: 10px 13px;
 
+    background: white;
     border: 1px solid #f0c8cb;
     border-radius: 9px;
 
-    background: white;
-    color: var(--primary);
-
-    font-size: 12px;
+    color: var(--red);
+    font-size: 11px;
     font-weight: 700;
 }
-
-#clearSalesBtn:hover {
-    background: var(--primary-light);
-}
-
-
-/* Sales history cards */
 
 .sale-card {
     margin-bottom: 11px;
 
     background: white;
     border: 1px solid var(--border);
-    border-radius: 13px;
-
+    border-radius: 12px;
     overflow: hidden;
 }
 
 .sale-card summary {
-    min-height: 72px;
+    min-height: 68px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 15px;
 
-    padding: 15px 18px;
-
+    padding: 14px 17px;
     cursor: pointer;
     list-style: none;
 }
@@ -914,12 +1004,8 @@ button {
     font-size: 11px;
 }
 
-.sale-card[open] {
-    border-color: #e7b5b9;
-}
-
 .sale-details {
-    padding: 5px 18px 18px;
+    padding: 5px 17px 15px;
     border-top: 1px solid var(--border);
 }
 
@@ -928,15 +1014,14 @@ button {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 15px;
+    gap: 12px;
 
     padding: 11px 0;
-
     font-size: 13px;
 }
 
 .sale-item {
-    border-bottom: 1px solid #f3f3f3;
+    border-bottom: 1px solid #f1f1f1;
 }
 
 .sale-item span {
@@ -945,15 +1030,14 @@ button {
 
 .sale-total {
     margin-top: 5px;
-    padding-top: 15px;
-
-    border-top: 1px solid var(--border);
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
     font-size: 15px;
 }
 
 
 /* ==========================================
-   13. BILL BACKDROP
+   BILL PANEL
 ========================================== */
 
 .bill-backdrop {
@@ -961,12 +1045,10 @@ button {
     inset: 0;
     z-index: 90;
 
-    background: rgba(0, 0, 0, 0.42);
-
+    background: rgba(0,0,0,.45);
     opacity: 0;
     visibility: hidden;
-
-    transition: 0.25s ease;
+    transition: .25s ease;
 }
 
 .bill-backdrop.active {
@@ -974,17 +1056,12 @@ button {
     visibility: visible;
 }
 
-
-/* ==========================================
-   14. BILL PANEL
-========================================== */
-
 .bill-panel {
     position: fixed;
     z-index: 100;
 
-    right: 0;
     top: 0;
+    right: 0;
 
     width: min(440px, 100%);
     height: 100dvh;
@@ -995,9 +1072,9 @@ button {
     background: white;
 
     transform: translateX(100%);
-    transition: transform 0.3s ease;
+    transition: transform .3s ease;
 
-    box-shadow: -10px 0 35px rgba(0, 0, 0, 0.1);
+    box-shadow: -10px 0 35px rgba(0,0,0,.12);
 }
 
 .bill-panel.active {
@@ -1009,14 +1086,13 @@ button {
     align-items: center;
     justify-content: space-between;
 
-    padding: 22px;
-
+    padding: 21px;
     border-bottom: 1px solid var(--border);
 }
 
 .bill-header small {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 11px;
 }
 
 .bill-header h2 {
@@ -1031,9 +1107,8 @@ button {
     border: none;
     border-radius: 50%;
 
-    background: #f4f4f5;
+    background: #f1f1f2;
     color: #333;
-
     font-size: 24px;
 }
 
@@ -1049,8 +1124,7 @@ button {
     align-items: center;
     gap: 12px;
 
-    padding: 15px 0;
-
+    padding: 14px 0;
     border-bottom: 1px solid var(--border);
 }
 
@@ -1065,26 +1139,25 @@ button {
 }
 
 .bill-item-info small {
-    font-size: 11px;
     color: var(--muted);
+    font-size: 11px;
 }
 
 .quantity-control {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
 }
 
 .quantity-control button {
     width: 29px;
     height: 29px;
 
-    border: 1px solid var(--border);
-    border-radius: 8px;
-
     background: white;
-    color: var(--primary);
+    border: 1px solid var(--border);
+    border-radius: 7px;
 
+    color: var(--red);
     font-size: 17px;
     font-weight: 700;
 }
@@ -1101,10 +1174,9 @@ button {
 }
 
 .bill-footer {
-    padding: 20px;
-
-    border-top: 1px solid var(--border);
+    padding: 19px;
     background: white;
+    border-top: 1px solid var(--border);
 }
 
 .bill-total-row,
@@ -1120,17 +1192,16 @@ button {
 }
 
 .bill-grand-total {
-    margin-top: 17px;
-    padding-top: 15px;
-
+    margin-top: 16px;
+    padding-top: 14px;
     border-top: 1px dashed var(--border);
 
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 800;
 }
 
 .bill-grand-total strong {
-    color: var(--primary);
+    color: var(--red);
     font-size: 22px;
 }
 
@@ -1138,38 +1209,31 @@ button {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
-
-    margin-top: 20px;
+    margin-top: 19px;
 }
 
 .bill-actions button {
-    min-height: 48px;
-
-    border-radius: 10px;
-
-    font-size: 12px;
+    min-height: 47px;
+    border-radius: 9px;
+    font-size: 11px;
     font-weight: 800;
 }
 
 #saveOrderBtn {
-    border: 1px solid var(--border);
     background: white;
+    border: 1px solid var(--border);
     color: #444;
 }
 
 #completeBillBtn {
+    background: var(--red);
     border: none;
-    background: var(--primary);
     color: white;
-}
-
-#completeBillBtn:hover {
-    background: var(--primary-dark);
 }
 
 
 /* ==========================================
-   15. CLEAR SALES CONFIRMATION
+   CLEAR SALES CONFIRMATION
 ========================================== */
 
 .confirm-backdrop {
@@ -1182,8 +1246,7 @@ button {
     justify-content: center;
 
     padding: 20px;
-
-    background: rgba(0, 0, 0, 0.45);
+    background: rgba(0,0,0,.45);
 }
 
 .confirm-backdrop.active {
@@ -1192,13 +1255,11 @@ button {
 
 .confirm-dialog {
     width: min(390px, 100%);
-
     padding: 25px;
 
     background: white;
-    border-radius: 16px;
-
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+    border-radius: 15px;
+    box-shadow: 0 15px 50px rgba(0,0,0,.15);
 }
 
 .confirm-dialog h3 {
@@ -1207,7 +1268,6 @@ button {
 
 .confirm-dialog p {
     margin-top: 12px;
-
     color: var(--muted);
     font-size: 13px;
     line-height: 1.6;
@@ -1217,40 +1277,37 @@ button {
     display: flex;
     justify-content: flex-end;
     gap: 10px;
-
-    margin-top: 25px;
+    margin-top: 23px;
 }
 
 .confirm-actions button {
-    padding: 11px 15px;
-
-    border-radius: 9px;
-
+    padding: 11px 14px;
+    border-radius: 8px;
     font-size: 12px;
     font-weight: 700;
 }
 
 #cancelClearSalesBtn {
-    border: 1px solid var(--border);
     background: white;
+    border: 1px solid var(--border);
     color: #444;
 }
 
 #confirmClearSalesBtn {
+    background: var(--red);
     border: none;
-    background: var(--primary);
     color: white;
 }
 
 
 /* ==========================================
-   16. TABLET RESPONSIVE
+   TABLET
 ========================================== */
 
 @media (max-width: 900px) {
 
     .floor-tables {
-        gap: 25px;
+        gap: 32px;
     }
 
     .round-table {
@@ -1265,28 +1322,24 @@ button {
 
 
 /* ==========================================
-   17. MOBILE RESPONSIVE
+   MOBILE
 ========================================== */
 
 @media (max-width: 600px) {
 
-    .app-container {
-        padding-bottom: 85px;
-    }
-
     .app-header {
-        min-height: 68px;
-        padding: 11px 16px;
+        min-height: 67px;
+        padding: 10px 14px;
     }
 
     .brand-icon {
-        width: 39px;
-        height: 39px;
+        width: 38px;
+        height: 38px;
         font-size: 20px;
     }
 
     .header-brand h1 {
-        font-size: 16px;
+        font-size: 15px;
     }
 
     .header-date {
@@ -1294,12 +1347,8 @@ button {
     }
 
     .main-content {
-        width: calc(100% - 28px);
-        padding-top: 23px;
-    }
-
-    .section-heading {
-        margin-bottom: 17px;
+        width: calc(100% - 26px);
+        padding-top: 22px;
     }
 
     .section-heading h2 {
@@ -1307,55 +1356,53 @@ button {
     }
 
     .section-heading p {
-        font-size: 12px;
-    }
-
-    .table-legend {
-        gap: 13px;
-        margin-bottom: 15px;
-    }
-
-    .table-legend > div {
-        font-size: 10px;
+        font-size: 11px;
     }
 
     .floor-plan {
         min-height: 0;
-        padding: 22px 13px;
-        border-radius: 15px;
+        padding: 21px 11px 32px;
+        border-width: 5px;
     }
 
     .wash-area {
-        margin-bottom: 25px;
-        width: 125px;
-        min-height: 57px;
+        width: min(100%, 290px);
+        min-height: 82px;
+        margin-bottom: 36px;
+    }
+
+    .wash-counter strong {
+        font-size: 8px;
+    }
+
+    .wash-counter small {
+        font-size: 8px;
     }
 
     .floor-tables {
-        grid-template-columns: 1fr 1fr;
-        gap: 14px;
+        gap: 30px 13px;
     }
 
     .rectangle-column {
-        gap: 19px;
+        gap: 36px;
     }
 
     .rectangle-table {
-        min-height: 75px;
+        min-height: 79px;
     }
 
     .round-column {
-        gap: 12px 7px;
+        gap: 29px 8px;
     }
 
     .round-table {
-        width: min(100%, 83px);
-        height: 83px;
+        width: min(100%, 80px);
+        height: 80px;
     }
 
     .square-table {
         width: 105px;
-        height: 85px;
+        height: 88px;
     }
 
     .table-name {
@@ -1366,9 +1413,47 @@ button {
         font-size: 9px;
     }
 
+    .rectangle-table::before {
+        left: 7%;
+        top: -17px;
+
+        box-shadow:
+            31px 0 0 -1px #bd9a73,
+            31px 0 0 1px #65472f,
+            62px 0 0 -1px #bd9a73,
+            62px 0 0 1px #65472f,
+
+            0 87px 0 -1px #bd9a73,
+            0 87px 0 1px #65472f,
+            31px 87px 0 -1px #bd9a73,
+            31px 87px 0 1px #65472f,
+            62px 87px 0 -1px #bd9a73,
+            62px 87px 0 1px #65472f;
+    }
+
+    .round-table::before,
+    .round-table::after,
+    .square-table::before,
+    .square-table::after {
+        width: 18px;
+        height: 10px;
+    }
+
+    .square-table::before {
+        box-shadow:
+            0 105px 0 -1px #bd9a73,
+            0 105px 0 1px #65472f;
+    }
+
+    .square-table::after {
+        box-shadow:
+            119px 0 0 -1px #bd9a73,
+            119px 0 0 1px #65472f;
+    }
+
     .selected-table-card {
-        padding: 17px;
-        margin-bottom: 24px;
+        padding: 16px;
+        margin-bottom: 22px;
     }
 
     .selected-table-card h2 {
@@ -1376,15 +1461,11 @@ button {
     }
 
     .menu-search-wrapper {
-        height: 49px;
-    }
-
-    #menuCategories {
-        gap: 8px;
+        height: 48px;
     }
 
     .category-btn {
-        padding: 10px 15px;
+        padding: 10px 14px;
         font-size: 11px;
     }
 
@@ -1394,15 +1475,13 @@ button {
     }
 
     .food-item {
-        min-height: 72px;
-        padding: 11px 10px;
+        min-height: 73px;
+        padding: 11px;
 
         align-items: flex-start;
         justify-content: center;
         flex-direction: column;
         gap: 5px;
-
-        border-radius: 11px;
     }
 
     .food-item-name {
@@ -1414,12 +1493,12 @@ button {
     }
 
     #cartBar {
-        bottom: 85px;
-        width: calc(100% - 24px);
+        bottom: 82px;
+        width: calc(100% - 22px);
     }
 
     .bottom-nav {
-        min-height: 69px;
+        min-height: 68px;
     }
 
     .nav-btn {
@@ -1435,7 +1514,7 @@ button {
     }
 
     .stat-card {
-        padding: 15px 11px;
+        padding: 14px 10px;
     }
 
     .stat-card span {
@@ -1447,15 +1526,15 @@ button {
     }
 
     .sales-statistics {
-        gap: 10px;
+        gap: 9px;
     }
 
     .sales-stat-card {
-        padding: 18px 13px;
+        padding: 17px 12px;
     }
 
     .sales-stat-card span {
-        font-size: 11px;
+        font-size: 10px;
     }
 
     .sales-stat-card strong {
@@ -1471,17 +1550,9 @@ button {
         font-size: 10px;
     }
 
-    .sale-card summary {
-        padding: 14px;
-    }
-
-    .sale-details {
-        padding: 5px 14px 14px;
-    }
-
     .bill-item {
         grid-template-columns: 1fr auto;
-        row-gap: 9px;
+        row-gap: 8px;
     }
 
     .bill-item > strong {
@@ -1492,22 +1563,27 @@ button {
 
 
 /* ==========================================
-   18. SMALL MOBILE
+   VERY SMALL MOBILE
 ========================================== */
 
 @media (max-width: 360px) {
 
     .main-content {
-        width: calc(100% - 20px);
+        width: calc(100% - 18px);
     }
 
     .floor-plan {
-        padding: 18px 8px;
+        padding-left: 7px;
+        padding-right: 7px;
+    }
+
+    .floor-tables {
+        gap: 25px 8px;
     }
 
     .round-table {
-        width: 72px;
-        height: 72px;
+        width: 69px;
+        height: 69px;
     }
 
     .table-name {
@@ -1520,9 +1596,5 @@ button {
 
     .food-item-name {
         font-size: 11px;
-    }
-
-    .food-item-price {
-        font-size: 12px;
     }
 }
