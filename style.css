@@ -1,16 +1,16 @@
 
 /* ==========================================
    PANKAJ HOTEL - RESTAURANT POS
-   Realistic Floor | Wooden Tables
-   Exact Floor Layout | Mobile First
+   Realistic Granite Floor + Wooden Tables
+   Original Floor Layout Preserved
 ========================================== */
 
 :root {
     --red: #c92732;
     --red-dark: #a91e29;
     --red-light: #fff0f1;
-    --bg: #f6f6f7;
-    --white: #fff;
+    --bg: #f5f5f5;
+    --white: #ffffff;
     --text: #202124;
     --muted: #85878d;
     --border: #e9e9eb;
@@ -34,7 +34,8 @@ body {
     min-height: 100vh;
 }
 
-button, input {
+button,
+input {
     font: inherit;
 }
 
@@ -49,13 +50,7 @@ button {
 
 .app-container {
     min-height: 100vh;
-    padding-bottom: 90px;
-}
-
-.main-content {
-    width: min(100% - 36px, 1200px);
-    margin: auto;
-    padding: 26px 0 35px;
+    padding-bottom: 85px;
 }
 
 
@@ -69,8 +64,10 @@ button {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: white;
+    background: #fff;
     border-bottom: 1px solid var(--border);
+    position: relative;
+    z-index: 10;
 }
 
 .header-brand {
@@ -110,8 +107,14 @@ button {
 
 
 /* ==========================================
-   PAGE NAVIGATION
+   MAIN CONTENT
 ========================================== */
+
+.main-content {
+    width: min(100% - 36px, 1200px);
+    margin: auto;
+    padding: 25px 0 35px;
+}
 
 .page {
     display: none;
@@ -119,18 +122,6 @@ button {
 
 .page.active {
     display: block;
-    animation: fadeIn .2s ease;
-}
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(5px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }
 
 .section-heading {
@@ -202,11 +193,11 @@ button {
 }
 
 .available-dot {
-    background: #a8784e;
+    background: #98643c;
 }
 
 .occupied-dot {
-    background: #d96b6b;
+    background: #c84c46;
 }
 
 .selected-dot {
@@ -215,85 +206,103 @@ button {
 
 
 /* ==========================================
-   FLOOR PLAN - HOMEPAGE
-   No separate card layout
+   RESTAURANT FLOOR
+   Full home-screen floor layout
 ========================================== */
 
 .floor-plan {
     position: relative;
     isolation: isolate;
+    width: 100%;
+    min-height: 780px;
     overflow: hidden;
 
-    width: 100%;
-    min-height: 850px;
-    padding: 20px 35px 35px;
+    border: 7px solid #55585a;
+    border-radius: 3px;
 
-    border: none;
-    border-radius: 0;
+    /* Realistic grey granite */
+    background-color: #aaa9a5;
 
-    /* Layered granite-like surface */
-    background-color: #858582;
     background-image:
-        radial-gradient(ellipse at 12% 18%,
-            rgba(255,255,255,.24) 0 1px,
+        radial-gradient(ellipse at 12% 17%,
+            rgba(255,255,255,.35) 0 1px,
             transparent 2px),
-        radial-gradient(ellipse at 76% 28%,
-            rgba(30,30,30,.18) 0 1px,
+        radial-gradient(ellipse at 73% 23%,
+            rgba(35,35,35,.22) 0 1px,
             transparent 2px),
-        radial-gradient(ellipse at 42% 68%,
-            rgba(255,255,255,.18) 0 1px,
+        radial-gradient(ellipse at 41% 62%,
+            rgba(255,255,255,.25) 0 1px,
             transparent 2px),
-        radial-gradient(ellipse at 90% 84%,
-            rgba(20,20,20,.16) 0 1px,
+        radial-gradient(ellipse at 88% 83%,
+            rgba(30,30,30,.20) 0 1px,
             transparent 2px),
-        repeating-linear-gradient(
-            115deg,
-            rgba(255,255,255,.035) 0px,
-            rgba(255,255,255,.035) 1px,
-            transparent 2px,
-            transparent 9px
-        ),
+        radial-gradient(ellipse at 20% 90%,
+            rgba(255,255,255,.2) 0 2px,
+            transparent 3px),
         repeating-linear-gradient(
             35deg,
-            rgba(0,0,0,.025) 0px,
-            transparent 2px,
-            rgba(255,255,255,.035) 4px,
-            transparent 12px
+            transparent 0px,
+            rgba(70,70,70,.035) 1px,
+            transparent 3px,
+            transparent 15px
         ),
-        linear-gradient(135deg, #999995, #777773 50%, #92928d);
+        repeating-linear-gradient(
+            125deg,
+            rgba(255,255,255,.07) 0px,
+            transparent 2px,
+            rgba(50,50,50,.035) 4px,
+            transparent 18px
+        ),
+        linear-gradient(
+            135deg,
+            #bdbcb8,
+            #92928f 45%,
+            #aaa9a5 75%,
+            #858582
+        );
 
-    box-shadow: none;
+    box-shadow:
+        inset 0 0 35px rgba(0,0,0,.18),
+        0 3px 12px rgba(0,0,0,.10);
 }
 
 
 /* ==========================================
-   WASH AREA - TOP CENTRE
+   WASH AREA
+   Top centre - original position
 ========================================== */
 
 .wash-area {
-    position: relative;
-    z-index: 2;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
 
-    width: 200px;
-    min-height: 105px;
+    width: 270px;
+    height: 125px;
 
     display: flex;
     justify-content: center;
     align-items: stretch;
-    gap: 8px;
+    gap: 9px;
 
-    margin: 0 auto 45px;
     padding: 8px;
 
-    background:
-        linear-gradient(145deg, #dfe1e2, #9da1a3 45%, #d7d9da);
+    background: linear-gradient(
+        145deg,
+        #777b7d,
+        #bfc1c0,
+        #777b7d
+    );
 
-    border: 2px solid #777b7d;
-    border-radius: 5px;
+    border: 2px solid #55585a;
+    border-top: 0;
 
     box-shadow:
-        inset 0 2px 5px rgba(255,255,255,.75),
-        0 4px 9px rgba(0,0,0,.22);
+        0 5px 12px rgba(0,0,0,.25),
+        inset 0 1px 4px rgba(255,255,255,.5);
+
+    z-index: 3;
 }
 
 .wash-counter {
@@ -304,19 +313,19 @@ button {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 5px;
 
     background:
-        linear-gradient(145deg, #f2f3f3, #b7bbbd 55%, #e1e3e3);
+        linear-gradient(145deg, #e5e5e2, #aeb1b1 50%, #d8d9d7);
 
-    border: 1px solid #8c9091;
-    border-radius: 4px;
+    border: 1px solid #777a7b;
+    border-radius: 5px;
 
-    color: #343434;
+    color: #333;
 
     box-shadow:
-        inset 0 2px 5px rgba(255,255,255,.8),
-        0 2px 4px rgba(0,0,0,.18);
+        inset 0 2px 5px rgba(255,255,255,.7),
+        0 2px 5px rgba(0,0,0,.2);
 }
 
 .wash-icon {
@@ -335,173 +344,156 @@ button {
 
 
 /* ==========================================
-   EXACT TABLE POSITIONS
-
-   Left  : 3 Rectangle Tables
-   Right : 5 Round Tables
-   Bottom: 1 Square Table
+   EXACT TABLE POSITIONING
 ========================================== */
 
 .floor-tables {
-    position: relative;
-
-    width: min(100%, 730px);
-    margin: 0 auto;
-
-    display: grid;
-
-    grid-template-columns: 1.2fr .8fr;
-    grid-template-rows: auto auto;
-
-    column-gap: 90px;
-    row-gap: 45px;
-
-    align-items: start;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
 }
 
-/* LEFT COLUMN - 3 RECTANGLE TABLES */
+/* LEFT SIDE - THREE RECTANGLE TABLES */
 
 .rectangle-column {
-    grid-column: 1;
-    grid-row: 1;
+    position: absolute;
+    left: 2%;
+    top: 17%;
+    width: 28%;
 
     display: flex;
     flex-direction: column;
-    gap: 75px;
+    gap: 48px;
 }
 
-/* RIGHT COLUMN - 5 ROUND TABLES */
+/* RIGHT SIDE - FIVE ROUND TABLES */
 
 .round-column {
-    grid-column: 2;
-    grid-row: 1;
+    position: absolute;
+    right: 7%;
+    top: 3%;
 
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 25px;
+    gap: 45px;
 }
 
-/* BOTTOM CENTRE - SQUARE TABLE */
+/* BOTTOM CENTRE - ONE SQUARE TABLE */
 
 .square-row {
-    grid-column: 1 / -1;
-    grid-row: 2;
+    position: absolute;
+    left: 56%;
+    bottom: 2%;
+    transform: translateX(-50%);
 
     display: flex;
     justify-content: center;
-    margin-top: 20px;
 }
 
 
 /* ==========================================
-   TABLE SURFACE - WOOD TEXTURE
+   REALISTIC WOODEN TABLES
 ========================================== */
 
 .floor-table {
     position: relative;
     isolation: isolate;
-    z-index: 1;
+    z-index: 2;
 
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    flex-direction: column;
-    gap: 5px;
+    gap: 6px;
 
-    color: #fff5e9;
+    color: #fff4e5;
 
-    background-color: #87512e;
+    background-color: #80502f;
 
     background-image:
         repeating-linear-gradient(
             0deg,
             transparent 0px,
-            rgba(255,220,170,.10) 2px,
-            transparent 5px,
-            rgba(45,20,5,.12) 8px,
-            transparent 13px
+            rgba(255,220,175,.10) 2px,
+            rgba(45,22,9,.10) 4px,
+            transparent 8px
         ),
         repeating-linear-gradient(
             90deg,
-            rgba(255,255,255,.025) 0px,
+            rgba(255,255,255,.035) 0px,
             transparent 2px,
-            rgba(30,10,0,.035) 5px,
+            rgba(30,15,5,.035) 4px,
             transparent 12px
         ),
         linear-gradient(
             135deg,
-            #bd895a,
-            #956039 35%,
-            #754526 70%,
-            #63391f
+            #b17b4e,
+            #80502f 40%,
+            #633b24 75%,
+            #9a6943
         );
 
-    border: 4px solid #59331e;
+    border: 4px solid #56331e;
 
     box-shadow:
-        inset 0 3px 6px rgba(255,220,180,.25),
-        inset 0 -5px 8px rgba(30,10,0,.32),
-        0 6px 12px rgba(0,0,0,.32);
+        inset 0 2px 5px rgba(255,220,180,.30),
+        inset 0 -5px 8px rgba(25,10,0,.28),
+        0 5px 9px rgba(0,0,0,.28);
 
     transition:
-        transform .18s ease,
-        filter .18s ease,
-        box-shadow .18s ease;
+        box-shadow .15s ease,
+        filter .15s ease;
 }
 
 .floor-table:hover {
     filter: brightness(1.08);
-    transform: translateY(-2px);
 }
 
 .floor-table:active {
-    transform: scale(.97);
+    filter: brightness(.92);
 }
 
 .table-name {
     position: relative;
-    z-index: 3;
-
-    font-size: 14px;
-    font-weight: 800;
+    z-index: 4;
     color: #fff8ed;
-    text-shadow: 0 1px 3px rgba(0,0,0,.65);
+    font-size: 15px;
+    font-weight: 800;
+    text-shadow: 0 2px 3px rgba(0,0,0,.65);
 }
 
 .seat-count {
     position: relative;
-    z-index: 3;
-
-    color: #f0d8c0;
-    font-size: 10px;
+    z-index: 4;
+    color: #f0d7bd;
+    font-size: 11px;
 }
 
 
-/* RECTANGLE TABLES */
+/* RECTANGLE TABLES - 8 SEATS EACH */
 
 .rectangle-table {
     width: 100%;
     height: 125px;
-    min-height: 125px;
-    border-radius: 9px;
+    border-radius: 7px;
 }
 
-/* ROUND TABLES */
+/* ROUND TABLES - 2 SEATS EACH */
 
 .round-table {
-    width: 115px;
-    height: 115px;
-    flex-shrink: 0;
+    width: 105px;
+    height: 105px;
     border-radius: 50%;
 }
 
-/* SQUARE TABLE */
+/* SQUARE TABLE - 4 SEATS */
 
 .square-table {
     width: 125px;
     height: 125px;
-    border-radius: 10px;
+    border-radius: 7px;
 }
 
 
@@ -515,111 +507,133 @@ button {
     position: absolute;
     z-index: -1;
 
-    width: 24px;
-    height: 13px;
-
     background:
-        linear-gradient(180deg, #d7bb98, #94704e);
+        linear-gradient(
+            145deg,
+            #d4c1a6,
+            #92795e 55%,
+            #71573d
+        );
 
-    border: 2px solid #65472f;
-    border-radius: 4px;
-
-    box-shadow: 0 3px 5px rgba(0,0,0,.32);
-}
-
-/* Rectangle - chairs on both long sides */
-
-.rectangle-table::before {
-    left: 10%;
-    top: -19px;
+    border: 2px solid #65513c;
+    border-radius: 5px;
 
     box-shadow:
-        38px 0 0 -1px #bd9a73,
-        38px 0 0 1px #65472f,
-        76px 0 0 -1px #bd9a73,
-        76px 0 0 1px #65472f,
+        0 3px 5px rgba(0,0,0,.25),
+        inset 0 1px 2px rgba(255,255,255,.5);
+}
 
-        0 140px 0 -1px #bd9a73,
-        0 140px 0 1px #65472f,
-        38px 140px 0 -1px #bd9a73,
-        38px 140px 0 1px #65472f,
-        76px 140px 0 -1px #bd9a73,
-        76px 140px 0 1px #65472f;
+/* 8 chairs - rectangle tables */
+
+.rectangle-table::before {
+    width: 28px;
+    height: 15px;
+
+    left: 10%;
+    top: -22px;
+
+    box-shadow:
+        52px 0 0 -1px #b7a184,
+        52px 0 0 1px #65513c,
+        104px 0 0 -1px #b7a184,
+        104px 0 0 1px #65513c,
+        156px 0 0 -1px #b7a184,
+        156px 0 0 1px #65513c,
+
+        0 145px 0 -1px #b7a184,
+        0 145px 0 1px #65513c,
+        52px 145px 0 -1px #b7a184,
+        52px 145px 0 1px #65513c,
+        104px 145px 0 -1px #b7a184,
+        104px 145px 0 1px #65513c,
+        156px 145px 0 -1px #b7a184,
+        156px 145px 0 1px #65513c;
 }
 
 .rectangle-table::after {
     display: none;
 }
 
-/* Round - two opposite chairs */
+/* 2 chairs - round tables */
+
+.round-table::before,
+.round-table::after {
+    width: 27px;
+    height: 16px;
+    left: 50%;
+}
 
 .round-table::before {
-    top: -17px;
-    left: 50%;
+    top: -22px;
     transform: translateX(-50%);
 }
 
 .round-table::after {
-    bottom: -17px;
-    left: 50%;
+    bottom: -22px;
     transform: translateX(-50%);
 }
 
-/* Square - four chairs */
+/* 4 chairs - square table */
 
 .square-table::before {
-    top: -17px;
+    width: 27px;
+    height: 16px;
+
+    top: -22px;
     left: 50%;
     transform: translateX(-50%);
 
     box-shadow:
-        0 147px 0 -1px #bd9a73,
-        0 147px 0 1px #65472f;
+        0 150px 0 -1px #b7a184,
+        0 150px 0 1px #65513c;
 }
 
 .square-table::after {
-    display: block;
+    width: 16px;
+    height: 27px;
 
-    left: -17px;
     top: 50%;
+    left: -22px;
     transform: translateY(-50%);
 
     box-shadow:
-        139px 0 0 -1px #bd9a73,
-        139px 0 0 1px #65472f;
+        170px 0 0 -1px #b7a184,
+        170px 0 0 1px #65513c;
 }
 
 
 /* ==========================================
-   TABLE STATES
+   TABLE STATUS
 ========================================== */
 
 .floor-table.occupied {
-    background-color: #a53c38;
+    background-color: #963d36;
 
     background-image:
         repeating-linear-gradient(
             0deg,
             transparent 0px,
-            rgba(255,255,255,.08) 3px,
+            rgba(255,255,255,.07) 3px,
             transparent 7px
         ),
-        linear-gradient(135deg, #cf7569, #8d302c);
+        linear-gradient(
+            135deg,
+            #c66d61,
+            #963d36 55%,
+            #702c29
+        );
 
-    border-color: #70201e;
+    border-color: #682522;
 }
 
 .floor-table.selected {
-    background-color: #a51e27;
-
-    background-image:
-        linear-gradient(135deg, #d74a4f, #8e101c);
-
-    border: 4px solid #ffe1b8;
+    border: 4px solid #ffe3bd;
 
     box-shadow:
-        0 0 0 3px rgba(255,255,255,.45),
-        0 6px 13px rgba(0,0,0,.35);
+        0 0 0 3px rgba(255,255,255,.55),
+        0 6px 15px rgba(0,0,0,.35);
+
+    filter: brightness(1.08);
 }
 
 
@@ -677,10 +691,8 @@ button {
 .active-label {
     padding: 8px 13px;
     border-radius: 30px;
-
     background: #eaf7ef;
     color: var(--green);
-
     font-size: 11px;
     font-weight: 700;
 }
@@ -717,10 +729,8 @@ button {
 .menu-search-wrapper input {
     width: 100%;
     height: 100%;
-
     border: none;
     outline: none;
-
     background: transparent;
     color: var(--text);
     font-size: 14px;
@@ -734,10 +744,8 @@ button {
     display: flex;
     align-items: center;
     gap: 9px;
-
     overflow-x: auto;
     padding: 2px 2px 14px;
-
     scrollbar-width: none;
 }
 
@@ -747,13 +755,10 @@ button {
 
 .category-btn {
     flex-shrink: 0;
-
     padding: 11px 17px;
-
     background: white;
     border: 1px solid var(--border);
     border-radius: 30px;
-
     color: #555;
     font-size: 12px;
     font-weight: 700;
@@ -769,7 +774,6 @@ button {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
-
     margin-top: 5px;
 }
 
@@ -798,7 +802,6 @@ button {
 .food-item:hover {
     border-color: #e7a6ab;
     background: #fffafa;
-    transform: translateY(-2px);
 }
 
 .food-item-name {
@@ -849,8 +852,8 @@ button {
 
     background: #222326;
     color: white;
-
     border-radius: 13px;
+
     box-shadow: 0 8px 25px rgba(0,0,0,.2);
 }
 
@@ -875,11 +878,9 @@ button {
 
 #viewOrderBtn {
     padding: 13px 17px;
-
     background: var(--red);
     border: none;
     border-radius: 9px;
-
     color: white;
     font-size: 12px;
     font-weight: 800;
@@ -948,7 +949,6 @@ button {
 
 .stat-card {
     padding: 20px;
-
     background: white;
     border: 1px solid var(--border);
     border-radius: 13px;
@@ -983,7 +983,6 @@ button {
 
 .sales-stat-card {
     padding: 23px;
-
     background: white;
     border: 1px solid var(--border);
     border-radius: 14px;
@@ -1020,11 +1019,9 @@ button {
 
 #clearSalesBtn {
     padding: 10px 13px;
-
     background: white;
     border: 1px solid #f0c8cb;
     border-radius: 9px;
-
     color: var(--red);
     font-size: 11px;
     font-weight: 700;
@@ -1032,7 +1029,6 @@ button {
 
 .sale-card {
     margin-bottom: 11px;
-
     background: white;
     border: 1px solid var(--border);
     border-radius: 12px;
@@ -1041,12 +1037,10 @@ button {
 
 .sale-card summary {
     min-height: 68px;
-
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-
     padding: 14px 17px;
     cursor: pointer;
     list-style: none;
@@ -1082,7 +1076,6 @@ button {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-
     padding: 11px 0;
     font-size: 13px;
 }
@@ -1111,7 +1104,6 @@ button {
     position: fixed;
     inset: 0;
     z-index: 90;
-
     background: rgba(0,0,0,.45);
     opacity: 0;
     visibility: hidden;
@@ -1126,7 +1118,6 @@ button {
 .bill-panel {
     position: fixed;
     z-index: 100;
-
     top: 0;
     right: 0;
 
@@ -1137,7 +1128,6 @@ button {
     flex-direction: column;
 
     background: white;
-
     transform: translateX(100%);
     transition: transform .3s ease;
 
@@ -1152,7 +1142,6 @@ button {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     padding: 21px;
     border-bottom: 1px solid var(--border);
 }
@@ -1170,10 +1159,8 @@ button {
 #closeBillBtn {
     width: 38px;
     height: 38px;
-
     border: none;
     border-radius: 50%;
-
     background: #f1f1f2;
     color: #333;
     font-size: 24px;
@@ -1190,7 +1177,6 @@ button {
     grid-template-columns: 1fr auto auto;
     align-items: center;
     gap: 12px;
-
     padding: 14px 0;
     border-bottom: 1px solid var(--border);
 }
@@ -1219,11 +1205,9 @@ button {
 .quantity-control button {
     width: 29px;
     height: 29px;
-
     background: white;
     border: 1px solid var(--border);
     border-radius: 7px;
-
     color: var(--red);
     font-size: 17px;
     font-weight: 700;
@@ -1262,7 +1246,6 @@ button {
     margin-top: 16px;
     padding-top: 14px;
     border-top: 1px dashed var(--border);
-
     font-size: 16px;
     font-weight: 800;
 }
@@ -1323,7 +1306,6 @@ button {
 .confirm-dialog {
     width: min(390px, 100%);
     padding: 25px;
-
     background: white;
     border-radius: 15px;
     box-shadow: 0 15px 50px rgba(0,0,0,.15);
@@ -1368,33 +1350,37 @@ button {
 
 
 /* ==========================================
-   TABLET
+   TABLET RESPONSIVE
 ========================================== */
 
 @media (max-width: 900px) {
 
     .floor-plan {
-        min-height: 760px;
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-
-    .floor-tables {
-        width: min(100%, 650px);
-        column-gap: 55px;
+        min-height: 700px;
     }
 
     .rectangle-column {
-        gap: 65px;
+        width: 30%;
+        gap: 45px;
+    }
+
+    .rectangle-table {
+        height: 105px;
     }
 
     .round-column {
-        gap: 25px;
+        right: 5%;
+        gap: 42px;
     }
 
     .round-table {
-        width: 100px;
-        height: 100px;
+        width: 90px;
+        height: 90px;
+    }
+
+    .square-table {
+        width: 110px;
+        height: 110px;
     }
 
     #foodMenu {
@@ -1404,7 +1390,7 @@ button {
 
 
 /* ==========================================
-   MOBILE
+   MOBILE RESPONSIVE
 ========================================== */
 
 @media (max-width: 600px) {
@@ -1429,8 +1415,8 @@ button {
     }
 
     .main-content {
-        width: calc(100% - 18px);
-        padding-top: 18px;
+        width: calc(100% - 20px);
+        padding-top: 19px;
     }
 
     .section-heading h2 {
@@ -1441,21 +1427,24 @@ button {
         font-size: 11px;
     }
 
-    /* Keep the same floor arrangement */
+    .table-legend {
+        gap: 11px;
+    }
 
     .floor-plan {
-        width: 100%;
-        min-height: 720px;
-
-        padding: 18px 10px 30px;
-        border: none;
-        border-radius: 0;
+        min-height: 650px;
+        border-width: 5px;
     }
 
     .wash-area {
-        width: 170px;
-        min-height: 82px;
-        margin-bottom: 35px;
+        width: 180px;
+        height: 90px;
+        gap: 5px;
+        padding: 5px;
+    }
+
+    .wash-icon {
+        font-size: 17px;
     }
 
     .wash-counter strong {
@@ -1463,45 +1452,48 @@ button {
     }
 
     .wash-counter small {
-        font-size: 8px;
+        font-size: 7px;
     }
 
-    .floor-tables {
-        width: 100%;
-
-        grid-template-columns: 1.2fr .8fr;
-        grid-template-rows: auto auto;
-
-        column-gap: 15px;
-        row-gap: 30px;
-    }
+    /* Rectangle positions stay on left */
 
     .rectangle-column {
-        gap: 52px;
-    }
-
-    .round-column {
-        gap: 25px;
+        left: 2%;
+        top: 20%;
+        width: 35%;
+        gap: 42px;
     }
 
     .rectangle-table {
-        width: 100%;
-        height: 85px;
-        min-height: 85px;
+        height: 78px;
+        border-width: 3px;
+    }
+
+    /* Round tables stay on right */
+
+    .round-column {
+        right: 5%;
+        top: 5%;
+        gap: 32px;
     }
 
     .round-table {
-        width: 72px;
-        height: 72px;
+        width: 65px;
+        height: 65px;
+        border-width: 3px;
     }
 
+    /* Square stays bottom centre */
+
     .square-row {
-        margin-top: 10px;
+        left: 56%;
+        bottom: 3%;
     }
 
     .square-table {
-        width: 100px;
-        height: 100px;
+        width: 85px;
+        height: 85px;
+        border-width: 3px;
     }
 
     .table-name {
@@ -1509,60 +1501,64 @@ button {
     }
 
     .seat-count {
-        font-size: 9px;
+        font-size: 8px;
     }
 
-    /* Mobile chair sizing */
-
-    .floor-table::before,
-    .floor-table::after {
-        width: 17px;
-        height: 10px;
-    }
+    /* Smaller chairs for mobile */
 
     .rectangle-table::before {
+        width: 19px;
+        height: 11px;
+        top: -16px;
         left: 8%;
-        top: -15px;
 
         box-shadow:
-            25px 0 0 -1px #bd9a73,
-            25px 0 0 1px #65472f,
-            50px 0 0 -1px #bd9a73,
-            50px 0 0 1px #65472f,
+            28px 0 0 -1px #b7a184,
+            28px 0 0 1px #65513c,
+            56px 0 0 -1px #b7a184,
+            56px 0 0 1px #65513c,
 
-            0 100px 0 -1px #bd9a73,
-            0 100px 0 1px #65472f,
-            25px 100px 0 -1px #bd9a73,
-            25px 100px 0 1px #65472f,
-            50px 100px 0 -1px #bd9a73,
-            50px 100px 0 1px #65472f;
+            0 94px 0 -1px #b7a184,
+            0 94px 0 1px #65513c,
+            28px 94px 0 -1px #b7a184,
+            28px 94px 0 1px #65513c,
+            56px 94px 0 -1px #b7a184,
+            56px 94px 0 1px #65513c;
+    }
+
+    .round-table::before,
+    .round-table::after {
+        width: 19px;
+        height: 11px;
     }
 
     .round-table::before {
-        top: -14px;
+        top: -17px;
     }
 
     .round-table::after {
-        bottom: -14px;
+        bottom: -17px;
     }
 
     .square-table::before {
-        top: -14px;
+        width: 19px;
+        height: 11px;
+        top: -16px;
 
         box-shadow:
-            0 114px 0 -1px #bd9a73,
-            0 114px 0 1px #65472f;
+            0 101px 0 -1px #b7a184,
+            0 101px 0 1px #65513c;
     }
 
     .square-table::after {
-        left: -14px;
+        width: 11px;
+        height: 19px;
+        left: -16px;
 
         box-shadow:
-            114px 0 0 -1px #bd9a73,
-            114px 0 0 1px #65472f;
+            117px 0 0 -1px #b7a184,
+            117px 0 0 1px #65513c;
     }
-
-    /* Ordering */
 
     .selected-table-card {
         padding: 16px;
@@ -1590,7 +1586,6 @@ button {
     .food-item {
         min-height: 73px;
         padding: 11px;
-
         align-items: flex-start;
         justify-content: center;
         flex-direction: column;
@@ -1605,14 +1600,10 @@ button {
         font-size: 13px;
     }
 
-    /* Cart */
-
     #cartBar {
         bottom: 82px;
         width: calc(100% - 22px);
     }
-
-    /* Navigation */
 
     .bottom-nav {
         min-height: 68px;
@@ -1625,8 +1616,6 @@ button {
     .nav-icon {
         font-size: 21px;
     }
-
-    /* Statistics */
 
     .table-statistics {
         gap: 8px;
@@ -1669,8 +1658,6 @@ button {
         font-size: 10px;
     }
 
-    /* Bill */
-
     .bill-item {
         grid-template-columns: 1fr auto;
         row-gap: 8px;
@@ -1690,39 +1677,33 @@ button {
 @media (max-width: 360px) {
 
     .main-content {
-        width: calc(100% - 12px);
+        width: calc(100% - 14px);
     }
 
     .floor-plan {
-        padding-left: 7px;
-        padding-right: 7px;
-    }
-
-    .floor-tables {
-        column-gap: 9px;
+        min-height: 590px;
     }
 
     .rectangle-column {
-        gap: 48px;
-    }
-
-    .round-column {
-        gap: 23px;
-    }
-
-    .round-table {
-        width: 65px;
-        height: 65px;
+        gap: 35px;
     }
 
     .rectangle-table {
-        height: 78px;
-        min-height: 78px;
+        height: 70px;
+    }
+
+    .round-column {
+        gap: 27px;
+    }
+
+    .round-table {
+        width: 58px;
+        height: 58px;
     }
 
     .square-table {
-        width: 90px;
-        height: 90px;
+        width: 75px;
+        height: 75px;
     }
 
     .table-name {
