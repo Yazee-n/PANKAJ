@@ -542,7 +542,7 @@ body {
 
 }
 
-/* MOBILE FIRST ADAPTATION */
+/* MOBILE */
 
 @media (max-width: 600px) {
 
@@ -686,6 +686,8 @@ body {
 
 }
 
+/* MENU SEARCH */
+
 .menu-search {
     width: 100%;
     margin: 12px 0 18px;
@@ -706,4 +708,70 @@ body {
 .menu-search input:focus {
     border-color: #C62828;
     box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.1);
+}
+
+/* ===================================
+   MOBILE ORDER PANEL FIX
+=================================== */
+
+@media (max-width: 600px) {
+
+    .order-layout {
+        display: block;
+    }
+
+    .bill-panel {
+        position: fixed;
+        left: 4%;
+        right: 4%;
+        bottom: 0;
+        width: auto;
+        max-height: 43dvh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        z-index: 9999;
+
+        margin: 0;
+        padding: 16px;
+        border-radius: 16px 16px 0 0;
+
+        box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.12);
+        background: #FFFFFF;
+    }
+
+    .main-container {
+        padding-bottom: 46dvh;
+    }
+
+    .bill-panel h3 {
+        font-size: 16px;
+    }
+
+    .bill-subtitle {
+        margin-bottom: 10px;
+    }
+
+    .order-item {
+        padding: 10px 0;
+    }
+
+    .bill-summary {
+        margin-top: 12px;
+    }
+
+    .bill-row {
+        margin: 8px 0;
+    }
+
+    .bill-row.total {
+        padding-top: 12px;
+        font-size: 19px;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        padding: 12px;
+        margin-top: 8px;
+    }
+
 }
