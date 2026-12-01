@@ -1,5 +1,16 @@
 
+/* ==========================================
+   PANKAJ HOTEL - ORDER MANAGEMENT
+   Mobile POS + Google Sheets Sync
+========================================== */
+
+
+/* ==========================================
+   CONFIGURATION
+========================================== */
+
 const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzwXMwYicWSEf-rjOgTPloJCP6TAipK26MDoTv_MZFRcctzu5uZRbqobckgDtT-xu_S6g/exec";
+
 const GOOGLE_SHEETS_SECRET = "PANKAJ_HOTEL_2026_SECRET";
 
 const ORDERS_KEY = "pankajHotel_orders";
@@ -11,11 +22,26 @@ let selectedTable = null;
 let cart = [];
 let currentPage = "orders";
 
-let orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "{}");
-let sales = JSON.parse(localStorage.getItem(SALES_KEY) || "[]");
+let orders = loadStorage(ORDERS_KEY, {});
+let sales = loadStorage(SALES_KEY, []);
 
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+/* ==========================================
+   BASIC HELPERS
+========================================== */
+
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+
+function loadStorage(key, fallback) {
+    try {
+        const data = JSON.parse(localStorage.getItem(key));
+        return data ?? fallback;
+    } catch (error) {
+        console.error("Storage error:", error);
+        return fallback;
+    }
+}
 
 function saveOrders() {
     localStorage.setItem(ORDERS_KEY, JSON.stringify(orders));
@@ -39,9 +65,10 @@ function escapeHTML(value) {
     })[char]);
 }
 
-/* =====================================
-   GOOGLE SHEETS INTEGRATION
-===================================== */
+
+/* ==========================================
+   GOOGLE SHEETS CONNECTION
+========================================== */
 
 async function sendBillToGoogleSheets(sale) {
     try {
@@ -61,9 +88,9 @@ async function sendBillToGoogleSheets(sale) {
             })
         });
 
-        console.log("Google Sheets POST submitted:", sale.id);
+        console.log("Google Sheets request submitted:", sale.id);
 
-        // no-cors cannot confirm whether Apps Script saved the bill.
+        // no-cors does not confirm that Google Sheets saved the bill.
         return true;
 
     } catch (error) {
@@ -72,9 +99,13 @@ async function sendBillToGoogleSheets(sale) {
     }
 }
 
-/* =====================================
-   MENU.TXT
-===================================== */
+
+/* ==========================================
+   MENU.TXT LOADING
+   Format:
+   [Biriyani]
+   Chicken Biriyani Full | 180
+========================================== */
 
 async function loadMenu() {
     const menuContainer = $("#foodMenu");
@@ -83,32 +114,50 @@ async function loadMenu() {
         const response = await fetch("menu.txt");
 
         if (!response.ok) {
-            throw new Error("menu.txt not found");
+            throw new Error("menu.txt not found: " + response.status);
         }
 
         const text = await response.text();
 
-        menuItems = text
-            .split(/\r?\n/)
-            .map(line => line.trim())
-            .filter(line => line && !line.startsWith("#"))
-            .map(line => {
-                const parts = line.split("|").map(part => part.trim());
+        let currentCategory = "";
 
-                if (parts.length < 3) return null;
+        menuItems = [];
 
-                return {
-                    category: parts[0],
-                    name: parts[1],
-                    price: Number(parts[2])
-                };
-            })
-            .filter(item =>
-                item &&
-                item.category &&
-                item.name &&
-                Number.isFinite(item.price)
-            );
+        text.split(/\r?\n/).forEach(line => {
+            line = line.trim();
+
+            if (!line || line.startsWith("#")) return;
+
+            // Category heading
+            if (line.startsWith("[") && line.endsWith("]")) {
+                currentCategory = line.slice(1, -1).trim();
+                return;
+            }
+
+            // Item and price
+            const parts = line.split("|");
+
+            if (parts.length < 2 || !currentCategory) return;
+
+            const name = parts[0].trim();
+            const price = Number(parts[1].trim());
+
+            if (name && Number.isFinite(price)) {
+                menuItems.push({
+                    category: currentCategory,
+                    name: name,
+                    price: price
+                });
+            }
+        });
+
+        console.log("Menu loaded:", menuItems);
+
+        if (menuItems.length === 0) {
+            throw new Error("No menu items found in menu.txt");
+        }
+
+        activeCategory = "All";
 
         renderCategories();
         renderMenu();
@@ -119,23 +168,27 @@ async function loadMenu() {
         if (menuContainer) {
             menuContainer.innerHTML = `
                 <p class="error-message">
-                    Menu load cheyyan kazhinjilla.
-                    menu.txt file check cheyyuka.
+                    Menu loading failed. Please check menu.txt.
                 </p>
             `;
         }
     }
 }
 
-/* =====================================
+
+/* ==========================================
    MENU CATEGORIES
-===================================== */
+========================================== */
 
 function renderCategories() {
     const container = $("#menuCategories");
+
     if (!container) return;
 
-    const categories = ["All", ...new Set(menuItems.map(item => item.category))];
+    const categories = [
+        "All",
+        ...new Set(menuItems.map(item => item.category))
+    ];
 
     container.innerHTML = categories.map(category => `
         <button
@@ -149,25 +202,31 @@ function renderCategories() {
     $$(".category-btn").forEach(button => {
         button.addEventListener("click", () => {
             activeCategory = button.dataset.category;
+
             renderCategories();
             renderMenu();
         });
     });
 }
 
-/* =====================================
+
+/* ==========================================
    MENU DISPLAY + SEARCH
-===================================== */
+========================================== */
 
 function renderMenu() {
     const container = $("#foodMenu");
+
     if (!container) return;
 
-    const search = ($("#menuSearch")?.value || "").toLowerCase();
+    const search = ($("#menuSearch")?.value || "")
+        .trim()
+        .toLowerCase();
 
     const filteredItems = menuItems.filter(item => {
         const categoryMatch =
-            activeCategory === "All" || item.category === activeCategory;
+            activeCategory === "All" ||
+            item.category === activeCategory;
 
         const searchMatch =
             item.name.toLowerCase().includes(search) ||
@@ -177,34 +236,49 @@ function renderMenu() {
     });
 
     if (filteredItems.length === 0) {
-        container.innerHTML = `<p class="empty-message">No items found.</p>`;
+        container.innerHTML = `
+            <p class="empty-message">No items found.</p>
+        `;
         return;
     }
 
-    container.innerHTML = filteredItems.map((item, index) => `
-        <button class="food-item" type="button"
+    container.innerHTML = filteredItems.map(item => `
+        <button
+            class="food-item"
+            type="button"
             data-menu-index="${menuItems.indexOf(item)}">
-            <span class="food-item-name">${escapeHTML(item.name)}</span>
-            <span class="food-item-price">${money(item.price)}</span>
+
+            <span class="food-item-name">
+                ${escapeHTML(item.name)}
+            </span>
+
+            <span class="food-item-price">
+                ${money(item.price)}
+            </span>
+
         </button>
     `).join("");
 
     $$(".food-item").forEach(button => {
         button.addEventListener("click", () => {
             const item = menuItems[Number(button.dataset.menuIndex)];
-            addToCart(item);
+
+            if (item) addToCart(item);
         });
     });
 }
 
-/* =====================================
+
+/* ==========================================
    TABLE SELECTION
-===================================== */
+========================================== */
 
 function selectTable(tableName) {
+    if (!tableName) return;
+
     selectedTable = tableName;
 
-    // Load existing order if table is already occupied.
+    // Load saved order if table is occupied.
     cart = orders[tableName]
         ? orders[tableName].map(item => ({ ...item }))
         : [];
@@ -217,7 +291,10 @@ function selectTable(tableName) {
     });
 
     const title = $("#selectedTableTitle");
-    if (title) title.textContent = tableName;
+
+    if (title) {
+        title.textContent = tableName;
+    }
 
     $("#floorView")?.setAttribute("hidden", "");
     $("#orderingSection")?.removeAttribute("hidden");
@@ -226,6 +303,7 @@ function selectTable(tableName) {
     renderCart();
     updateTableStatus();
 }
+
 
 function backToFloor() {
     selectedTable = null;
@@ -241,14 +319,17 @@ function backToFloor() {
     updateTableStatus();
 }
 
-/* =====================================
-   CART
-===================================== */
+
+/* ==========================================
+   CART MANAGEMENT
+========================================== */
 
 function addToCart(item) {
     if (!selectedTable) return;
 
-    const existing = cart.find(cartItem => cartItem.name === item.name);
+    const existing = cart.find(
+        cartItem => cartItem.name === item.name
+    );
 
     if (existing) {
         existing.quantity++;
@@ -263,6 +344,7 @@ function addToCart(item) {
     renderCart();
 }
 
+
 function changeQuantity(index, change) {
     if (!cart[index]) return;
 
@@ -275,21 +357,38 @@ function changeQuantity(index, change) {
     renderCart();
 }
 
+
 function getCartTotal() {
     return cart.reduce(
-        (total, item) => total + item.price * item.quantity,
+        (total, item) =>
+            total + item.price * item.quantity,
         0
     );
 }
 
+
+/* ==========================================
+   RENDER CART
+========================================== */
+
 function renderCart() {
-    const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+    const count = cart.reduce(
+        (sum, item) => sum + item.quantity,
+        0
+    );
+
     const total = getCartTotal();
 
-    if ($("#cartCount")) $("#cartCount").textContent = count;
-    if ($("#cartBarTotal")) $("#cartBarTotal").textContent = money(total);
+    if ($("#cartCount")) {
+        $("#cartCount").textContent = count;
+    }
+
+    if ($("#cartBarTotal")) {
+        $("#cartBarTotal").textContent = money(total);
+    }
 
     const cartBar = $("#cartBar");
+
     if (cartBar) {
         cartBar.hidden = count === 0;
     }
@@ -299,23 +398,43 @@ function renderCart() {
     if (orderItems) {
         if (cart.length === 0) {
             orderItems.innerHTML = `
-                <p class="empty-message">No items added yet.</p>
+                <p class="empty-message">
+                    No items added yet.
+                </p>
             `;
         } else {
             orderItems.innerHTML = cart.map((item, index) => `
                 <div class="bill-item">
+
                     <div class="bill-item-info">
                         <strong>${escapeHTML(item.name)}</strong>
                         <small>${money(item.price)} each</small>
                     </div>
 
                     <div class="quantity-control">
-                        <button type="button" data-index="${index}" data-change="-1">−</button>
+
+                        <button
+                            type="button"
+                            data-index="${index}"
+                            data-change="-1">
+                            −
+                        </button>
+
                         <span>${item.quantity}</span>
-                        <button type="button" data-index="${index}" data-change="1">+</button>
+
+                        <button
+                            type="button"
+                            data-index="${index}"
+                            data-change="1">
+                            +
+                        </button>
+
                     </div>
 
-                    <strong>${money(item.price * item.quantity)}</strong>
+                    <strong>
+                        ${money(item.price * item.quantity)}
+                    </strong>
+
                 </div>
             `).join("");
 
@@ -330,32 +449,43 @@ function renderCart() {
         }
     }
 
-    if ($("#subtotal")) $("#subtotal").textContent = money(total);
-    if ($("#grandTotal")) $("#grandTotal").textContent = money(total);
+    if ($("#subtotal")) {
+        $("#subtotal").textContent = money(total);
+    }
+
+    if ($("#grandTotal")) {
+        $("#grandTotal").textContent = money(total);
+    }
 }
 
-/* =====================================
+
+/* ==========================================
    BILL PANEL
-===================================== */
+========================================== */
 
 function openBill() {
     if (!selectedTable) return;
 
     renderCart();
 
-    $("#billTableName").textContent = selectedTable;
+    if ($("#billTableName")) {
+        $("#billTableName").textContent = selectedTable;
+    }
+
     $("#billBackdrop")?.classList.add("active");
     $("#billPanel")?.classList.add("active");
 }
+
 
 function closeBill() {
     $("#billBackdrop")?.classList.remove("active");
     $("#billPanel")?.classList.remove("active");
 }
 
-/* =====================================
+
+/* ==========================================
    SAVE ACTIVE ORDER
-===================================== */
+========================================== */
 
 function saveCurrentOrder() {
     if (!selectedTable) return;
@@ -368,15 +498,17 @@ function saveCurrentOrder() {
     orders[selectedTable] = cart.map(item => ({ ...item }));
 
     saveOrders();
-    updateTableStatus();
 
+    updateTableStatus();
     closeBill();
+
     alert("Order saved successfully!");
 }
 
-/* =====================================
+
+/* ==========================================
    COMPLETE BILL
-===================================== */
+========================================== */
 
 async function completeBill() {
     if (!selectedTable || cart.length === 0) {
@@ -392,7 +524,7 @@ async function completeBill() {
         total: getCartTotal()
     };
 
-    // Save locally first.
+    // Save completed sale locally.
     sales.unshift(completedSale);
     saveSales();
 
@@ -403,6 +535,7 @@ async function completeBill() {
     const tableName = selectedTable;
 
     closeBill();
+
     selectedTable = null;
     cart = [];
 
@@ -410,6 +543,7 @@ async function completeBill() {
     $("#floorView")?.removeAttribute("hidden");
 
     renderSales();
+    renderCart();
     updateTableStatus();
 
     const sent = await sendBillToGoogleSheets(completedSale);
@@ -419,37 +553,48 @@ async function completeBill() {
             "Bill completed!\n" +
             "Table: " + tableName + "\n" +
             "Total: " + money(completedSale.total) +
-            "\n\nGoogle Sheets request submitted. Please verify the Sales sheet."
+            "\n\nGoogle Sheets request submitted. " +
+            "Please verify the Sales sheet."
         );
     } else {
         alert(
             "Bill completed and saved on this device.\n" +
-            "Google Sheets connection failed. Please check the connection."
+            "Google Sheets connection failed."
         );
     }
 }
 
-/* =====================================
+
+/* ==========================================
    TABLE STATUS
-===================================== */
+========================================== */
 
 function updateTableStatus() {
     $$(".floor-table").forEach(table => {
         const name = table.dataset.table;
-        const occupied = Boolean(orders[name]);
+
+        const occupied = Boolean(
+            orders[name] && orders[name].length > 0
+        );
 
         table.classList.toggle("occupied", occupied);
 
-        if (name === selectedTable) {
-            table.classList.add("selected");
-        } else {
-            table.classList.remove("selected");
-        }
+        table.classList.toggle(
+            "selected",
+            name === selectedTable
+        );
     });
 
-    const totalTables = $$(".floor-table").length;
-    const occupiedTables = Object.keys(orders).filter(
-        name => orders[name] && orders[name].length > 0
+    const tableNames = [
+        ...new Set(
+            $$(".floor-table").map(table => table.dataset.table)
+        )
+    ];
+
+    const totalTables = tableNames.length;
+
+    const occupiedTables = tableNames.filter(name =>
+        orders[name] && orders[name].length > 0
     ).length;
 
     if ($("#totalTables")) {
@@ -462,22 +607,24 @@ function updateTableStatus() {
 
     if ($("#availableTables")) {
         $("#availableTables").textContent =
-            Math.max(0, totalTables - occupiedTables);
+            totalTables - occupiedTables;
     }
 }
 
-/* =====================================
+
+/* ==========================================
    SALES HISTORY
-===================================== */
+========================================== */
 
 function renderSales() {
     const container = $("#salesHistory");
+
     if (!container) return;
 
     const today = new Date().toDateString();
 
-    const todaysSales = sales.filter(
-        sale => new Date(sale.date).toDateString() === today
+    const todaysSales = sales.filter(sale =>
+        new Date(sale.date).toDateString() === today
     );
 
     const total = todaysSales.reduce(
@@ -490,33 +637,44 @@ function renderSales() {
     }
 
     if ($("#completedOrders")) {
-        $("#completedOrders").textContent = todaysSales.length;
+        $("#completedOrders").textContent =
+            todaysSales.length;
     }
 
     if (sales.length === 0) {
         container.innerHTML = `
-            <p class="empty-message">No completed sales yet.</p>
+            <p class="empty-message">
+                No completed sales yet.
+            </p>
         `;
         return;
     }
 
-    container.innerHTML = sales.map((sale, index) => `
+    container.innerHTML = sales.map(sale => `
         <details class="sale-card">
+
             <summary>
                 <div>
                     <strong>${escapeHTML(sale.table)}</strong>
-                    <small>${new Date(sale.date).toLocaleString()}</small>
+                    <small>
+                        ${new Date(sale.date).toLocaleString()}
+                    </small>
                 </div>
+
                 <strong>${money(sale.total)}</strong>
             </summary>
 
             <div class="sale-details">
+
                 ${(sale.items || []).map(item => `
                     <div class="sale-item">
                         <span>
                             ${escapeHTML(item.name)} × ${item.quantity}
                         </span>
-                        <strong>${money(item.price * item.quantity)}</strong>
+
+                        <strong>
+                            ${money(item.price * item.quantity)}
+                        </strong>
                     </div>
                 `).join("")}
 
@@ -524,40 +682,52 @@ function renderSales() {
                     <strong>Grand Total</strong>
                     <strong>${money(sale.total)}</strong>
                 </div>
+
             </div>
+
         </details>
     `).join("");
 }
 
-/* =====================================
+
+/* ==========================================
    CLEAR SALES
-===================================== */
+========================================== */
 
 function openClearConfirmation() {
     $("#confirmBackdrop")?.classList.add("active");
 }
 
+
 function closeClearConfirmation() {
     $("#confirmBackdrop")?.classList.remove("active");
 }
 
+
 function clearSales() {
     sales = [];
+
     saveSales();
     renderSales();
+
     closeClearConfirmation();
+
     alert("Sales history cleared.");
 }
 
-/* =====================================
-   NAVIGATION
-===================================== */
+
+/* ==========================================
+   PAGE NAVIGATION
+========================================== */
 
 function showPage(pageName) {
     currentPage = pageName;
 
     $$(".page").forEach(page => {
-        page.classList.toggle("active", page.id === pageName);
+        page.classList.toggle(
+            "active",
+            page.id === pageName
+        );
     });
 
     $$(".nav-btn").forEach(button => {
@@ -576,48 +746,83 @@ function showPage(pageName) {
     }
 }
 
-/* =====================================
+
+/* ==========================================
    EVENT LISTENERS
-===================================== */
+========================================== */
 
 function setupEventListeners() {
-    // Floor table selection.
+
+    // Table selection
     $$(".floor-table").forEach(table => {
         table.addEventListener("click", () => {
             selectTable(table.dataset.table);
         });
     });
 
-    // Back to floor.
-    $("#backToFloorBtn")?.addEventListener("click", backToFloor);
+    // Back to floor
+    $("#backToFloorBtn")?.addEventListener(
+        "click",
+        backToFloor
+    );
 
-    // Menu search.
-    $("#menuSearch")?.addEventListener("input", renderMenu);
+    // Menu search
+    $("#menuSearch")?.addEventListener(
+        "input",
+        renderMenu
+    );
 
-    // View order.
-    $("#viewOrderBtn")?.addEventListener("click", openBill);
+    // View order
+    $("#viewOrderBtn")?.addEventListener(
+        "click",
+        openBill
+    );
 
-    // Close bill.
-    $("#closeBillBtn")?.addEventListener("click", closeBill);
-    $("#billBackdrop")?.addEventListener("click", closeBill);
+    // Close bill
+    $("#closeBillBtn")?.addEventListener(
+        "click",
+        closeBill
+    );
 
-    // Save order.
-    $("#saveOrderBtn")?.addEventListener("click", saveCurrentOrder);
+    $("#billBackdrop")?.addEventListener(
+        "click",
+        closeBill
+    );
 
-    // Complete bill.
-    $("#completeBillBtn")?.addEventListener("click", completeBill);
+    // Save order
+    $("#saveOrderBtn")?.addEventListener(
+        "click",
+        saveCurrentOrder
+    );
 
-    // Navigation.
+    // Complete bill
+    $("#completeBillBtn")?.addEventListener(
+        "click",
+        completeBill
+    );
+
+    // Navigation
     $$(".nav-btn").forEach(button => {
         button.addEventListener("click", () => {
             showPage(button.dataset.page);
         });
     });
 
-    // Clear sales confirmation.
-    $("#clearSalesBtn")?.addEventListener("click", openClearConfirmation);
-    $("#cancelClearSalesBtn")?.addEventListener("click", closeClearConfirmation);
-    $("#confirmClearSalesBtn")?.addEventListener("click", clearSales);
+    // Clear sales
+    $("#clearSalesBtn")?.addEventListener(
+        "click",
+        openClearConfirmation
+    );
+
+    $("#cancelClearSalesBtn")?.addEventListener(
+        "click",
+        closeClearConfirmation
+    );
+
+    $("#confirmClearSalesBtn")?.addEventListener(
+        "click",
+        clearSales
+    );
 
     $("#confirmBackdrop")?.addEventListener("click", event => {
         if (event.target.id === "confirmBackdrop") {
@@ -626,26 +831,36 @@ function setupEventListeners() {
     });
 }
 
-/* =====================================
-   INITIALIZE
-===================================== */
+
+/* ==========================================
+   INITIALIZE APP
+========================================== */
 
 function initializeApp() {
+
+    // Current date
     const dateElement = $("#currentDate");
 
     if (dateElement) {
-        dateElement.textContent = new Date().toLocaleDateString("en-IN", {
-            weekday: "short",
-            day: "numeric",
-            month: "short",
-            year: "numeric"
-        });
+        dateElement.textContent =
+            new Date().toLocaleDateString("en-IN", {
+                weekday: "short",
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            });
     }
 
     setupEventListeners();
+
     loadMenu();
+
     renderSales();
+
     updateTableStatus();
 }
 
-document.addEventListener("DOMContentLoaded", initializeApp);
+document.addEventListener(
+    "DOMContentLoaded",
+    initializeApp
+);
