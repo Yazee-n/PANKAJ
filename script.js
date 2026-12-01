@@ -1,5 +1,5 @@
 
-const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbz4V2ZiE8HgiVNcvlwoJyRJ0NF08fkZdmvC2IMSTFFQlIiyfz3_QjNTN3b6RSs2PTbAPw/exec";
+const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzwXMwYicWSEf-rjOgTPloJCP6TAipK26MDoTv_MZFRcctzu5uZRbqobckgDtT-xu_S6g/exec";
 const GOOGLE_SHEETS_SECRET = "PANKAJ_HOTEL_2026_SECRET";
 
 const ORDERS_KEY = "pankajHotel_orders";
