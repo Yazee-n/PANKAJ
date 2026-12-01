@@ -154,7 +154,34 @@ body {
     margin-top: 0;
 }
 
-/* TABLE GRID */
+/* TABLE SELECTION DROPDOWN */
+
+#tableSelection {
+    margin-bottom: 25px;
+}
+
+#tableSelection select,
+.table-select {
+    width: 100%;
+    padding: 16px 18px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+    outline: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#tableSelection select:focus,
+.table-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.1);
+}
+
+/* TABLE GRID - TABLES PAGE */
 
 .table-grid {
     display: grid;
@@ -524,6 +551,30 @@ body {
     font-size: 12px;
 }
 
+/* MENU SEARCH */
+
+.menu-search {
+    width: 100%;
+    margin: 12px 0 18px;
+}
+
+.menu-search input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #fff;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.menu-search input:focus {
+    border-color: #C62828;
+    box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.1);
+}
+
 /* TABLET */
 
 @media (max-width: 950px) {
@@ -539,7 +590,6 @@ body {
     .food-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-
 }
 
 /* MOBILE */
@@ -593,6 +643,21 @@ body {
         margin-top: 28px;
     }
 
+    /* TABLE DROPDOWN */
+
+    #tableSelection {
+        margin-bottom: 20px;
+    }
+
+    #tableSelection select,
+    .table-select {
+        padding: 15px;
+        font-size: 14px;
+        border-radius: 10px;
+    }
+
+    /* TABLES PAGE */
+
     .table-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
@@ -601,6 +666,8 @@ body {
     .table-card {
         padding: 21px 10px;
     }
+
+    /* FOOD */
 
     .food-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -620,101 +687,7 @@ body {
         margin-top: 14px;
     }
 
-    .bill-panel {
-        padding: 22px;
-        margin-top: 12px;
-    }
-
-    .admin-panel {
-        padding: 20px;
-    }
-
-    #addFoodForm {
-        grid-template-columns: 1fr;
-        gap: 17px;
-    }
-
-    .table-stats {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-
-    .sales-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-
-    .stat-card {
-        padding: 21px;
-    }
-
-    .stat-card h3 {
-        font-size: 23px;
-    }
-
-    .admin-food-item {
-        align-items: flex-start;
-    }
-
-    .admin-actions {
-        flex-direction: column;
-    }
-
-    .footer {
-        flex-direction: column;
-        gap: 8px;
-        padding: 22px 5%;
-    }
-
-}
-
-/* SMALL MOBILE */
-
-@media (max-width: 360px) {
-
-    .food-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .header-info {
-        display: none;
-    }
-
-    .stat-card {
-        padding: 15px;
-    }
-
-}
-
-/* MENU SEARCH */
-
-.menu-search {
-    width: 100%;
-    margin: 12px 0 18px;
-}
-
-.menu-search input {
-    width: 100%;
-    padding: 14px 16px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    font-size: 15px;
-    background: #fff;
-    outline: none;
-    box-sizing: border-box;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.menu-search input:focus {
-    border-color: #C62828;
-    box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.1);
-}
-
-/* ===================================
-   MOBILE ORDER PANEL FIX
-=================================== */
-
-@media (max-width: 600px) {
+    /* FIXED MOBILE BILL */
 
     .order-layout {
         display: block;
@@ -730,11 +703,9 @@ body {
         overflow-y: auto;
         overscroll-behavior: contain;
         z-index: 9999;
-
         margin: 0;
         padding: 16px;
         border-radius: 16px 16px 0 0;
-
         box-shadow: 0 -5px 25px rgba(0, 0, 0, 0.12);
         background: #FFFFFF;
     }
@@ -774,4 +745,67 @@ body {
         margin-top: 8px;
     }
 
+    /* ADMIN */
+
+    .admin-panel {
+        padding: 20px;
+    }
+
+    #addFoodForm {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    /* TABLE STATS */
+
+    .table-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .sales-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 21px;
+    }
+
+    .stat-card h3 {
+        font-size: 23px;
+    }
+
+    .admin-food-item {
+        align-items: flex-start;
+    }
+
+    .admin-actions {
+        flex-direction: column;
+    }
+
+    /* FOOTER */
+
+    .footer {
+        flex-direction: column;
+        gap: 8px;
+        padding: 22px 5%;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+
+    .food-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header-info {
+        display: none;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
 }
