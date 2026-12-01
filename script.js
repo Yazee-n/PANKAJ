@@ -9,7 +9,7 @@
    GOOGLE SHEETS CONNECTION
 ========================================== */
 
-const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbxgimEL0Vvn3jf6l0t7Hs_ydMPktk6AqHWiSc0fo0wXvOPMy99_yz_UjMP30h9PKZDpZA/exec";
+const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbzvuamzj776Kapl9NQssusnlJ6IXYUY_YM7Jg8HkHbBjqxmKR634L8p2RVbvNQsrUMSTw/exec";
 
 const GOOGLE_SHEETS_SECRET = "PANKAJ_HOTEL_2026_SECRET";
 
