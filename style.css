@@ -1,8 +1,8 @@
 
 /* ==========================================
    PANKAJ HOTEL - RESTAURANT POS
-   Realistic Granite Floor + Wooden Tables
-   Original Floor Layout Preserved
+   Granite Floor + Wooden Tables
+   9 Tables | Correct 8-seat Rectangle Tables
 ========================================== */
 
 :root {
@@ -52,7 +52,6 @@ button {
     min-height: 100vh;
     padding-bottom: 85px;
 }
-
 
 /* ==========================================
    HEADER
@@ -104,7 +103,6 @@ button {
     font-size: 12px;
     color: var(--muted);
 }
-
 
 /* ==========================================
    MAIN CONTENT
@@ -166,7 +164,6 @@ button {
     background: var(--green);
 }
 
-
 /* ==========================================
    TABLE LEGEND
 ========================================== */
@@ -204,10 +201,8 @@ button {
     background: var(--red);
 }
 
-
 /* ==========================================
-   RESTAURANT FLOOR
-   Full home-screen floor layout
+   RESTAURANT FLOOR - GRANITE
 ========================================== */
 
 .floor-plan {
@@ -220,7 +215,6 @@ button {
     border: 7px solid #55585a;
     border-radius: 3px;
 
-    /* Realistic grey granite */
     background-color: #aaa9a5;
 
     background-image:
@@ -266,10 +260,8 @@ button {
         0 3px 12px rgba(0,0,0,.10);
 }
 
-
 /* ==========================================
    WASH AREA
-   Top centre - original position
 ========================================== */
 
 .wash-area {
@@ -342,9 +334,8 @@ button {
     color: #555;
 }
 
-
 /* ==========================================
-   EXACT TABLE POSITIONING
+   TABLE POSITIONING
 ========================================== */
 
 .floor-tables {
@@ -354,7 +345,7 @@ button {
     height: 100%;
 }
 
-/* LEFT SIDE - THREE RECTANGLE TABLES */
+/* LEFT - THREE RECTANGLE TABLES */
 
 .rectangle-column {
     position: absolute;
@@ -367,7 +358,7 @@ button {
     gap: 48px;
 }
 
-/* RIGHT SIDE - FIVE ROUND TABLES */
+/* RIGHT - FIVE ROUND TABLES */
 
 .round-column {
     position: absolute;
@@ -380,7 +371,7 @@ button {
     gap: 45px;
 }
 
-/* BOTTOM CENTRE - ONE SQUARE TABLE */
+/* BOTTOM - SQUARE TABLE */
 
 .square-row {
     position: absolute;
@@ -392,9 +383,8 @@ button {
     justify-content: center;
 }
 
-
 /* ==========================================
-   REALISTIC WOODEN TABLES
+   WOODEN TABLE DESIGN
 ========================================== */
 
 .floor-table {
@@ -442,9 +432,7 @@ button {
         inset 0 -5px 8px rgba(25,10,0,.28),
         0 5px 9px rgba(0,0,0,.28);
 
-    transition:
-        box-shadow .15s ease,
-        filter .15s ease;
+    transition: box-shadow .15s ease, filter .15s ease;
 }
 
 .floor-table:hover {
@@ -471,8 +459,7 @@ button {
     font-size: 11px;
 }
 
-
-/* RECTANGLE TABLES - 8 SEATS EACH */
+/* RECTANGLE - 8 SEATS */
 
 .rectangle-table {
     width: 100%;
@@ -480,7 +467,7 @@ button {
     border-radius: 7px;
 }
 
-/* ROUND TABLES - 2 SEATS EACH */
+/* ROUND - 2 SEATS */
 
 .round-table {
     width: 105px;
@@ -488,7 +475,7 @@ button {
     border-radius: 50%;
 }
 
-/* SQUARE TABLE - 4 SEATS */
+/* SQUARE - 4 SEATS */
 
 .square-table {
     width: 125px;
@@ -496,9 +483,11 @@ button {
     border-radius: 7px;
 }
 
-
 /* ==========================================
    CHAIRS
+   Rectangle: 4 TOP + 4 BOTTOM
+   Round: 1 TOP + 1 BOTTOM
+   Square: 1 EACH SIDE
 ========================================== */
 
 .floor-table::before,
@@ -507,13 +496,12 @@ button {
     position: absolute;
     z-index: -1;
 
-    background:
-        linear-gradient(
-            145deg,
-            #d4c1a6,
-            #92795e 55%,
-            #71573d
-        );
+    background: linear-gradient(
+        145deg,
+        #d4c1a6,
+        #b7a184 55%,
+        #92795e
+    );
 
     border: 2px solid #65513c;
     border-radius: 5px;
@@ -523,38 +511,47 @@ button {
         inset 0 1px 2px rgba(255,255,255,.5);
 }
 
-/* 8 chairs - rectangle tables */
+/* RECTANGLE TOP - EXACTLY 4 CHAIRS */
 
 .rectangle-table::before {
     width: 28px;
     height: 15px;
 
     left: 10%;
-    top: -22px;
+    top: -23px;
 
     box-shadow:
-        52px 0 0 -1px #b7a184,
-        52px 0 0 1px #65513c,
-        104px 0 0 -1px #b7a184,
-        104px 0 0 1px #65513c,
-        156px 0 0 -1px #b7a184,
-        156px 0 0 1px #65513c,
+        80px 0 0 -1px #b7a184,
+        80px 0 0 1px #65513c,
 
-        0 145px 0 -1px #b7a184,
-        0 145px 0 1px #65513c,
-        52px 145px 0 -1px #b7a184,
-        52px 145px 0 1px #65513c,
-        104px 145px 0 -1px #b7a184,
-        104px 145px 0 1px #65513c,
-        156px 145px 0 -1px #b7a184,
-        156px 145px 0 1px #65513c;
+        160px 0 0 -1px #b7a184,
+        160px 0 0 1px #65513c,
+
+        240px 0 0 -1px #b7a184,
+        240px 0 0 1px #65513c;
 }
+
+/* RECTANGLE BOTTOM - EXACTLY 4 CHAIRS */
 
 .rectangle-table::after {
-    display: none;
+    width: 28px;
+    height: 15px;
+
+    left: 10%;
+    bottom: -23px;
+
+    box-shadow:
+        80px 0 0 -1px #b7a184,
+        80px 0 0 1px #65513c,
+
+        160px 0 0 -1px #b7a184,
+        160px 0 0 1px #65513c,
+
+        240px 0 0 -1px #b7a184,
+        240px 0 0 1px #65513c;
 }
 
-/* 2 chairs - round tables */
+/* ROUND TABLE - 2 CHAIRS */
 
 .round-table::before,
 .round-table::after {
@@ -573,7 +570,7 @@ button {
     transform: translateX(-50%);
 }
 
-/* 4 chairs - square table */
+/* SQUARE TABLE - 4 CHAIRS */
 
 .square-table::before {
     width: 27px;
@@ -600,7 +597,6 @@ button {
         170px 0 0 -1px #b7a184,
         170px 0 0 1px #65513c;
 }
-
 
 /* ==========================================
    TABLE STATUS
@@ -635,7 +631,6 @@ button {
 
     filter: brightness(1.08);
 }
-
 
 /* ==========================================
    ORDERING SECTION
@@ -696,7 +691,6 @@ button {
     font-size: 11px;
     font-weight: 700;
 }
-
 
 /* ==========================================
    MENU
@@ -828,7 +822,6 @@ button {
     color: var(--red);
 }
 
-
 /* ==========================================
    CART BAR
 ========================================== */
@@ -886,7 +879,6 @@ button {
     font-weight: 800;
 }
 
-
 /* ==========================================
    BOTTOM NAVIGATION
 ========================================== */
@@ -935,7 +927,6 @@ button {
     color: var(--red);
 }
 
-
 /* ==========================================
    TABLE STATISTICS
 ========================================== */
@@ -968,7 +959,6 @@ button {
 .tables-heading {
     margin-bottom: 17px;
 }
-
 
 /* ==========================================
    SALES
@@ -1094,7 +1084,6 @@ button {
     border-top: 1px dashed var(--border);
     font-size: 15px;
 }
-
 
 /* ==========================================
    BILL PANEL
@@ -1281,7 +1270,6 @@ button {
     color: white;
 }
 
-
 /* ==========================================
    CLEAR SALES CONFIRMATION
 ========================================== */
@@ -1348,7 +1336,6 @@ button {
     color: white;
 }
 
-
 /* ==========================================
    TABLET RESPONSIVE
 ========================================== */
@@ -1366,6 +1353,35 @@ button {
 
     .rectangle-table {
         height: 105px;
+    }
+
+    .rectangle-table::before,
+    .rectangle-table::after {
+        width: 24px;
+        height: 14px;
+        left: 8%;
+    }
+
+    .rectangle-table::before {
+        top: -21px;
+        box-shadow:
+            55px 0 0 -1px #b7a184,
+            55px 0 0 1px #65513c,
+            110px 0 0 -1px #b7a184,
+            110px 0 0 1px #65513c,
+            165px 0 0 -1px #b7a184,
+            165px 0 0 1px #65513c;
+    }
+
+    .rectangle-table::after {
+        bottom: -21px;
+        box-shadow:
+            55px 0 0 -1px #b7a184,
+            55px 0 0 1px #65513c,
+            110px 0 0 -1px #b7a184,
+            110px 0 0 1px #65513c,
+            165px 0 0 -1px #b7a184,
+            165px 0 0 1px #65513c;
     }
 
     .round-column {
@@ -1387,7 +1403,6 @@ button {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
-
 
 /* ==========================================
    MOBILE RESPONSIVE
@@ -1455,7 +1470,7 @@ button {
         font-size: 7px;
     }
 
-    /* Rectangle positions stay on left */
+    /* RECTANGLE TABLES */
 
     .rectangle-column {
         left: 2%;
@@ -1469,7 +1484,46 @@ button {
         border-width: 3px;
     }
 
-    /* Round tables stay on right */
+    /* MOBILE RECTANGLE - 4 TOP CHAIRS */
+
+    .rectangle-table::before {
+        width: 19px;
+        height: 11px;
+        top: -17px;
+        left: 8%;
+
+        box-shadow:
+            30px 0 0 -1px #b7a184,
+            30px 0 0 1px #65513c,
+
+            60px 0 0 -1px #b7a184,
+            60px 0 0 1px #65513c,
+
+            90px 0 0 -1px #b7a184,
+            90px 0 0 1px #65513c;
+    }
+
+    /* MOBILE RECTANGLE - 4 BOTTOM CHAIRS */
+
+    .rectangle-table::after {
+        display: block;
+        width: 19px;
+        height: 11px;
+        bottom: -17px;
+        left: 8%;
+
+        box-shadow:
+            30px 0 0 -1px #b7a184,
+            30px 0 0 1px #65513c,
+
+            60px 0 0 -1px #b7a184,
+            60px 0 0 1px #65513c,
+
+            90px 0 0 -1px #b7a184,
+            90px 0 0 1px #65513c;
+    }
+
+    /* ROUND TABLES */
 
     .round-column {
         right: 5%;
@@ -1481,49 +1535,6 @@ button {
         width: 65px;
         height: 65px;
         border-width: 3px;
-    }
-
-    /* Square stays bottom centre */
-
-    .square-row {
-        left: 56%;
-        bottom: 3%;
-    }
-
-    .square-table {
-        width: 85px;
-        height: 85px;
-        border-width: 3px;
-    }
-
-    .table-name {
-        font-size: 11px;
-    }
-
-    .seat-count {
-        font-size: 8px;
-    }
-
-    /* Smaller chairs for mobile */
-
-    .rectangle-table::before {
-        width: 19px;
-        height: 11px;
-        top: -16px;
-        left: 8%;
-
-        box-shadow:
-            28px 0 0 -1px #b7a184,
-            28px 0 0 1px #65513c,
-            56px 0 0 -1px #b7a184,
-            56px 0 0 1px #65513c,
-
-            0 94px 0 -1px #b7a184,
-            0 94px 0 1px #65513c,
-            28px 94px 0 -1px #b7a184,
-            28px 94px 0 1px #65513c,
-            56px 94px 0 -1px #b7a184,
-            56px 94px 0 1px #65513c;
     }
 
     .round-table::before,
@@ -1538,6 +1549,19 @@ button {
 
     .round-table::after {
         bottom: -17px;
+    }
+
+    /* SQUARE TABLE */
+
+    .square-row {
+        left: 56%;
+        bottom: 3%;
+    }
+
+    .square-table {
+        width: 85px;
+        height: 85px;
+        border-width: 3px;
     }
 
     .square-table::before {
@@ -1560,6 +1584,16 @@ button {
             117px 0 0 1px #65513c;
     }
 
+    .table-name {
+        font-size: 11px;
+    }
+
+    .seat-count {
+        font-size: 8px;
+    }
+
+    /* SELECTED TABLE */
+
     .selected-table-card {
         padding: 16px;
         margin-bottom: 22px;
@@ -1568,6 +1602,8 @@ button {
     .selected-table-card h2 {
         font-size: 21px;
     }
+
+    /* MENU */
 
     .menu-search-wrapper {
         height: 48px;
@@ -1600,10 +1636,14 @@ button {
         font-size: 13px;
     }
 
+    /* CART */
+
     #cartBar {
         bottom: 82px;
         width: calc(100% - 22px);
     }
+
+    /* NAVIGATION */
 
     .bottom-nav {
         min-height: 68px;
@@ -1616,6 +1656,8 @@ button {
     .nav-icon {
         font-size: 21px;
     }
+
+    /* TABLE STATISTICS */
 
     .table-statistics {
         gap: 8px;
@@ -1632,6 +1674,8 @@ button {
     .stat-card strong {
         font-size: 22px;
     }
+
+    /* SALES */
 
     .sales-statistics {
         gap: 9px;
@@ -1658,6 +1702,8 @@ button {
         font-size: 10px;
     }
 
+    /* BILL */
+
     .bill-item {
         grid-template-columns: 1fr auto;
         row-gap: 8px;
@@ -1668,7 +1714,6 @@ button {
         text-align: right;
     }
 }
-
 
 /* ==========================================
    VERY SMALL MOBILE
@@ -1690,6 +1735,35 @@ button {
 
     .rectangle-table {
         height: 70px;
+    }
+
+    .rectangle-table::before,
+    .rectangle-table::after {
+        width: 16px;
+        height: 10px;
+        left: 7%;
+    }
+
+    .rectangle-table::before {
+        top: -15px;
+        box-shadow:
+            24px 0 0 -1px #b7a184,
+            24px 0 0 1px #65513c,
+            48px 0 0 -1px #b7a184,
+            48px 0 0 1px #65513c,
+            72px 0 0 -1px #b7a184,
+            72px 0 0 1px #65513c;
+    }
+
+    .rectangle-table::after {
+        bottom: -15px;
+        box-shadow:
+            24px 0 0 -1px #b7a184,
+            24px 0 0 1px #65513c,
+            48px 0 0 -1px #b7a184,
+            48px 0 0 1px #65513c,
+            72px 0 0 -1px #b7a184,
+            72px 0 0 1px #65513c;
     }
 
     .round-column {
