@@ -17,8 +17,8 @@ Chicken Curry Full | 180
 Chicken Curry Half | 120
 Duck Egg Roast | 50
 Hen Egg Roast | 40
-kadala curry | 40
-vegetable curry | 40
+Kadala curry | 40
+Vegetable curry | 40
 
 [Juices]
 Fresh Lime | 30
