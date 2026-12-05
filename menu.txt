@@ -15,11 +15,10 @@ Beef Curry Full | 180
 Beef Curry Half | 120
 Chicken Curry Full | 180
 Chicken Curry Half | 120
-
-
-[Egg Roast]
 Duck Egg Roast | 50
 Hen Egg Roast | 40
+kadala curry | 40
+vegetable curry | 40
 
 [Juices]
 Fresh Lime | 30
