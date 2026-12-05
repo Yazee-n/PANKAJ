@@ -42,11 +42,13 @@ Ginger Alfaham Mandi | 240
 Kanthari Alfaham Mandi | 240
 Pepper Alfaham Mandi | 240
 
-[Fried Rice]
+[Fried Rice & noodels]
 Chicken Fried Rice | 180
 Veg Fried Rice | 150
 Egg Fried Rice | 170
 Mixed Fried Rice | 200
+Chicken Noodels | 190
+Veg Noodels | 160
 
 [Chinese Starters]
 Chicken 65 | 250
